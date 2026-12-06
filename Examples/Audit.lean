@@ -8,7 +8,7 @@ module
 public import FundamentalInequality.ExtensionExistence
 public import Examples.ArtinSchreierDefect
 public import Examples.PadicSqrtP
-import FundamentalInequality.Comap
+public import FundamentalInequality.Comap
 
 /-!
 # Axiom audit for the worked examples
