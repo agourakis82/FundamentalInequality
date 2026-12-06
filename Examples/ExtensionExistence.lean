@@ -10,7 +10,7 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 /-! # Examples of extending a valuation -/
 
-example (K L : Type*) [Field K] [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]
+example (K L : Type*) [Field K] [Field L] [Algebra K L]
     [ValuativeRel K] : ∃ w : ValuativeRel L, letI := w; ValuativeExtension K L :=
   ValuativeExtension.exists_valuativeRel K L
 
