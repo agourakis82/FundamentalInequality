@@ -49,7 +49,8 @@ and with Kuhlmann's valuative characterization `G^d = {σ | v ∘ σ = v}`.
 
 ## References
 
-* [F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], §4.1.5 (“Embeddings and extensions”,
+* [F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], §4.1.4 (“Valuation — valuation ring —
+  place”, pp. 103–104), §4.1.5 (“Embeddings and extensions”,
   pp. 104–105), Corollary 4.11 (existence of extensions), §6.6 (“Extensions of a valuation to an
   algebraic field extension”), and §7.1, (7.1) and Remark 7.1 (decomposition group).
 -/
@@ -63,7 +64,8 @@ namespace ValuativeRel
 /-- On a field, a valuative relation is the same data as a valuation subring: the correspondence
 between equivalence classes of valuations and valuation rings.
 
-See [F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], §4.1. -/
+See [F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], §4.1.4 (“Valuation — valuation ring —
+place”, pp. 103–104). -/
 noncomputable def valuationSubringEquiv (L : Type*) [Field L] :
     ValuativeRel L ≃ ValuationSubring L where
   toFun w := letI := w; (valuation L).valuationSubring
