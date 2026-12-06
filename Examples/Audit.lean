@@ -10,6 +10,7 @@ public import FundamentalInequality.ExtensionDictionary
 public import Examples.ArtinSchreierDefect
 public import Examples.PadicSqrtP
 public import FundamentalInequality.Comap
+public import FundamentalInequality.PurelyInseparable
 
 /-!
 # Axiom audit for the worked examples
@@ -234,3 +235,5 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms ValuationSubring.stabilizer_lyingOver
 #print axioms ValuativeRel.mem_decompositionSubgroup_iff_vle
 #print axioms ValuativeRel.mem_decompositionSubgroup_iff
+#print axioms ValuativeExtension.eq_of_isPurelyInseparable
+#print axioms ValuativeExtension.existsUnique_of_isPurelyInseparable
