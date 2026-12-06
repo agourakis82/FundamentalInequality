@@ -113,7 +113,7 @@ theorem mem_lyingOver {K : Type*} [Field K] {A : ValuationSubring K} {L : Type*}
     B ∈ A.lyingOver L ↔ B.comap (algebraMap K L) = A :=
   Iff.rfl
 
-/-- Every valuation subring of `K` admits at least one valuation subring of `L` lying over it
+/-- Every valuation subring of `K` has at least one valuation subring of `L` lying over it
 ([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Corollary 4.11). -/
 instance instNonemptyLyingOver {K : Type*} [Field K] (A : ValuationSubring K) (L : Type*)
     [Field L] [Algebra K L] : Nonempty (A.lyingOver L) :=
@@ -149,7 +149,7 @@ theorem coe_extensionsEquivLyingOver_symm_apply {K L : Type*} [Field K] [Field L
       ValuativeRel.ofValuation (B : ValuationSubring L).valuation :=
   rfl
 
-/-- Every valuative relation on `K` admits at least one extension to `L`
+/-- Every valuative relation on `K` has at least one extension to `L`
 ([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Corollary 4.11). -/
 instance instNonemptyExtensions (K L : Type*) [Field K] [Field L] [Algebra K L]
     [ValuativeRel K] : Nonempty (extensions K L) :=

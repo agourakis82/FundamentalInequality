@@ -6,6 +6,8 @@ Authors: Demetrios Chiuratto Agourakis
 module
 
 import FundamentalInequality.ExtensionExistence
+import FundamentalInequality.ExtensionDictionary
+import Examples.Bridge.Completeness
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 /-! # Examples of extending a valuation -/
@@ -25,3 +27,8 @@ example {K L Γ : Type*} [Field K] [Field L] [Algebra K L] [LinearOrderedCommGro
   let := ValuativeRel.ofValuation v
   obtain ⟨w, hw⟩ := ValuativeExtension.exists_valuativeRel K L
   exact ⟨w, hw.vle_iff_vle⟩
+
+-- The Stage 1 bridge type of extensions is definitionally the subtype `ValuativeRel.extensions`.
+example (K L : Type*) [Field K] [Field L] [Algebra K L] [ValuativeRel K] :
+    ArtinSchreierBridge.Extensions K L = (ValuativeRel.extensions K L : Type _) :=
+  rfl
