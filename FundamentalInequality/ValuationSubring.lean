@@ -39,3 +39,12 @@ theorem ValuativeExtension.iff_comap_valuationSubring_eq (K L : Type*) [Field K]
   · intro h
     exact ⟨fun x y ↦ (valuation L).vle_iff_le.trans
       ((h x y).trans (valuation K).vle_iff_le.symm)⟩
+
+/-- The valuation subring of the valuative relation induced by `A.valuation` is `A`. -/
+@[simp]
+theorem ValuativeRel.valuationSubring_ofValuation {L : Type*} [Field L] (A : ValuationSubring L) :
+    (letI := ValuativeRel.ofValuation A.valuation; (valuation L).valuationSubring) = A := by
+  let := ValuativeRel.ofValuation A.valuation
+  have := Valuation.Compatible.ofValuation A.valuation
+  exact ((Valuation.isEquiv_iff_valuationSubring _ _).mp
+    (ValuativeRel.isEquiv (valuation L) A.valuation)).trans A.valuationSubring_valuation

@@ -22,15 +22,15 @@ restriction makes `L` a valuative extension of `E`.
 
 @[expose] public section
 
-/-- Pull back the valuative relation on a field along a ring homomorphism. -/
+/-- Pull back the valuative relation along a ring homomorphism. -/
 @[instance_reducible]
-noncomputable def ValuativeRel.comap {E L : Type*} [Field E] [Field L] [ValuativeRel L]
+noncomputable def ValuativeRel.comap {E L : Type*} [Ring E] [Ring L] [ValuativeRel L]
     (f : E →+* L) : ValuativeRel E :=
   .ofValuation ((valuation L).comap f)
 
 /-- With the pulled-back relation on the base, the algebra map preserves and reflects
 valuative comparisons. -/
-theorem ValuativeExtension.of_comap (E L : Type*) [Field E] [Field L] [Algebra E L]
+theorem ValuativeExtension.of_comap (E L : Type*) [CommRing E] [Ring L] [Algebra E L]
     [ValuativeRel L] :
     letI := ValuativeRel.comap (algebraMap E L)
     ValuativeExtension E L := by

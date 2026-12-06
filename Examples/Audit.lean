@@ -6,9 +6,10 @@ Authors: Demetrios Chiuratto Agourakis
 module
 
 public import FundamentalInequality.ExtensionExistence
+public import FundamentalInequality.ExtensionDictionary
 public import Examples.ArtinSchreierDefect
 public import Examples.PadicSqrtP
-import FundamentalInequality.Comap
+public import FundamentalInequality.Comap
 
 /-!
 # Axiom audit for the worked examples
@@ -212,3 +213,24 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms ValuativeRel.isAdic_maximalIdeal
 #print axioms ValuativeRel.IsHenselian.of_completeSpace_of_isDiscrete
 #print axioms PadicSqrtP.isHenselian
+
+#print axioms ValuativeRel.valuationSubring_ofValuation
+#print axioms ValuativeRel.valuationSubringEquiv
+#print axioms ValuativeRel.valuationSubringEquiv_apply
+#print axioms ValuativeRel.valuationSubringEquiv_symm_apply
+#print axioms ValuativeRel.extensions
+#print axioms ValuativeRel.mem_extensions
+#print axioms ValuationSubring.lyingOver
+#print axioms ValuationSubring.mem_lyingOver
+#print axioms ValuationSubring.instNonemptyLyingOver
+#print axioms ValuativeRel.extensionsEquivLyingOver
+#print axioms ValuativeRel.coe_extensionsEquivLyingOver_apply
+#print axioms ValuativeRel.coe_extensionsEquivLyingOver_symm_apply
+#print axioms ValuativeRel.instNonemptyExtensions
+#print axioms ValuationSubring.comap_smul
+#print axioms ValuationSubring.smul_mem_lyingOver
+#print axioms ValuationSubring.lyingOverMulAction
+#print axioms ValuationSubring.coe_smul_lyingOver
+#print axioms ValuationSubring.stabilizer_lyingOver
+#print axioms ValuativeRel.mem_decompositionSubgroup_iff_vle
+#print axioms ValuativeRel.mem_decompositionSubgroup_iff

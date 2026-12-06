@@ -42,7 +42,7 @@ class IsHenselian (K : Type*) [Field K] [ValuativeRel K] : Prop where
 attribute [instance] IsHenselian.henselianLocalRing
 
 /-- Nonarchimedean local fields are henselian by adic completeness of their valuation rings. -/
-instance instIsHenselianOfIsNonarchimedeanLocalField (K : Type*) [Field K] [ValuativeRel K]
+instance (K : Type*) [Field K] [ValuativeRel K]
     [TopologicalSpace K] [IsNonarchimedeanLocalField K] : IsHenselian K := by
   let := IsTopologicalAddGroup.rightUniformSpace K
   have := isUniformAddGroup_of_addCommGroup (G := K)

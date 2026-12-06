@@ -5,6 +5,7 @@ Authors: Demetrios Chiuratto Agourakis
 -/
 module
 
+public import FundamentalInequality.ValuationSubring
 public import Mathlib.RingTheory.Valuation.LocalSubring
 public import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
 
@@ -48,11 +49,7 @@ theorem ValuativeExtension.exists_valuativeRel (K L : Type*) [Field K] [Field L]
     ∃ w : ValuativeRel L, letI := w; ValuativeExtension K L := by
   obtain ⟨B, hB⟩ := ValuationSubring.exists_comap_eq (algebraMap K L)
     (valuation K).valuationSubring
-  let v := B.valuation
-  let w : ValuativeRel L := .ofValuation v
-  refine ⟨w, ⟨fun x y ↦ ?_⟩⟩
-  have heq : (v.comap (algebraMap K L)).IsEquiv (valuation K) := by
-    apply (Valuation.isEquiv_iff_valuationSubring _ _).mpr
-    change B.valuation.valuationSubring.comap (algebraMap K L) = _
-    rwa [B.valuationSubring_valuation]
-  exact (heq x y).trans (valuation K).vle_iff_le.symm
+  refine ⟨.ofValuation B.valuation, ?_⟩
+  let := ValuativeRel.ofValuation B.valuation
+  rw [ValuativeExtension.iff_comap_valuationSubring_eq, valuationSubring_ofValuation]
+  exact hB

@@ -71,7 +71,14 @@ along `mapValueGroupWithZero F L` by `Subgroup.index_map_of_injective`.
 The library proves the inequality for one valuative extension and the equality
 `e f = [L:K]` when the base is complete, discrete, and rank at most one. Under the
 same hypotheses, `ValuativeRel.IsHenselian.of_completeSpace_of_isDiscrete`
-proves that the valuation ring is henselian. The remaining roadmap covers Ostrowski's sum over
+proves that the valuation ring is henselian. Stage 4B provides the extension API:
+pullback (`ValuativeRel.comap`), the valuation-subring criterion
+(`ValuativeExtension.iff_comap_valuationSubring_eq`), existence of extensions
+(`ValuativeExtension.exists_valuativeRel`), the bijection
+`ValuativeRel.extensionsEquivLyingOver`, the Galois action on lying-over
+valuation subrings, and the decomposition-subgroup characterization
+(`ValuativeRel.mem_decompositionSubgroup_iff`); conjugacy of extensions
+(Kuhlmann, Theorem 6.53) is next. The remaining roadmap covers Ostrowski's sum over
 several extensions, henselization, general uniqueness of extension, the defect,
 and comparison with `Ideal.ramificationIdx` and `Ideal.inertiaDeg`.
 For local fields the new equality overlaps with
