@@ -71,16 +71,31 @@ along `mapValueGroupWithZero F L` by `Subgroup.index_map_of_injective`.
 The library proves the inequality for one valuative extension and the equality
 `e f = [L:K]` when the base is complete, discrete, and rank at most one. Under the
 same hypotheses, `ValuativeRel.IsHenselian.of_completeSpace_of_isDiscrete`
-proves that the valuation ring is henselian. Stage 4B provides the extension API:
-pullback (`ValuativeRel.comap`), the valuation-subring criterion
+proves that the valuation ring is henselian. Stage 4B is complete and provides the valuation-extension API: pullback
+(`ValuativeRel.comap`), the valuation-subring criterion
 (`ValuativeExtension.iff_comap_valuationSubring_eq`), existence of extensions
-(`ValuativeExtension.exists_valuativeRel`), the bijection
-`ValuativeRel.extensionsEquivLyingOver`, the Galois action on lying-over
-valuation subrings, and the decomposition-subgroup characterization
-(`ValuativeRel.mem_decompositionSubgroup_iff`); conjugacy of extensions
-(Kuhlmann, Theorem 6.53) is next. The remaining roadmap covers Ostrowski's sum over
-several extensions, henselization, general uniqueness of extension, the defect,
-and comparison with `Ideal.ramificationIdx` and `Ideal.inertiaDeg`.
+(`ValuativeExtension.exists_valuativeRel`), the Galois-equivariant bijection
+`ValuativeRel.extensionsEquivLyingOver`, the decomposition-subgroup characterization
+(`ValuativeRel.mem_decompositionSubgroup_iff`), uniqueness for purely inseparable
+extensions (Kuhlmann, Corollary 6.57), incomparability (Corollary 6.59), and
+conjugacy of extensions for normal extensions of arbitrary degree (Kuhlmann,
+Theorem 6.52). Stage 4C is complete: `FundamentalInequality/Henselian/Decomposition.lean`
+gives the decomposition-group criterion for uniqueness in normal extensions (Kuhlmann, §7.1,
+(7.1), Remark 7.1, and Theorem 6.52), and `FundamentalInequality/Henselian/UniqueExtension.lean`
+defines `ValuativeRel.HasUniqueExtensions`, proves Kuhlmann's Lemmas 7.33 and 7.34, and
+establishes the full equivalence `ValuativeRel.isHenselian_iff_hasUniqueExtensions` (Kuhlmann,
+Theorem 9.1(3)/(4)) for valuations of arbitrary rank. Stage 4D is complete:
+`FundamentalInequality/Henselian/DecompositionField.lean` and `DecompositionFieldProps.lean`
+define the decomposition field for arbitrary normal algebraic extensions and prove Theorem 7.2(a),
+Corollary 7.4, Lemma 7.9(a)–(f), and Lemma 7.10; `Henselization.lean`, `UniversalProperty.lean`,
+and `IsHenselization.lean` construct `ValuativeRel.henselization`, `ValuativeRel.Henselization`,
+and `ValuativeRel.IsHenselization` and prove Lemmas 7.35–7.36, Corollaries 7.37, 7.38, and 7.40,
+the universe-polymorphic universal property (Theorem 7.39), and uniqueness up to unique
+valuation-preserving isomorphism; `Approximation.lean`, `ImmediateFinite.lean`, and `Immediate.lean`
+prove Lemmas 6.60, 5.6(d), and 7.12 and Theorem 7.42 (every henselization is immediate). The
+remaining roadmap covers Ostrowski's sum over several extensions (Stage 5), the defect (Stage 6),
+higher ramification theory (Stage 7), tame extensions (Stage 8), and comparison with
+`Ideal.ramificationIdx` and `Ideal.inertiaDeg`.
 For local fields the new equality overlaps with
 `TauCeti.ramificationIndex_mul_inertiaDegree`; Tau Ceti is neither imported nor
 restated. The planned work beyond this scope is in [`ROADMAP.md`](ROADMAP.md).

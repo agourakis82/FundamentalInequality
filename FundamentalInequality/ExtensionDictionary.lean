@@ -18,10 +18,11 @@ On a field `L`, a valuative relation (`ValuativeRel L`) is equivalent to a valua
 this equivalence restricts to a bijection between the valuative relations on `L` extending that
 of `K` and the valuation subrings of `L` lying over `(valuation K).valuationSubring`.
 
-We also record the nonemptiness of both sets, the pointwise action of the Galois group
-`L ≃ₐ[K] L` on the valuation subrings lying over a base valuation subring, and the
-identification of the stabilizer with Mathlib's `ValuationSubring.decompositionSubgroup`
-and with Kuhlmann's valuative characterization `G^d = {σ | v ∘ σ = v}`.
+We also record the nonemptiness of both sets, the actions of the Galois group `L ≃ₐ[K] L` on
+both sides (pointwise on valuation subrings, by transport of structure on valuative relations)
+and the equivariance of the bijection, and the identification of the stabilizer with Mathlib's
+`ValuationSubring.decompositionSubgroup` and with Kuhlmann's valuative characterization
+`G^d = {σ | v ∘ σ = v}`.
 
 ## Main definitions
 
@@ -34,6 +35,9 @@ and with Kuhlmann's valuative characterization `G^d = {σ | v ∘ σ = v}`.
   `ValuativeRel.extensions K L ≃ (valuation K).valuationSubring.lyingOver L`.
 * `ValuationSubring.lyingOverMulAction` : scoped `Pointwise` action of `L ≃ₐ[K] L` on
   `A.lyingOver L`.
+* `ValuativeRel.algEquivMulAction`, `ValuativeRel.extensionsMulAction` : scoped `Pointwise`
+  actions of `L ≃ₐ[K] L` on `ValuativeRel L` and on `ValuativeRel.extensions K L`, with
+  `σ • w = ValuativeRel.comap σ⁻¹` (`w` transported along `σ`).
 
 ## Main results
 
@@ -43,6 +47,8 @@ and with Kuhlmann's valuative characterization `G^d = {σ | v ∘ σ = v}`.
   of `L ≃ₐ[K] L` preserves pullbacks along `algebraMap K L` and hence preserves `A.lyingOver L`.
 * `ValuationSubring.stabilizer_lyingOver` : the stabilizer of `B : A.lyingOver L` equals
   `(B : ValuationSubring L).decompositionSubgroup K`.
+* `ValuativeRel.valuationSubringEquiv_smul`, `ValuativeRel.extensionsEquivLyingOver_smul` :
+  both bijections are equivariant for the Galois actions.
 * `ValuativeRel.mem_decompositionSubgroup_iff`,
   `ValuativeRel.mem_decompositionSubgroup_iff_vle` : Kuhlmann's characterization of the
   decomposition subgroup in terms of `ValuativeRel.comap` and `(· ≤ᵥ ·)`.
@@ -87,6 +93,13 @@ theorem valuationSubringEquiv_apply {L : Type*} [Field L] (w : ValuativeRel L) :
 theorem valuationSubringEquiv_symm_apply {L : Type*} [Field L] (A : ValuationSubring L) :
     (valuationSubringEquiv L).symm A = ValuativeRel.ofValuation A.valuation :=
   rfl
+
+/-- The valuation subring attached to `w` consists of the elements `x` with `x ≤ᵥ 1`. -/
+theorem mem_valuationSubringEquiv_iff {L : Type*} [Field L] (w : ValuativeRel L) {x : L} :
+    x ∈ valuationSubringEquiv L w ↔ w.vle x 1 := by
+  let := w
+  rw [valuationSubringEquiv_apply, Valuation.mem_valuationSubring_iff, ← map_one (valuation L)]
+  exact (valuation L).vle_iff_le.symm
 
 /-- The set of valuative relations on `L` extending the given valuative relation on `K`. -/
 def extensions (K L : Type*) [Field K] [Field L] [Algebra K L] [ValuativeRel K] :
@@ -208,6 +221,83 @@ theorem stabilizer_lyingOver {A : ValuationSubring K} (B : A.lyingOver L) :
 end GaloisAction
 
 end ValuationSubring
+
+namespace ValuativeRel
+
+section GaloisAction
+
+open scoped Pointwise
+
+variable {K L : Type*} [Field K] [Field L] [Algebra K L]
+
+/-- A valuative relation on `L` extends the relation on `K` exactly when its valuation subring
+lies over `(valuation K).valuationSubring`. -/
+theorem mem_extensions_iff_mem_lyingOver [ValuativeRel K] {w : ValuativeRel L} :
+    w ∈ extensions K L ↔
+      valuationSubringEquiv L w ∈ (valuation K).valuationSubring.lyingOver L := by
+  let := w
+  exact ValuativeExtension.iff_comap_valuationSubring_eq K L
+
+/-- The Galois group `L ≃ₐ[K] L` acts on the valuative relations on `L` by transport of
+structure: `σ • w` is the pullback of `w` along `σ⁻¹`, so `x ≤ᵥ y` holds for `σ • w` exactly
+when `σ⁻¹ x ≤ᵥ σ⁻¹ y` holds for `w`. With this convention the valuation subring of `σ • w` is the
+pointwise image under `σ` of the valuation subring of `w` (`valuationSubringEquiv_smul`).
+
+This is available as an instance in the `Pointwise` locale. -/
+@[instance_reducible]
+noncomputable def algEquivMulAction : MulAction (L ≃ₐ[K] L) (ValuativeRel L) where
+  smul σ w := @ValuativeRel.comap L L _ _ w (σ.symm : L →+* L)
+  one_smul w := @comap_id L _ w
+  mul_smul σ τ w := (@comap_comap L L L _ _ _ w (τ.symm : L →+* L) (σ.symm : L →+* L)).symm
+
+scoped[Pointwise] attribute [instance] ValuativeRel.algEquivMulAction
+
+/-- `σ • w` is the pullback of `w` along `σ⁻¹`. -/
+theorem smul_eq_comap (σ : L ≃ₐ[K] L) (w : ValuativeRel L) :
+    σ • w = @ValuativeRel.comap L L _ _ w (σ.symm : L →+* L) :=
+  rfl
+
+/-- The bijection `valuationSubringEquiv` is equivariant for the Galois actions. -/
+theorem valuationSubringEquiv_smul (σ : L ≃ₐ[K] L) (w : ValuativeRel L) :
+    valuationSubringEquiv L (σ • w) = σ • valuationSubringEquiv L w := by
+  ext x
+  rw [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, mem_valuationSubringEquiv_iff,
+    mem_valuationSubringEquiv_iff, smul_eq_comap, @comap_vle_iff L L _ _ w, map_one]
+  rfl
+
+/-- A `K`-automorphism of `L` sends extensions of the relation on `K` to extensions. -/
+theorem smul_mem_extensions [ValuativeRel K] (σ : L ≃ₐ[K] L) {w : ValuativeRel L}
+    (hw : w ∈ extensions K L) : σ • w ∈ extensions K L := by
+  rw [mem_extensions_iff_mem_lyingOver, valuationSubringEquiv_smul] at *
+  exact ValuationSubring.smul_mem_lyingOver σ hw
+
+/-- The Galois group `L ≃ₐ[K] L` acts on the extensions to `L` of the valuative relation on
+`K`, by restriction of `ValuativeRel.algEquivMulAction`.
+
+This is available as an instance in the `Pointwise` locale. -/
+@[instance_reducible]
+noncomputable def extensionsMulAction [ValuativeRel K] :
+    MulAction (L ≃ₐ[K] L) (extensions K L) where
+  smul σ w := ⟨σ • (w : ValuativeRel L), smul_mem_extensions σ w.2⟩
+  one_smul w := Subtype.ext (one_smul (L ≃ₐ[K] L) (w : ValuativeRel L))
+  mul_smul σ τ w := Subtype.ext (mul_smul σ τ (w : ValuativeRel L))
+
+scoped[Pointwise] attribute [instance] ValuativeRel.extensionsMulAction
+
+@[simp]
+theorem coe_smul_extensions [ValuativeRel K] (σ : L ≃ₐ[K] L) (w : extensions K L) :
+    ((σ • w : extensions K L) : ValuativeRel L) = σ • (w : ValuativeRel L) :=
+  rfl
+
+/-- The bijection `extensionsEquivLyingOver` is equivariant for the Galois actions on
+`ValuativeRel.extensions K L` and on `(valuation K).valuationSubring.lyingOver L`. -/
+theorem extensionsEquivLyingOver_smul [ValuativeRel K] (σ : L ≃ₐ[K] L) (w : extensions K L) :
+    extensionsEquivLyingOver K L (σ • w) = σ • extensionsEquivLyingOver K L w :=
+  Subtype.ext (valuationSubringEquiv_smul σ w.1)
+
+end GaloisAction
+
+end ValuativeRel
 
 namespace ValuativeRel
 
