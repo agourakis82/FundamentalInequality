@@ -40,7 +40,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 1 | `e`, `f`, towers, fundamental inequality; Artin–Schreier defect example for every prime | done | — |
 | 2 | Contrast example `ℚ_p(√p)`: `e = 2`, `f = 1`, `e f = [L:K]` | done | M |
 | 3 | Defectless equality `e f = [L:K]` over complete discretely valued fields | done (equality) | L |
-| 4 | Henselian valued fields: uniqueness of extension, henselization (Kuhlmann §7.8, Ch. 9) | in progress (4A, 4B, 4C done) | XL |
+| 4 | Henselian valued fields: uniqueness of extension, henselization (Kuhlmann §7.8, Ch. 9) | done (4A–4D) | XL |
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | planned | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | planned | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | planned | XL |
@@ -181,7 +181,7 @@ Kuhlmann defines the defect through the henselization (§11.1) and proves
 Ostrowski's sum by passing to henselizations (§7.9). So henselian fields come
 first in the order below.
 
-## Stage 4: henselian valued fields (4A, 4B and 4C complete; 4D next)
+## Stage 4: henselian valued fields (done: 4A–4D)
 
 Stage 4A defines `ValuativeRel.IsHenselian` through `HenselianLocalRing 𝒪[K]`.
 `FundamentalInequality/Henselian/Complete.lean` identifies the maximal-ideal-adic
@@ -221,6 +221,37 @@ characteristics:
 - `Examples/UniqueExtension.lean` exercises these results on purely inseparable extensions,
   `AlgebraicClosure K`, and algebraic extensions of `ℚ_[p]`.
 
+Stage 4D (complete) develops the decomposition field and henselization for valuations of
+arbitrary rank and in all characteristics:
+- `FundamentalInequality/Henselian/DecompositionField.lean` and
+  `FundamentalInequality/Henselian/DecompositionFieldProps.lean`: Krull-topology closedness of the
+  decomposition subgroup (Kuhlmann, Theorem 7.2(a)), the decomposition field
+  `ValuationSubring.decompositionField` / `ValuativeRel.decompositionField` inside
+  `separableClosure K L` for arbitrary normal algebraic extensions `L/K` (§7.1, (7.10)),
+  conjugacy (Corollary 7.4), `Gal(L / Z) = G^d` (§7.1), Lemma 7.9(a)–(f), and restriction to
+  normal subextensions (Lemma 7.10).
+- `FundamentalInequality/Henselian/Henselization.lean`: `ValuativeRel.henselization w` (the
+  decomposition field `(K̃|K, w)^d` inside `AlgebraicClosure K`, §7.8) and the canonical bundled
+  type `ValuativeRel.Henselization K`, henselianity and separability, conjugacy and unique
+  isomorphism (Lemma 7.35), minimality and unique embeddings in `AlgebraicClosure K` (Lemma 7.36),
+  `IsHenselian K ↔ henselization w = ⊥` (Corollary 7.37), and `(E, w)^h = E ⊔ K^h`
+  (Corollary 7.40).
+- `FundamentalInequality/Henselian/UniversalProperty.lean` and
+  `FundamentalInequality/Henselian/IsHenselization.lean`: relative separable closure in any
+  henselian extension is henselian (Corollary 7.38), the universe-polymorphic predicate
+  `ValuativeRel.IsHenselization`, its equivalence with isomorphism to `(K̃|K, w)^d`, the full
+  universe-polymorphic universal property into arbitrary henselian valuative extensions
+  (Theorem 7.39), uniqueness up to unique valuation-preserving `K`-isomorphism, and the converse
+  characterization `IsHenselization.of_universal`.
+- `FundamentalInequality/Henselian/Approximation.lean`,
+  `FundamentalInequality/Henselian/ImmediateFinite.lean`, and
+  `FundamentalInequality/Henselian/Immediate.lean`: simultaneous residue approximation on the
+  integral closure (Lemma 6.60), unique root-value lemma (Lemma 5.6(d)), immediacy of the
+  decomposition field for finite and arbitrary-degree normal extensions via Ax's argument
+  (Lemma 7.12, Remark 7.43), and immediacy of every henselization (Theorem 7.42).
+- `Examples/Henselization.lean` exercises Corollary 7.37, Theorem 7.39 (on `ℚ ↪ ℚ_[p]`),
+  Theorem 7.42, and uniqueness up to unique isomorphism.
+
 - **Statement.** Kuhlmann calls `K` henselian when the valuation extends
   uniquely to every algebraic extension (§7.8; Lemma 7.33 reduces this to finite
   Galois extensions). The target equivalence is with `𝒪[K]` being a henselian
@@ -241,7 +272,7 @@ characteristics:
   - `Mathlib/RingTheory/Valuation/RamificationGroup.lean`:
     `ValuationSubring.decompositionSubgroup`, which Kuhlmann's construction of
     the henselization as a decomposition field needs.
-- **Remaining.** Stage 4D (construction and immediacy of the henselization).
+- **Remaining.** None (Stages 4A–4D are complete; Stage 5 is next).
 - **Difficulty.** XL for the full stage.
 
 ## Stage 5: Ostrowski's sum over all extensions (planned)

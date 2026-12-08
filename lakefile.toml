@@ -25,4 +25,4 @@ globs = ["FundamentalInequality.*"]
 name = "Examples"
 roots = ["Examples.ArtinSchreier", "Examples.Bridge", "Examples.ArtinSchreierDefect",
   "Examples.PadicSqrtP", "Examples.ExtensionExistence", "Examples.Comap", "Examples.Conjugacy",
-  "Examples.UniqueExtension"]
+  "Examples.UniqueExtension", "Examples.Henselization"]
