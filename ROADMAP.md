@@ -40,7 +40,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 1 | `e`, `f`, towers, fundamental inequality; Artin–Schreier defect example for every prime | done | — |
 | 2 | Contrast example `ℚ_p(√p)`: `e = 2`, `f = 1`, `e f = [L:K]` | done | M |
 | 3 | Defectless equality `e f = [L:K]` over complete discretely valued fields | done (equality) | L |
-| 4 | Henselian valued fields: uniqueness of extension, henselization (Kuhlmann §7.8, Ch. 9) | in progress (4A; 4B partial) | XL |
+| 4 | Henselian valued fields: uniqueness of extension, henselization (Kuhlmann §7.8, Ch. 9) | in progress (4A, 4B done) | XL |
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | planned | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | planned | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | planned | XL |
@@ -181,7 +181,7 @@ Kuhlmann defines the defect through the henselization (§11.1) and proves
 Ostrowski's sum by passing to henselizations (§7.9). So henselian fields come
 first in the order below.
 
-## Stage 4: henselian valued fields (4A complete; 4B in progress)
+## Stage 4: henselian valued fields (4A and 4B complete; 4C next)
 
 Stage 4A defines `ValuativeRel.IsHenselian` through `HenselianLocalRing 𝒪[K]`.
 `FundamentalInequality/Henselian/Complete.lean` identifies the maximal-ideal-adic
@@ -190,14 +190,19 @@ rank-at-most-one case. It deduces henselianity when the field is complete,
 including for the trivial valuation. `PadicSqrtP.isHenselian` applies this to
 `ℚ_[p]` for each prime `p`.
 
-Stage 4B establishes the valuation-extension API: restriction (`FundamentalInequality/Comap.lean`),
-the valuation-subring criterion (`FundamentalInequality/ValuationSubring.lean`), existence of
-extensions (`FundamentalInequality/ExtensionExistence.lean`), and the dictionary
+Stage 4B (complete) establishes the valuation-extension API: restriction
+(`FundamentalInequality/Comap.lean`), the valuation-subring criterion
+(`FundamentalInequality/ValuationSubring.lean`), existence of extensions
+(`FundamentalInequality/ExtensionExistence.lean`), the equivariant dictionary
 (`FundamentalInequality/ExtensionDictionary.lean`: `ValuativeRel.valuationSubringEquiv`,
 `ValuativeRel.extensions`, `ValuationSubring.lyingOver`, `ValuativeRel.extensionsEquivLyingOver`,
-`Nonempty` instances, the pointwise Galois action on `lyingOver`, and the decomposition-subgroup
-characterization `ValuativeRel.mem_decompositionSubgroup_iff`). Conjugacy of extensions
-(Kuhlmann, Theorem 6.53) is next in 4B.
+`Nonempty` instances, the Galois actions on both sides, equivariance, and the
+decomposition-subgroup characterization `ValuativeRel.mem_decompositionSubgroup_iff`),
+and conjugacy (`FundamentalInequality/Conjugacy.lean`: center determination and
+incomparability for algebraic extensions — Kuhlmann, Lemma 6.50 and Corollary 6.59;
+uniqueness for purely inseparable extensions — Corollary 6.57; and Galois conjugacy
+for normal extensions of arbitrary degree — Theorem 6.52, both for `ValuationSubring.lyingOver`
+and `ValuativeRel.extensions`).
 
 - **Statement.** Kuhlmann calls `K` henselian when the valuation extends
   uniquely to every algebraic extension (§7.8; Lemma 7.33 reduces this to finite
@@ -219,9 +224,9 @@ characterization `ValuativeRel.mem_decompositionSubgroup_iff`). Conjugacy of ext
   - `Mathlib/RingTheory/Valuation/RamificationGroup.lean`:
     `ValuationSubring.decompositionSubgroup`, which Kuhlmann's construction of
     the henselization as a decomposition field needs.
-- **Remaining.** Conjugacy of extensions (Kuhlmann, Theorem 6.53) to finish 4B,
-  then Stages 4C–4D for the equivalence with unique extension for valuations of
-  arbitrary rank and the construction and immediacy of the henselization.
+- **Remaining.** Stage 4C (equivalence of henselianity with unique extension for
+  valuations of arbitrary rank) and Stage 4D (construction and immediacy of the
+  henselization).
 - **Difficulty.** XL for the full stage.
 
 ## Stage 5: Ostrowski's sum over all extensions (planned)
