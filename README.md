@@ -92,10 +92,26 @@ and `IsHenselization.lean` construct `ValuativeRel.henselization`, `ValuativeRel
 and `ValuativeRel.IsHenselization` and prove Lemmas 7.35–7.36, Corollaries 7.37, 7.38, and 7.40,
 the universe-polymorphic universal property (Theorem 7.39), and uniqueness up to unique
 valuation-preserving isomorphism; `Approximation.lean`, `ImmediateFinite.lean`, and `Immediate.lean`
-prove Lemmas 6.60, 5.6(d), and 7.12 and Theorem 7.42 (every henselization is immediate). The
-remaining roadmap covers Ostrowski's sum over several extensions (Stage 5), the defect (Stage 6),
-higher ramification theory (Stage 7), tame extensions (Stage 8), and comparison with
-`Ideal.ramificationIdx` and `Ideal.inertiaDeg`.
+prove Lemmas 6.60, 5.6(d), and 7.12 and Theorem 7.42 (every henselization is immediate). Stage 5
+is complete: `FundamentalInequality/Ostrowski/Finite.lean` proves finiteness of `A.lyingOver L` and
+`ValuativeRel.extensions K L` for finite extensions `L/K` in full universe generality;
+`Invariants.lean` adds per-extension wrappers `ValuativeRel.extensionRamificationIdx` and
+`ValuativeRel.extensionInertiaDeg` reusing Stage 1's invariants, proves invariance under
+valuation-preserving equivalences and immediate diamonds, and deduces constancy across conjugates in
+normal extensions (Kuhlmann, Corollary 6.55); `DoubleCoset.lean` and `LocalDegree.lean` formalize
+Kuhlmann's Lemmas 7.46 and 7.47 (double cosets `Gal(K̃/K^h) \ Gal(K̃/K) / Gal(K̃/L)`, compositum
+degree sums (7.22)–(7.23), and the bijection with `extensions K L`); `Sum.lean` proves Corollary
+7.48 (local degree sum (7.24)), the local inequality (7.25), Theorem 7.49 (Ostrowski's fundamental
+inequality `∑ w, e(w) * f(w) ≤ [L : K]`, (7.26), in both `Fintype` and `finsum` forms for
+valuations of arbitrary rank and in arbitrary characteristic), `Nat.card (extensions K L) ≤ [L : K]`
+(Corollary 6.56), and Corollary 7.50 (`e * f * g ≤ [L : K]` for normal extensions, (7.27)); and
+`IdealBridge.lean` and `Equality.lean` establish the localization identification
+`IsLocalization.AtPrime B (idealOfLyingOver B)`, the bijection with primes of the integral closure
+(Lemma 6.58), the bridge lemmas comparing valuative `inertiaDeg` (arbitrary rank) and
+`ramificationIdx` (DVR) with `Ideal.inertiaDeg` / `Ideal.ramificationIdx`, and Ostrowski equality
+over a DVR when the integral closure is finite (automatic for separable extensions). The remaining
+roadmap covers the defect (Stage 6), higher ramification theory (Stage 7), and tame extensions
+(Stage 8).
 For local fields the new equality overlaps with
 `TauCeti.ramificationIndex_mul_inertiaDegree`; Tau Ceti is neither imported nor
 restated. The planned work beyond this scope is in [`ROADMAP.md`](ROADMAP.md).
