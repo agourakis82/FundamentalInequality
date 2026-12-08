@@ -6,21 +6,29 @@ Authors: Demetrios Chiuratto Agourakis
 module
 
 import FundamentalInequality.PurelyInseparable
-import Examples.Bridge.Completeness
 import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 
-/-! # Examples of uniqueness for purely inseparable extensions -/
+/-! # Examples of valuation subrings of purely inseparable extensions -/
 
-example (K E : Type*) [Field K] [Field E] [Algebra K E] [ValuativeRel K] :
-    ∃! w : ValuativeRel (perfectClosure K E),
-      letI := w; ValuativeExtension K (perfectClosure K E) :=
-  ValuativeExtension.existsUnique_of_isPurelyInseparable K _
+open ValuativeRel
+
+example (K E : Type*) [Field K] [Field E] [Algebra K E] [ValuativeRel K]
+    (w : ValuativeRel.extensions K (perfectClosure K E)) :
+    (valuationSubringEquiv _ w.val).toSubring =
+      (Subalgebra.perfectClosure (valuation K).valuationSubring (perfectClosure K E)
+        (ringExpChar (perfectClosure K E))).toSubring :=
+  ValuationSubring.toSubring_eq_perfectClosure_of_mem_lyingOver
+    (extensionsEquivLyingOver K _ w).property
 
 example (K L : Type*) [Field K] [Field L] [Algebra K L] [IsPurelyInseparable K L]
-    [ValuativeRel K] : Subsingleton (ArtinSchreierBridge.Extensions K L) :=
-  ⟨fun u v ↦ Subtype.ext (ValuativeExtension.eq_of_isPurelyInseparable u.val v.val u.property
-    v.property)⟩
+    [ValuativeRel K] : Subsingleton (ValuativeRel.extensions K L) :=
+  inferInstance
 
-example (K : Type*) [Field K] [v : ValuativeRel K] :
-    ∃! w : ValuativeRel K, @ValuativeExtension K K _ _ v w _ :=
-  ValuativeExtension.existsUnique_of_isPurelyInseparable K K
+example (K : Type*) [Field K] (A : ValuationSubring K) :
+    A.toSubring = (Subalgebra.perfectClosure A K (ringExpChar K)).toSubring :=
+  ValuationSubring.toSubring_eq_perfectClosure_of_mem_lyingOver (K := K) (L := K)
+    (A := A) (B := A) (by
+      rw [ValuationSubring.mem_lyingOver]
+      ext x
+      change algebraMap K K x ∈ A ↔ x ∈ A
+      simp)

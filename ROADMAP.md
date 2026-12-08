@@ -41,7 +41,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 2 | Contrast example `ℚ_p(√p)`: `e = 2`, `f = 1`, `e f = [L:K]` | done | M |
 | 3 | Defectless equality `e f = [L:K]` over complete discretely valued fields | done (equality) | L |
 | 4 | Henselian valued fields: uniqueness of extension, henselization (Kuhlmann §7.8, Ch. 9) | done (4A–4D) | XL |
-| 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | planned | L |
+| 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | planned | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | planned | XL |
 | 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | planned | XL |
@@ -122,8 +122,10 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
   `FundamentalInequality/DiscreteComplete.lean`
   (`ramificationIdx_mul_inertiaDeg_eq_finrank`), by successive approximation
   over `K` without steps 1 and 2; `Examples/PadicSqrtP/Stage3.lean` checks it
-  on `ℚ_p(√p)`. The bridge lemma of step 4 to `Ideal.ramificationIdx` /
-  `Ideal.inertiaDeg` remains planned.
+  on `ℚ_p(√p)`. The bridge lemmas of step 4 (`inertiaDeg_eq_ideal_inertiaDeg`
+  in arbitrary rank, and `ramificationIdx_eq_ideal_ramificationIdx` in the DVR
+  case) are now implemented in `FundamentalInequality/Ostrowski/IdealBridge.lean`
+  and `FundamentalInequality/Ostrowski/Equality.lean`.
 - **Mathlib found.**
   - `Mathlib/Analysis/Normed/Unbundled/SpectralNorm.lean`:
     `spectralNorm_unique_field_norm_ext`, `spectralNorm_extends`, and the
@@ -275,36 +277,54 @@ arbitrary rank and in all characteristics:
 - **Remaining.** None (Stages 4A–4D are complete; Stage 5 is next).
 - **Difficulty.** XL for the full stage.
 
-## Stage 5: Ostrowski's sum over all extensions (planned)
+## Stage 5: Ostrowski's sum over all extensions (done)
 
-- **Statement.** For a finite `L/K` and a valuation on `K`, the extensions
-  `w₁, …, w_g` to `L` are finite in number and
-  `∑ e(wᵢ) f(wᵢ) ≤ [L:K]` (Kuhlmann, Theorem 7.49, "the fundamental
-  inequality", formula (7.26)). Equality holds, for example, when the valuation
-  ring of `K` is a DVR and its integral closure in `L` is finite over it.
-- **Kuhlmann.** §7.9 "The fundamental inequality": Lemma 7.46 (double cosets
-  and degrees), Lemma 7.47, Corollary 7.48, Theorem 7.49. The proof lifts
-  `L/K` to the henselizations, so it needs Stage 4.
-- **Other route.** An approximation theorem for finitely many incomparable
-  valuations gives the inequality directly, without henselizations. Mathlib
-  has this only for rank one.
-- **Mathlib found.**
-  - `Mathlib/RingTheory/Valuation/LocalSubring.lean`:
-    `LocalSubring.exists_valuationRing_of_isMax`,
-    `LocalSubring.mem_of_isMax_of_isIntegral` (existence of extensions).
-  - `Mathlib/RingTheory/Valuation/Integral.lean`: integrality lemmas for
-    `Valuation.Integers`.
-  - `Mathlib/Analysis/AbsoluteValue/Equivalence.lean`:
-    `AbsoluteValue.denseRange_algebraMap_pi` (weak approximation for finitely
-    many pairwise inequivalent real absolute values).
-  - `Mathlib/RingTheory/RamificationInertia/Basic.lean`:
-    `Ideal.sum_ramification_inertia_eq_finrank`, usable for the equality case
-    once Stage 3's bridge lemma exists.
-- **Missing.** A type of all extensions of a `ValuativeRel` along `K → L` with
-  a `Finite` instance; an approximation theorem for valuations of arbitrary
-  rank (not found). `Extensions` and `sum_le_finrank_of_unique` in
-  `Examples/Bridge/Completeness.lean` cover only the unique-extension case.
-- **Difficulty.** L once Stage 4 exists.
+Stage 5 is complete for valuations of arbitrary rank, in all characteristics, and in full universe
+generality (`K : Type u`, `L : Type v`), following Kuhlmann §7.9 and bridging to Mathlib's
+ideal-theoretic API for the DVR equality case:
+
+- `FundamentalInequality/Ostrowski/Finite.lean`: surjectivity of restriction in towers
+  (`ValuationSubring.restrictLyingOver_surjective`), finiteness of `A.lyingOver L` and
+  `ValuativeRel.extensions K L` for finite extensions `L/K` (`ValuationSubring.instFiniteLyingOver`,
+  `ValuativeRel.instFiniteExtensions`), and transport equivalences along `L ≃ₐ[K] L'`
+  (`ValuationSubring.lyingOverEquivOfAlgEquiv`, `ValuativeRel.extensionsEquivOfAlgEquiv`).
+- `FundamentalInequality/Ostrowski/Invariants.lean`: invariance of `ramificationIdx` and
+  `inertiaDeg` under valuation-preserving `K`-algebra equivalences and immediate diamonds,
+  per-extension wrappers `ValuativeRel.extensionRamificationIdx` and
+  `ValuativeRel.extensionInertiaDeg` reusing Stage 1's definitions, and constancy of `e` and `f`
+  across all extensions in a normal extension (Kuhlmann, Corollary 6.55).
+- `FundamentalInequality/Ostrowski/DoubleCoset.lean` and
+  `FundamentalInequality/Ostrowski/LocalDegree.lean`: Kuhlmann's Lemma 7.46 (double cosets
+  `Gal(K̃/K') \ Gal(K̃/K) / Gal(K̃/L)`, finiteness, compositum degree sums (7.23) for separable
+  `L/K` and (7.22) with `q_i = 1` for separable `K'/K` via `IntermediateField.LinearDisjoint`) and
+  Lemma 7.47 (bijection `ValuativeRel.doubleCosetEquivExtensions` with `extensions K L` and local
+  henselization identification `finrank_henselization_sup_eq`).
+- `FundamentalInequality/Ostrowski/Sum.lean`: Kuhlmann's Corollary 7.48
+  (`ValuativeRel.sum_localDegree_eq_finrank`, equation (7.24)), the local inequality (7.25)
+  combining Stage 1's fundamental inequality on `L^{h(v)} / K^{h(v)}` with Stage 4D immediacy
+  (Theorem 7.42), Theorem 7.49 (`sum_extensionRamificationIdx_mul_extensionInertiaDeg_le_finrank`
+  and `Fintype`-free `finsum_extensionRamificationIdx_mul_extensionInertiaDeg_le_finrank`,
+  equation (7.26)), the cardinality bounds `ValuativeRel.natCard_extensions_le_finrank` and
+  `ValuationSubring.natCard_lyingOver_le_finrank` (Corollary 6.56), Corollary 7.50
+  (`ramificationIdx_mul_inertiaDeg_mul_natCard_le_finrank`, equation (7.27)), and the
+  unique-extension specialization (7.28).
+- `FundamentalInequality/Ostrowski/IdealBridge.lean` and
+  `FundamentalInequality/Ostrowski/Equality.lean`: localization at the center
+  (`ValuationSubring.isLocalization_atPrime_idealOfLyingOver`, from Lemma 6.50), the bijection
+  with primes of `integralClosure A L` (`ValuationSubring.lyingOverEquivPrimesOver`, Lemma 6.58),
+  the bridge lemmas `ValuativeExtension.inertiaDeg_eq_ideal_inertiaDeg` (arbitrary rank) and
+  `ValuativeExtension.ramificationIdx_eq_ideal_ramificationIdx` (DVR), and DVR Ostrowski equality
+  (`sum_extensionRamificationIdx_mul_extensionInertiaDeg_eq_finrank`, separable corollary
+  `sum_extensionRamificationIdx_mul_extensionInertiaDeg_eq_finrank_of_isSeparable`, and `finsum`
+  variant) via Mathlib's `Ideal.sum_ramification_inertia_eq_finrank`.
+- `Examples/Ostrowski.lean` exercises the arbitrary-rank inequality, Corollary 7.50, strict
+  inequality `1 < p` on the Artin–Schreier defect family, equality `2 = 2` on `ℚ_[p](√p)`, and
+  the general separable DVR equality.
+
+- **Remaining / gaps.** Lemma 7.46(b) with general inseparable `K'/K` (exact factors `q_i` in
+  (7.22)) and Lemma 7.46(d) (irreducible factorization over separable `K'`) were not needed for
+  Theorem 7.49 and remain optional; arbitrary-rank weak approximation (the alternative route
+  without henselizations) is likewise not needed. Stage 6 (defect) is next.
 
 ## Stage 6: the defect (planned)
 

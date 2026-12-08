@@ -5,17 +5,13 @@ Authors: Demetrios Chiuratto Agourakis
 -/
 module
 
-public import Mathlib.FieldTheory.PurelyInseparable.Basic
-public import Mathlib.RingTheory.Valuation.ValuationSubring
-public import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
+public import FundamentalInequality.Conjugacy
 
 /-!
-# Unique extension of valuations across purely inseparable field extensions
+# Valuation subrings of purely inseparable field extensions
 
-Write `q` for the exponential characteristic of `K`. For each `x : L`, some power
-`x ^ q ^ n` lies in the image of `K`. Its value in the base field determines whether
-`x` belongs to the valuation ring of any extension. The relative perfect closure of
-the base valuation ring in `L` realizes this membership condition.
+The unique valuation subring of a purely inseparable extension `L/K` lying over
+a valuation subring `A` of `K` is the relative perfect closure of `A` in `L`.
 
 ## References
 
@@ -25,65 +21,35 @@ the base valuation ring in `L` realizes this membership condition.
 
 public section
 
-open ValuativeRel
+namespace ValuationSubring
 
-variable {K L : Type*} [Field K] [Field L] [Algebra K L] [ValuativeRel K]
-  [IsPurelyInseparable K L]
+variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- Two extensions of the same base relation agree on a purely inseparable field extension. -/
-theorem ValuativeExtension.eq_of_isPurelyInseparable
-    (w₁ w₂ : ValuativeRel L)
-    (h₁ : letI := w₁; ValuativeExtension K L) (h₂ : letI := w₂; ValuativeExtension K L) :
-    w₁ = w₂ := by
-  let v (w : ValuativeRel L) := @valuation L _ w
-  have heq : (v w₁).IsEquiv (v w₂) := by
-    rw [Valuation.isEquiv_iff_val_le_one]
-    intro x
-    let q := ringExpChar K
+/-- For purely inseparable `L/K`, the valuation subring of `L` lying over `A` is the relative
+perfect closure of `A` in `L`. -/
+theorem toSubring_eq_perfectClosure_of_mem_lyingOver [IsPurelyInseparable K L]
+    {A : ValuationSubring K} {B : ValuationSubring L} (hB : B ∈ A.lyingOver L) :
+    B.toSubring = (Subalgebra.perfectClosure A L (ringExpChar L)).toSubring := by
+  let q := ringExpChar L
+  let : ExpChar K q := (algebraMap K L).expChar (algebraMap K L).injective q
+  rw [mem_lyingOver] at hB
+  ext x
+  change x ∈ B ↔ x ∈ Subalgebra.perfectClosure A L q
+  rw [Subalgebra.mem_perfectClosure_iff]
+  constructor
+  · intro hx
     obtain ⟨n, a, ha⟩ := IsPurelyInseparable.pow_mem K q x
-    have le_one_iff (w : ValuativeRel L) (hw : letI := w; ValuativeExtension K L) :
-        v w x ≤ 1 ↔ a ≤ᵥ 1 := by
-      let := w
-      rw [← pow_le_one_iff_of_nonneg (zero_le : 0 ≤ v w x) (expChar_pow_pos K q n).ne',
-        ← map_pow, ← ha, ← (v w).map_one, ← map_one (algebraMap K L)]
-      exact ((v w).vle_iff_le).symm.trans (hw.vle_iff_vle a 1)
-    exact (le_one_iff w₁ h₁).trans (le_one_iff w₂ h₂).symm
-  ext x y
-  have vle (w : ValuativeRel L) : w.vle x y ↔ v w x ≤ v w y := by
-    let := w
-    exact (v w).vle_iff_le
-  exact (vle w₁).trans ((heq x y).trans (vle w₂).symm)
+    have ha_mem : a ∈ A := by
+      rw [← hB, mem_comap, ha]
+      exact pow_mem hx _
+    exact ⟨n, ⟨⟨a, ha_mem⟩, by
+      rw [IsScalarTower.algebraMap_apply A K L]
+      change algebraMap K L a = x ^ q ^ n
+      exact ha⟩⟩
+  · rintro ⟨n, a, ha⟩
+    have hq : q ^ n ≠ 0 := pow_ne_zero _ (expChar_pos K q).ne'
+    rw [← valuation_le_one_iff, ← pow_le_one_iff hq, ← map_pow, valuation_le_one_iff, ← ha,
+      IsScalarTower.algebraMap_apply A K L, ← mem_comap, hB]
+    exact a.property
 
-/-- A base relation extends uniquely across a purely inseparable field extension. -/
-theorem ValuativeExtension.existsUnique_of_isPurelyInseparable (K L : Type*)
-    [Field K] [Field L] [Algebra K L] [ValuativeRel K] [IsPurelyInseparable K L] :
-    ∃! w : ValuativeRel L, letI := w; ValuativeExtension K L := by
-  let q := ringExpChar K
-  let A := (valuation K).valuationSubring
-  let f := algebraMap K L
-  let := (f.comp A.toSubring.subtype).toAlgebra
-  let := expChar_of_injective_algebraMap f.injective q
-  let S := Subalgebra.perfectClosure A L q
-  let B : ValuationSubring L := .ofSubring S.toSubring fun x ↦ by
-    obtain ⟨n, a, ha⟩ := IsPurelyInseparable.pow_mem K q x
-    rcases A.mem_or_inv_mem a with h | h
-    · exact Or.inl ⟨n, ⟨a, h⟩, ha⟩
-    · exact Or.inr ⟨n, ⟨a⁻¹, h⟩, by
-        change f a⁻¹ = x⁻¹ ^ q ^ n
-        rw [map_inv₀, inv_pow, ← ha]⟩
-  have hrest : (B.valuation.comap f).IsEquiv (valuation K) := by
-    rw [Valuation.isEquiv_iff_val_le_one]
-    intro a
-    rw [Valuation.comap_apply, B.valuation_le_one_iff]
-    change f a ∈ S ↔ a ∈ A
-    refine ⟨?_, fun ha ↦ S.algebraMap_mem ⟨a, ha⟩⟩
-    rintro ⟨n, b, hb⟩
-    change f (b : K) = (f a) ^ q ^ n at hb
-    have hb_eq : (b : K) = a ^ q ^ n := f.injective (hb.trans (map_pow f a _).symm)
-    apply (pow_le_one_iff_of_nonneg (zero_le : 0 ≤ valuation K a) (expChar_pow_pos K q n).ne').mp
-    rw [← map_pow, ← hb_eq]
-    exact b.property
-  let w := ValuativeRel.ofValuation B.valuation
-  have hw : letI := w; ValuativeExtension K L :=
-    ⟨fun a b ↦ (hrest a b).trans (valuation K).vle_iff_le.symm⟩
-  exact ⟨w, hw, fun w' hw' ↦ ValuativeExtension.eq_of_isPurelyInseparable w' w hw' hw⟩
+end ValuationSubring
