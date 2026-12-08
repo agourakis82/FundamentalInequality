@@ -79,7 +79,13 @@ proves that the valuation ring is henselian. Stage 4B is complete and provides t
 (`ValuativeRel.mem_decompositionSubgroup_iff`), uniqueness for purely inseparable
 extensions (Kuhlmann, Corollary 6.57), incomparability (Corollary 6.59), and
 conjugacy of extensions for normal extensions of arbitrary degree (Kuhlmann,
-Theorem 6.52). Stage 4C (equivalence of henselianity with unique extension) is next. The remaining roadmap covers Ostrowski's sum over
+Theorem 6.52). Stage 4C is complete: `FundamentalInequality/Henselian/Decomposition.lean`
+gives the decomposition-group criterion for uniqueness in normal extensions (Kuhlmann, §7.1,
+(7.1), Remark 7.1, and Theorem 6.52), and `FundamentalInequality/Henselian/UniqueExtension.lean`
+defines `ValuativeRel.HasUniqueExtensions`, proves Kuhlmann's Lemmas 7.33 and 7.34, and
+establishes the full equivalence `ValuativeRel.isHenselian_iff_hasUniqueExtensions` (Kuhlmann,
+Theorem 9.1(3)/(4)) for valuations of arbitrary rank. Stage 4D (construction and immediacy of
+the henselization) is next. The remaining roadmap covers Ostrowski's sum over
 several extensions, henselization, general uniqueness of extension, the defect,
 and comparison with `Ideal.ramificationIdx` and `Ideal.inertiaDeg`.
 For local fields the new equality overlaps with
