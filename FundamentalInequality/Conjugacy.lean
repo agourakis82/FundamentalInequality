@@ -9,11 +9,53 @@ public import FundamentalInequality.ExtensionDictionary
 public import Mathlib.FieldTheory.Galois.Infinite
 public import Mathlib.FieldTheory.Galois.Profinite
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
+public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Invariant.Profinite
 public import Mathlib.RingTheory.Valuation.LocalSubring
 
 /-!
 # Conjugacy of extensions of a valuation
+
+Let `L/K` be a field extension, `A` a valuation subring of `K` and `R = integralClosure A L`.
+This file proves that the valuation subrings of `L` lying over `A` are determined by their
+centers on `R`, that they are unique when `L/K` is purely inseparable, and that they are
+conjugate under `L ≃ₐ[K] L` when `L/K` is normal (of arbitrary degree). The same statements are
+transported to the extensions `ValuativeRel.extensions K L` of a valuative relation on `K`.
+
+## Main definitions
+
+* `ValuationSubring.idealOfLyingOver` : the center `M_B ∩ R` on `R` of a valuation subring `B`
+  of `L` lying over `A`, as an ideal of `R`.
+
+## Main results
+
+* `ValuationSubring.isMaximal_idealOfLyingOver` : the center is a maximal ideal of `R`
+  (Kuhlmann, Lemmas 6.49 and 6.50).
+* `ValuationSubring.exists_isIntegral_mul_eq`, `ValuationSubring.idealOfLyingOver_injective` :
+  for algebraic `L/K`, every element of `B` is a quotient `r / s` of elements of `R` with
+  `s ∉ M_B`, so `B` is determined by its center (Kuhlmann, Lemma 6.50).
+* `ValuationSubring.eq_of_le_of_mem_lyingOver` : incomparability (Kuhlmann, Corollary 6.59).
+* `ValuationSubring.instSubsingletonLyingOver`, `ValuativeRel.instSubsingletonExtensions` :
+  uniqueness of the extension for purely inseparable `L/K` (Kuhlmann, Corollary 6.57).
+* `ValuationSubring.exists_smul_eq_of_mem_lyingOver`, `ValuationSubring.isPretransitive_lyingOver`,
+  `ValuativeRel.isPretransitive_extensions`, `ValuativeRel.exists_comap_eq_of_mem_extensions` :
+  for normal `L/K`, any two extensions are conjugate under `L ≃ₐ[K] L`
+  (Kuhlmann, Theorem 6.52; Theorem 6.53 is its consequence for arbitrary algebraic extensions,
+  phrased with embeddings into an algebraic closure).
+
+## Implementation notes
+
+For Galois `L/K` we use Mathlib's transitivity of a profinite group on the primes of an
+invariant extension (`Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite`), applied to
+`Gal(L/K)` with its Krull topology acting on `R` with the discrete topology; this replaces
+Kuhlmann's Lemma 6.51 and his compactness argument. The normal case is reduced to the Galois
+case through the separable closure of `K` in `L`, over which `L` is purely inseparable.
+
+## References
+
+* [F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], §6.6 (“Extensions of a valuation to
+  an algebraic field extension”), Lemmas 6.49–6.51, Theorems 6.52 and 6.53, Corollaries 6.57
+  and 6.59, and Theorem 4.14.
 -/
 
 @[expose] public section
@@ -169,7 +211,7 @@ theorem eq_of_mem_lyingOver [Algebra.IsAlgebraic K L] {A : ValuationSubring K}
 
 instance instSubsingletonLyingOver [IsPurelyInseparable K L] (A : ValuationSubring K) :
     Subsingleton (A.lyingOver L) := by
-  refine ⟨fun B B' ↦ Subtype.ext (ext fun x ↦ ?_)⟩
+  refine ⟨fun B B' ↦ Subtype.ext (SetLike.ext fun x ↦ ?_)⟩
   obtain ⟨n, a, ha⟩ := IsPurelyInseparable.pow_mem K (ringExpChar K) x
   have hq : ringExpChar K ^ n ≠ 0 := pow_ne_zero _ (expChar_pos K _).ne'
   have key (C : A.lyingOver L) : x ∈ (C : ValuationSubring L) ↔ a ∈ A := by
@@ -186,9 +228,10 @@ theorem mem_nonunits_smul_iff {σ : L ≃ₐ[K] L} {B : ValuationSubring L} {x :
 
 section Galois
 
-variable [IsGalois K L] (A : ValuationSubring K)
+variable (A : ValuationSubring K)
 
 /-- The Galois group acts on the integral closure of `A` in `L`. -/
+@[instance_reducible]
 private noncomputable def integralClosureAction :
     MulSemiringAction Gal(L/K) (integralClosure A L) where
   smul σ r := ⟨σ r, r.2.map ((σ : L →ₐ[K] L).restrictScalars A)⟩
@@ -207,9 +250,9 @@ private theorem coe_smul_integralClosure (σ : Gal(L/K)) (r : integralClosure A 
 
 private instance : SMulCommClass Gal(L/K) A (integralClosure A L) where
   smul_comm σ a r := Subtype.ext <| by
-    simp [coe_smul_integralClosure, Algebra.smul_def, IsScalarTower.algebraMap_apply A K L]
+    simp [Algebra.smul_def, IsScalarTower.algebraMap_apply A K L]
 
-private instance : Algebra.IsInvariant A (integralClosure A L) Gal(L/K) where
+private instance [IsGalois K L] : Algebra.IsInvariant A (integralClosure A L) Gal(L/K) where
   isInvariant r hr := by
     have hfix : ∀ σ : Gal(L/K), σ r = r := fun σ ↦ congrArg Subtype.val (hr σ)
     obtain ⟨k, hk⟩ := IntermediateField.mem_bot.mp ((InfiniteGalois.mem_bot_iff_fixed _).mpr hfix)
@@ -220,7 +263,7 @@ private instance : Algebra.IsInvariant A (integralClosure A L) Gal(L/K) where
     obtain ⟨a, rfl⟩ := IsIntegrallyClosed.algebraMap_eq_of_integral hint
     exact ⟨a, Subtype.ext (by simpa [IsScalarTower.algebraMap_apply A K L] using hk)⟩
 
-private theorem exists_smul_eq_of_isGalois {B B' : ValuationSubring L}
+private theorem exists_smul_eq_of_isGalois [IsGalois K L] {B B' : ValuationSubring L}
     (hB : B ∈ A.lyingOver L) (hB' : B' ∈ A.lyingOver L) : ∃ σ : Gal(L/K), σ • B = B' := by
   let R := integralClosure A L
   let : TopologicalSpace R := ⊥
@@ -229,14 +272,21 @@ private theorem exists_smul_eq_of_isGalois {B B' : ValuationSubring L}
     refine continuousSMul_iff_stabilizer_isOpen.mpr fun r ↦ ?_
     convert stabilizer_isOpen_of_isIntegral (K := K) (r : L) using 2
     ext σ
-    simp [MulAction.mem_stabilizer_iff, Subtype.ext_iff, coe_smul_integralClosure]
+    rw [MulAction.mem_stabilizer_iff,
+      MulAction.mem_stabilizer_iff, Subtype.ext_iff, coe_smul_integralClosure]
+    rfl
   let P (C : ValuationSubring L) (hC : C ∈ A.lyingOver L) : Ideal R :=
     (IsLocalRing.maximalIdeal C).comap ((R.val : R →+* L).codRestrict C
-      fun r ↦ mem_of_isIntegral (mem_lyingOver.mp hC).ge r.2)
+      fun r ↦ mem_of_isIntegral (mem_lyingOver.mp hC).ge ((mem_integralClosure_iff _ _).mp r.2))
   have hP (C : ValuationSubring L) (hC : C ∈ A.lyingOver L) (r : R) :
       r ∈ P C hC ↔ (r : L) ∈ C.nonunits := by
     rw [Ideal.mem_comap, ← coe_mem_nonunits_iff]
     rfl
+  have hPp (C : ValuationSubring L) (hC : C ∈ A.lyingOver L) : (P C hC).IsPrime :=
+    Ideal.IsPrime.comap _
+  clear_value P
+  have := hPp B hB
+  have := hPp B' hB'
   have hunder : (P B hB).under A = (P B' hB').under A := by
     ext a
     rw [Ideal.under, Ideal.mem_comap, Ideal.mem_comap, hP, hP]
@@ -247,7 +297,7 @@ private theorem exists_smul_eq_of_isGalois {B B' : ValuationSubring L}
     (G := Gal(L/K)) (P B hB) (P B' hB') hunder
   refine ⟨σ, eq_of_mem_lyingOver (smul_mem_lyingOver σ hB) hB' fun x hx ↦ ?_⟩
   rw [mem_nonunits_smul_iff, ← hP B' hB' ⟨x, hx⟩, hσ, Ideal.mem_pointwise_smul_iff_inv_smul_mem,
-    hP]
+    hP B hB]
   rfl
 
 end Galois
