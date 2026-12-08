@@ -15,13 +15,24 @@ public import Mathlib.FieldTheory.Normal.Closure
 # Unique extension of valuations and henselian valued fields
 
 In Kuhlmann's *Valuation Theory* (§7.8), a valued field `(K, v)` is called *henselian* if `v`
-admits a unique extension to every algebraic field extension of `K`. This file defines that
-condition as `ValuativeRel.HasUniqueExtensions K` and develops its characterizations:
+admits a unique extension to every algebraic field extension of `K`, while
+`ValuativeRel.IsHenselian` asserts the simple-root form of Hensel's Lemma
+(`HenselianLocalRing 𝒪[K]`). This file defines the unique-extension property as
+`ValuativeRel.HasUniqueExtensions K` and proves its full equivalence with
+`ValuativeRel.IsHenselian K` for valuations of arbitrary rank:
 
 * Reduction to `AlgebraicClosure K` and to finite Galois extensions, stability under algebraic
   extensions, and the separably closed case (Kuhlmann, Lemma 7.33).
 * Characterization via valuation-preserving embeddings into an algebraically closed valued field
   (Kuhlmann, Lemma 7.34).
+* `HasUniqueExtensions K → IsHenselian K` (Kuhlmann, Theorem 9.1(3)/(4), "henselian ⇒ Hensel's
+  Lemma"): by Galois invariance of the unique extension to `AlgebraicClosure K`, the unique root
+  lifting a simple residue root is fixed by `Gal(K̃/K)` and separable, hence lies in `𝒪[K]`.
+* `IsHenselian K → HasUniqueExtensions K` (Kuhlmann, Theorem 9.1, Nagata's argument): for a finite
+  Galois extension `L/K` with two distinct valuation subrings lying over `A`, Chinese Remainder on
+  `integralClosure A L` and multiplication over the decomposition subgroup produce an integral
+  element `b ∉ K` whose minimal polynomial over `A` reduces to `(X - 1) * X^k` modulo `B₁`, yielding
+  a root in `A` by Hensel's Lemma and contradicting irreducibility.
 
 ## Main definitions
 
@@ -46,11 +57,26 @@ condition as `ValuativeRel.HasUniqueExtensions K` and develops its characterizat
 * `ValuativeRel.HasUniqueExtensions.comap_eq_of_ringHom`,
   `ValuativeRel.hasUniqueExtensions_iff_forall_comap_eq` :
   Kuhlmann, Lemma 7.34.
+* `ValuationSubring.henselianLocalRing_of_subsingleton_lyingOver_algebraicClosure`,
+  `ValuativeRel.IsHenselian.of_subsingleton_extensions_algebraicClosure`,
+  `ValuativeRel.IsHenselian.of_hasUniqueExtensions` :
+  unique extension implies `IsHenselian` (Kuhlmann, Theorem 9.1(3)/(4)).
+* `ValuationSubring.subsingleton_lyingOver_of_henselianLocalRing`,
+  `ValuativeRel.HasUniqueExtensions.of_isHenselian` :
+  `IsHenselian` implies unique extension (Kuhlmann, Theorem 9.1).
+* `ValuativeRel.isHenselian_iff_hasUniqueExtensions`,
+  `ValuativeRel.isHenselian_iff_subsingleton_extensions_algebraicClosure`,
+  `ValuativeRel.isHenselian_iff_forall_finite_isGalois`,
+  `ValuativeRel.IsHenselian.subsingleton_extensions`,
+  `ValuativeRel.IsHenselian.of_isSepClosed`,
+  `ValuativeRel.IsHenselian.of_algebraic` :
+  equivalence of `IsHenselian` and `HasUniqueExtensions` and its immediate corollaries.
 
 ## References
 
 * [F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Corollary 4.11 (existence of extensions),
-  Corollary 6.57 (purely inseparable uniqueness), §7.8, Lemmas 7.33 and 7.34.
+  Lemma 6.50, Theorem 6.52, Corollary 6.57, §7.8 (Lemmas 7.33 and 7.34), and Chapter 9,
+  Theorem 9.1 (equivalent forms of Hensel's Lemma).
 -/
 
 @[expose] public section
@@ -558,3 +584,333 @@ theorem ValuativeRel.IsHenselian.of_hasUniqueExtensions {K : Type u} [Field K] [
   ValuativeRel.IsHenselian.of_subsingleton_extensions_algebraicClosure (h (AlgebraicClosure K))
 
 end UniqueToHenselian
+
+/-!
+### Hensel's Lemma implies unique extension (Kuhlmann, Theorem 9.1)
+-/
+
+section HenselianToUnique
+
+open Polynomial
+open scoped Pointwise ValuativeRel
+
+private theorem ideal_sup_finset_inf_eq_top {R ι : Type*} [CommRing R] {I : Ideal R}
+    {s : Finset ι} {J : ι → Ideal R} (h : ∀ i ∈ s, I ⊔ J i = ⊤) :
+    I ⊔ s.inf J = ⊤ := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a t _ ih =>
+    rw [Finset.inf_insert]
+    have ha : I ⊔ J a = ⊤ := h a (Finset.mem_insert_self a t)
+    have ht : I ⊔ t.inf J = ⊤ := ih fun i hi ↦ h i (Finset.mem_insert_of_mem hi)
+    have hmul : I ⊔ J a * t.inf J = ⊤ := by
+      rw [← Ideal.isCoprime_iff_sup_eq] at ha ht ⊢
+      exact ha.mul_right ht
+    exact eq_top_iff.mpr (hmul ▸ sup_le_sup_left Ideal.mul_le_inf I)
+
+/-- If a valuation subring `A` of `K` is a henselian local ring, then `A` admits a unique
+valuation subring lying over it in every finite Galois extension `L/K`
+(Nagata's argument, [F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Theorem 9.1). -/
+theorem ValuationSubring.subsingleton_lyingOver_of_henselianLocalRing
+    {K L : Type*} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
+    (A : ValuationSubring K) [HenselianLocalRing A] :
+    Subsingleton (A.lyingOver L) := by
+  classical
+  refine ⟨fun B₁ B₂ ↦ ?_⟩
+  by_contra hne
+  have hsurj : Function.Surjective (fun σ : L ≃ₐ[K] L ↦ σ • B₁) :=
+    fun B ↦ MulAction.exists_smul_eq (L ≃ₐ[K] L) B₁ B
+  have : Finite (A.lyingOver L) := Finite.of_surjective _ hsurj
+  let : Fintype (A.lyingOver L) := Fintype.ofFinite _
+  let R := integralClosure A L
+  let S : Finset (A.lyingOver L) := Finset.univ.erase B₁
+  have hcop : idealOfLyingOver B₁ ⊔ S.inf idealOfLyingOver = ⊤ := by
+    refine ideal_sup_finset_inf_eq_top fun B hB ↦ ?_
+    have hBne : B ≠ B₁ := (Finset.mem_erase.mp hB).1
+    have hm_ne : idealOfLyingOver B₁ ≠ idealOfLyingOver B :=
+      fun heq ↦ hBne (idealOfLyingOver_injective A heq).symm
+    exact (isMaximal_idealOfLyingOver B₁).coprime_of_ne (isMaximal_idealOfLyingOver B) hm_ne
+  have h1mem : (1 : R) ∈ idealOfLyingOver B₁ ⊔ S.inf idealOfLyingOver := hcop ▸ Submodule.mem_top
+  obtain ⟨x, hx, y, hy, hxy⟩ := Submodule.mem_sup.mp h1mem
+  let a : L := y.1
+  have ha_int : IsIntegral A a := (mem_integralClosure_iff _ _).mp y.2
+  have h1sub : 1 - a ∈ B₁.1.nonunits := by
+    have hx_eq : (x : L) = 1 - a := by
+      have h1 : (x : L) + a = 1 := congrArg Subtype.val hxy
+      exact eq_sub_of_add_eq h1
+    rw [← hx_eq]
+    exact (mem_idealOfLyingOver_iff B₁).mp hx
+  have ha_other (B : A.lyingOver L) (hB : B ≠ B₁) : a ∈ B.1.nonunits := by
+    have hBS : B ∈ S := Finset.mem_erase.mpr ⟨hB, Finset.mem_univ B⟩
+    have hle : S.inf idealOfLyingOver ≤ idealOfLyingOver B := Finset.inf_le hBS
+    exact (mem_idealOfLyingOver_iff B).mp (hle hy)
+  let D := B₁.1.decompositionSubgroup K
+  let : Fintype D := Fintype.ofFinite D
+  let b : L := ∏ σ : D, (σ : L ≃ₐ[K] L) a
+  have hσa_int (σ : L ≃ₐ[K] L) : IsIntegral A (σ a) :=
+    ha_int.map ((σ : L →ₐ[K] L).restrictScalars A)
+  have hb_int : IsIntegral A b := by
+    have hmem : b ∈ integralClosure A L :=
+      Subalgebra.prod_mem _ fun σ _ ↦ (mem_integralClosure_iff _ _).mpr (hσa_int σ)
+    exact (mem_integralClosure_iff _ _).mp hmem
+  have hmemB₁ {z : L} (hz : IsIntegral A z) : z ∈ B₁.1 :=
+    mem_of_isIntegral (mem_lyingOver.mp B₁.2).ge hz
+  have hb_fixed (τ : D) : (τ : L ≃ₐ[K] L) b = b := by
+    simp only [b, map_prod]
+    refine Fintype.prod_equiv (Equiv.mulLeft τ) _ _ fun σ ↦ ?_
+    rfl
+  have hres_b : IsLocalRing.residue B₁.1 ⟨b, hmemB₁ hb_int⟩ = 1 := by
+    have hb_prod : (⟨b, hmemB₁ hb_int⟩ : B₁.1) =
+        ∏ σ : D, (⟨(σ : L ≃ₐ[K] L) a, hmemB₁ (hσa_int σ)⟩ : B₁.1) := by
+      apply Subtype.ext
+      change b = B₁.1.subtype _
+      rw [map_prod]
+      rfl
+    rw [hb_prod, map_prod]
+    refine Finset.prod_eq_one fun σ _ ↦ ?_
+    rw [← sub_eq_zero, ← map_one (IsLocalRing.residue B₁.1), ← map_sub,
+      IsLocalRing.residue_eq_zero_iff, ← coe_mem_nonunits_iff]
+    have hσB₁ : (σ : L ≃ₐ[K] L) • B₁.1 = B₁.1 := MulAction.mem_stabilizer_iff.mp σ.2
+    have hcoe : (((⟨(σ : L ≃ₐ[K] L) a, hmemB₁ (hσa_int σ)⟩ : B₁.1) - 1 : B₁.1) : L) =
+        -((σ : L ≃ₐ[K] L) (1 - a)) := by
+      simp [map_sub]
+    rw [hcoe]
+    refine B₁.1.nonunits.neg_mem ?_
+    rw [← hσB₁, mem_nonunits_smul_iff, AlgEquiv.aut_inv, AlgEquiv.symm_apply_apply]
+    exact h1sub
+  have hres_τb (τ : L ≃ₐ[K] L) (hτ : τ ∉ D) :
+      IsLocalRing.residue B₁.1
+        ⟨τ b, hmemB₁ (hb_int.map ((τ : L →ₐ[K] L).restrictScalars A))⟩ = 0 := by
+    have hτb_prod : (⟨τ b, hmemB₁ (hb_int.map ((τ : L →ₐ[K] L).restrictScalars A))⟩ : B₁.1) =
+        ∏ σ : D, (⟨(τ * (σ : L ≃ₐ[K] L)) a, hmemB₁ (hσa_int (τ * σ))⟩ : B₁.1) := by
+      apply Subtype.ext
+      change τ b = B₁.1.subtype _
+      rw [map_prod]
+      simp [map_prod]
+    rw [hτb_prod, map_prod]
+    refine Finset.prod_eq_zero (Finset.mem_univ (1 : D)) ?_
+    rw [IsLocalRing.residue_eq_zero_iff, ← coe_mem_nonunits_iff]
+    change (τ * (1 : L ≃ₐ[K] L)) a ∈ B₁.1.nonunits
+    rw [mul_one]
+    have hinv_ne : τ⁻¹ • B₁ ≠ B₁ := by
+      intro heq
+      have hinvD : τ⁻¹ ∈ D := MulAction.mem_stabilizer_iff.mpr (congrArg Subtype.val heq)
+      exact hτ (inv_mem_iff.mp hinvD)
+    have ha_inv : a ∈ (τ⁻¹ • B₁.1).nonunits := ha_other (τ⁻¹ • B₁) hinv_ne
+    rw [mem_nonunits_smul_iff, inv_inv] at ha_inv
+    exact ha_inv
+  let iAB : A →+* B₁.1 :=
+    ((algebraMap K L).comp A.subtype).codRestrict B₁.1.toSubring fun z ↦ by
+      have hz : z.1 ∈ B₁.1.comap (algebraMap K L) := by
+        rw [mem_lyingOver.mp B₁.2]
+        exact z.2
+      exact hz
+  let φ : A →+* IsLocalRing.ResidueField B₁.1 := (IsLocalRing.residue B₁.1).comp iAB
+  have hφ_zero (z : A) : φ z = 0 ↔ z ∈ IsLocalRing.maximalIdeal A := by
+    change IsLocalRing.residue B₁.1 (iAB z) = 0 ↔ _
+    rw [IsLocalRing.residue_eq_zero_iff, ← coe_mem_nonunits_iff, ← coe_mem_nonunits_iff]
+    exact algebraMap_mem_nonunits_iff B₁.2
+  let f : A[X] := minpoly A b
+  have hf_monic : f.Monic := minpoly.monic hb_int
+  have hf_mapK : f.map A.subtype = minpoly K b :=
+    (minpoly.isIntegrallyClosed_eq_field_fractions' K hb_int).symm
+  let fL : L[X] := (minpoly K b).map (algebraMap K L)
+  have hfB_mapL : (f.map iAB).map B₁.1.subtype = fL := by
+    dsimp only [fL]
+    rw [map_map, ← hf_mapK, map_map]
+    rfl
+  have hfL_splits : fL.Splits := (inferInstance : Normal K L).splits b
+  have hfL_monic : fL.Monic := (minpoly.monic hb_int.tower_top).map _
+  have hfL_sep : fL.Separable := Polynomial.Separable.map (Algebra.IsSeparable.isSeparable K b)
+  have hroot_conj (r : L) (hr : r ∈ fL.roots) : ∃ τ : L ≃ₐ[K] L, τ b = r := by
+    have hev : aeval r (minpoly K b) = 0 := by
+      rw [aeval_def, eval₂_eq_eval_map]
+      exact (mem_roots hfL_monic.ne_zero).mp hr
+    exact minpoly.exists_algEquiv_of_root' (Algebra.IsAlgebraic.isAlgebraic b) hev
+  have hroot_mem (r : L) (hr : r ∈ fL.roots) : r ∈ B₁.1 := by
+    obtain ⟨τ, rfl⟩ := hroot_conj r hr
+    exact hmemB₁ (hb_int.map ((τ : L →ₐ[K] L).restrictScalars A))
+  have hfB_prod :
+      f.map iAB = (fL.roots.attach.map fun r ↦ X - C (⟨r.1, hroot_mem r.1 r.2⟩ : B₁.1)).prod := by
+    apply Polynomial.map_injective B₁.1.subtype Subtype.val_injective
+    rw [hfB_mapL, Polynomial.map_multiset_prod, Multiset.map_map]
+    conv_lhs => rw [hfL_splits.eq_prod_roots_of_monic hfL_monic]
+    have hfun : (Polynomial.map B₁.1.subtype ∘
+          fun r : {x // x ∈ fL.roots} ↦ X - C (⟨r.1, hroot_mem r.1 r.2⟩ : B₁.1)) =
+        (fun r ↦ X - C r) ∘ Subtype.val := by
+      funext ⟨r, hr⟩
+      simp
+    rw [hfun, ← Multiset.map_map, Multiset.attach_map_val]
+  have hb_mem_roots : b ∈ fL.roots := by
+    rw [mem_roots hfL_monic.ne_zero, Polynomial.IsRoot.def]
+    have := minpoly.aeval K b
+    rwa [aeval_def, eval₂_eq_eval_map] at this
+  have hnodup : fL.roots.Nodup := nodup_roots hfL_sep
+  have hfφ_eq :
+      f.map φ = (X - 1) * X ^ (fL.roots.erase b).card := by
+    have h1 : f.map φ = (f.map iAB).map (IsLocalRing.residue B₁.1) := (map_map iAB _ f).symm
+    rw [h1, hfB_prod, Polynomial.map_multiset_prod, Multiset.map_map]
+    have hmap_eq :
+        (fL.roots.attach.map (Polynomial.map (IsLocalRing.residue B₁.1) ∘
+          fun r : {x // x ∈ fL.roots} ↦ X - C (⟨r.1, hroot_mem r.1 r.2⟩ : B₁.1))) =
+        fL.roots.map fun r ↦ if r = b then X - 1 else X := by
+      have hpoint (r : {x // x ∈ fL.roots}) :
+          (X - C (⟨r.1, hroot_mem r.1 r.2⟩ : B₁.1)).map (IsLocalRing.residue B₁.1) =
+            if r.1 = b then X - 1 else X := by
+        rw [Polynomial.map_sub, map_X, map_C]
+        split_ifs with hrb
+        · have : (⟨r.1, hroot_mem r.1 r.2⟩ : B₁.1) = ⟨b, hmemB₁ hb_int⟩ := Subtype.ext hrb
+          rw [this, hres_b, map_one]
+        · obtain ⟨τ, hτr⟩ := hroot_conj r.1 r.2
+          have hτnotD : τ ∉ D := fun hτD ↦ hrb (hτr ▸ hb_fixed ⟨τ, hτD⟩)
+          have hres0 : IsLocalRing.residue B₁.1 ⟨r.1, hroot_mem r.1 r.2⟩ = 0 := by
+            have : (⟨r.1, hroot_mem r.1 r.2⟩ : B₁.1) =
+                ⟨τ b, hmemB₁ (hb_int.map ((τ : L →ₐ[K] L).restrictScalars A))⟩ :=
+              Subtype.ext hτr.symm
+            rw [this]
+            exact hres_τb τ hτnotD
+          rw [hres0, map_zero, sub_zero]
+      have hfun : (Polynomial.map (IsLocalRing.residue B₁.1) ∘
+            fun r : {x // x ∈ fL.roots} ↦ X - C (⟨r.1, hroot_mem r.1 r.2⟩ : B₁.1)) =
+          (fun r ↦ if r = b then X - 1 else X) ∘ Subtype.val := funext hpoint
+      rw [hfun, ← Multiset.map_map, Multiset.attach_map_val]
+    rw [hmap_eq]
+    nth_rw 1 [← Multiset.cons_erase hb_mem_roots]
+    simp only [Multiset.map_cons, Multiset.prod_cons, ↓reduceIte]
+    congr 1
+    have hnotmem : b ∉ fL.roots.erase b := hnodup.notMem_erase
+    have hconst :
+        (fL.roots.erase b).map
+            (fun r ↦ if r = b then (X - 1 : (IsLocalRing.ResidueField B₁.1)[X]) else X) =
+          Multiset.replicate (fL.roots.erase b).card X := by
+      rw [Multiset.eq_replicate]
+      refine ⟨by simp, fun p hp ↦ ?_⟩
+      obtain ⟨r, hr, rfl⟩ := Multiset.mem_map.mp hp
+      have hne_b : r ≠ b := fun h ↦ hnotmem (h ▸ hr)
+      simp [hne_b]
+    rw [hconst, Multiset.prod_replicate]
+  have hf_eval1 : f.eval 1 ∈ IsLocalRing.maximalIdeal A := by
+    rw [← hφ_zero]
+    have h1 : φ (f.eval 1) = (f.map φ).eval 1 := by
+      have := (eval_map_apply (f := φ) (p := f) (x := 1)).symm
+      rwa [map_one] at this
+    rw [h1, hfφ_eq]
+    simp
+  have hf_deriv1 : IsUnit (f.derivative.eval 1) := by
+    rw [← IsLocalRing.notMem_maximalIdeal, ← hφ_zero]
+    have h1 : φ (f.derivative.eval 1) = (f.map φ).derivative.eval 1 := by
+      rw [derivative_map]
+      have := (eval_map_apply (f := φ) (p := f.derivative) (x := 1)).symm
+      rwa [map_one] at this
+    rw [h1, hfφ_eq]
+    simp [derivative_mul]
+  obtain ⟨c, hc_root, -⟩ := HenselianLocalRing.is_henselian f hf_monic 1 hf_eval1 hf_deriv1
+  have hc_min : (minpoly K b).eval (c : K) = 0 := by
+    rw [← hf_mapK]
+    have h1 := eval_map_apply (f := A.subtype) (p := f) (x := c)
+    rw [hc_root, map_zero] at h1
+    exact h1
+  have hdvd : X - C (c : K) ∣ minpoly K b := Polynomial.dvd_iff_isRoot.mpr hc_min
+  have hmin_eq : minpoly K b = X - C (c : K) := by
+    have hirr_lin : Irreducible (X - C (c : K)) := Polynomial.irreducible_X_sub_C (c : K)
+    have hirr_min : Irreducible (minpoly K b) := minpoly.irreducible hb_int.tower_top
+    obtain ⟨q, hq⟩ := hdvd
+    have hqunit : IsUnit q := (hirr_min.isUnit_or_isUnit hq).resolve_left hirr_lin.not_isUnit
+    have hassoc : Associated (X - C (c : K)) (minpoly K b) := ⟨hqunit.unit, hq.symm⟩
+    exact (Polynomial.eq_of_monic_of_associated (Polynomial.monic_X_sub_C _)
+      (minpoly.monic hb_int.tower_top) hassoc).symm
+  have hb_eq_c : b = algebraMap K L (c : K) := by
+    have h0 := minpoly.aeval K b
+    rw [hmin_eq, map_sub, aeval_X, aeval_C, sub_eq_zero] at h0
+    exact h0
+  obtain ⟨τ, hτ⟩ := MulAction.exists_smul_eq (L ≃ₐ[K] L) B₁ B₂
+  have hτnotD : τ ∉ D := fun hτD ↦ by
+    have : τ • B₁ = B₁ := Subtype.ext (MulAction.mem_stabilizer_iff.mp hτD)
+    exact hne (this.symm.trans hτ)
+  have hτb_eq : τ b = b := by
+    rw [hb_eq_c, AlgEquiv.commutes]
+  have h01 : (1 : IsLocalRing.ResidueField B₁.1) = 0 := by
+    rw [← hres_b]
+    have hsub : (⟨b, hmemB₁ hb_int⟩ : B₁.1) =
+        ⟨τ b, hmemB₁ (hb_int.map ((τ : L →ₐ[K] L).restrictScalars A))⟩ := Subtype.ext hτb_eq.symm
+    rw [hsub]
+    exact hres_τb τ hτnotD
+  exact one_ne_zero h01
+
+/-- A henselian valued field (`HenselianLocalRing 𝒪[K]`) has unique extensions to every algebraic
+extension (the "Hensel's Lemma ⇒ henselian" direction of
+[F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Theorem 9.1). -/
+theorem ValuativeRel.HasUniqueExtensions.of_isHenselian (K : Type u) [Field K] [ValuativeRel K]
+    [ValuativeRel.IsHenselian K] : ValuativeRel.HasUniqueExtensions K := by
+  rw [ValuativeRel.hasUniqueExtensions_iff_forall_finite_isGalois]
+  let e : 𝒪[K] ≃+* (ValuativeRel.valuation K).valuationSubring :=
+    { toFun := fun x ↦ ⟨x.1, x.2⟩
+      invFun := fun x ↦ ⟨x.1, x.2⟩
+      left_inv := fun _ ↦ rfl
+      right_inv := fun _ ↦ rfl
+      map_mul' := fun _ _ ↦ rfl
+      map_add' := fun _ _ ↦ rfl }
+  have : HenselianLocalRing (ValuativeRel.valuation K).valuationSubring :=
+    henselianLocalRing_of_ringEquiv e
+  intro L _ _ _ _
+  have : Subsingleton ((ValuativeRel.valuation K).valuationSubring.lyingOver L) :=
+    ValuationSubring.subsingleton_lyingOver_of_henselianLocalRing _
+  exact (ValuativeRel.extensionsEquivLyingOver K L).subsingleton_congr.mpr inferInstance
+
+end HenselianToUnique
+
+/-!
+### Equivalence of henselianity and unique extension (Kuhlmann, Theorem 9.1)
+-/
+
+namespace ValuativeRel
+
+/-- A valued field is henselian (`HenselianLocalRing 𝒪[K]`) if and only if its valuative relation
+admits a unique extension to every algebraic extension
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Theorem 9.1(3)/(4)). -/
+theorem isHenselian_iff_hasUniqueExtensions (K : Type u) [Field K] [ValuativeRel K] :
+    IsHenselian K ↔ HasUniqueExtensions K :=
+  ⟨fun _ ↦ HasUniqueExtensions.of_isHenselian K, IsHenselian.of_hasUniqueExtensions⟩
+
+/-- A valued field is henselian if and only if its valuative relation admits a unique extension to
+`AlgebraicClosure K`
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Lemma 7.33 and Theorem 9.1). -/
+theorem isHenselian_iff_subsingleton_extensions_algebraicClosure (K : Type u) [Field K]
+    [ValuativeRel K] :
+    IsHenselian K ↔ Subsingleton (extensions K (AlgebraicClosure K)) :=
+  (isHenselian_iff_hasUniqueExtensions K).trans
+    (hasUniqueExtensions_iff_subsingleton_extensions_algebraicClosure K)
+
+/-- A valued field is henselian if and only if its valuative relation admits a unique extension to
+every finite Galois extension
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Lemma 7.33 and Theorem 9.1). -/
+theorem isHenselian_iff_forall_finite_isGalois (K : Type u) [Field K] [ValuativeRel K] :
+    IsHenselian K ↔
+      ∀ (L : Type u) [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L],
+        Subsingleton (extensions K L) :=
+  (isHenselian_iff_hasUniqueExtensions K).trans
+    (hasUniqueExtensions_iff_forall_finite_isGalois K)
+
+/-- A henselian valued field admits a unique extension of its valuative relation to any algebraic
+extension `L/K`, in any universe
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Theorem 9.1 and Lemma 7.33). -/
+theorem IsHenselian.subsingleton_extensions {K : Type u} {L : Type v} [Field K] [Field L]
+    [Algebra K L] [Algebra.IsAlgebraic K L] [ValuativeRel K] [IsHenselian K] :
+    Subsingleton (extensions K L) :=
+  (HasUniqueExtensions.of_isHenselian K).subsingleton_extensions
+
+/-- Every separably closed valued field is henselian
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Lemma 7.33 and Theorem 9.1). -/
+theorem IsHenselian.of_isSepClosed (K : Type u) [Field K] [ValuativeRel K] [IsSepClosed K] :
+    IsHenselian K :=
+  IsHenselian.of_hasUniqueExtensions (HasUniqueExtensions.of_isSepClosed K)
+
+/-- Every algebraic extension of a henselian valued field is henselian
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Lemma 7.33 and Theorem 9.1). -/
+theorem IsHenselian.of_algebraic {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
+    [Algebra.IsAlgebraic K L] [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L]
+    [IsHenselian K] : IsHenselian L :=
+  IsHenselian.of_hasUniqueExtensions ((HasUniqueExtensions.of_isHenselian K).of_algebraic)
+
+end ValuativeRel
