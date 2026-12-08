@@ -10,6 +10,13 @@ public import FundamentalInequality.ExtensionDictionary
 public import FundamentalInequality.Conjugacy
 public import FundamentalInequality.Henselian.Decomposition
 public import FundamentalInequality.Henselian.UniqueExtension
+public import FundamentalInequality.Ostrowski.Finite
+public import FundamentalInequality.Ostrowski.Invariants
+public import FundamentalInequality.Ostrowski.DoubleCoset
+public import FundamentalInequality.Ostrowski.LocalDegree
+public import FundamentalInequality.Ostrowski.Sum
+public import FundamentalInequality.Ostrowski.IdealBridge
+public import FundamentalInequality.Ostrowski.Equality
 public import FundamentalInequality.Henselian.DecompositionField
 public import FundamentalInequality.Henselian.DecompositionFieldProps
 public import FundamentalInequality.Henselian.Henselization
@@ -406,3 +413,81 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms ValuativeRel.henselization_isImmediate
 #print axioms ValuativeRel.Henselization.isImmediate
 #print axioms ValuativeRel.IsHenselization.isImmediate
+
+-- Stage 5: Ostrowski/Finite
+#print axioms ValuationSubring.restrictLyingOver
+#print axioms ValuationSubring.coe_restrictLyingOver
+#print axioms ValuationSubring.restrictLyingOver_surjective
+#print axioms ValuationSubring.instFiniteLyingOver
+#print axioms ValuationSubring.lyingOverEquivOfAlgEquiv
+#print axioms ValuationSubring.coe_lyingOverEquivOfAlgEquiv_apply
+#print axioms ValuationSubring.coe_lyingOverEquivOfAlgEquiv_symm_apply
+#print axioms ValuativeRel.instFiniteExtensions
+#print axioms ValuativeRel.extensionsEquivOfAlgEquiv
+#print axioms ValuativeRel.coe_extensionsEquivOfAlgEquiv_apply
+#print axioms ValuativeRel.coe_extensionsEquivOfAlgEquiv_symm_apply
+
+-- Stage 5: Ostrowski/Invariants
+#print axioms ValuativeExtension.ramificationIdx_eq_of_algEquiv
+#print axioms ValuativeExtension.inertiaDeg_eq_of_algEquiv
+#print axioms ValuativeExtension.ramificationIdx_eq_of_isImmediate
+#print axioms ValuativeExtension.inertiaDeg_eq_of_isImmediate
+#print axioms ValuativeRel.extensionRamificationIdx
+#print axioms ValuativeRel.extensionInertiaDeg
+#print axioms ValuativeRel.extensionRamificationIdx_mk
+#print axioms ValuativeRel.extensionInertiaDeg_mk
+#print axioms ValuativeRel.extensionRamificationIdx_pos
+#print axioms ValuativeRel.extensionInertiaDeg_pos
+#print axioms ValuativeRel.one_le_extensionRamificationIdx_mul_extensionInertiaDeg
+#print axioms ValuativeRel.extensionRamificationIdx_mul_extensionInertiaDeg_le_finrank
+#print axioms ValuativeRel.extensionRamificationIdx_extensionsEquivOfAlgEquiv
+#print axioms ValuativeRel.extensionInertiaDeg_extensionsEquivOfAlgEquiv
+#print axioms ValuativeRel.extensionRamificationIdx_smul
+#print axioms ValuativeRel.extensionInertiaDeg_smul
+#print axioms ValuativeRel.extensionRamificationIdx_eq_of_normal
+#print axioms ValuativeRel.extensionInertiaDeg_eq_of_normal
+
+-- Stage 5: Ostrowski/DoubleCoset
+#print axioms ValuativeRel.doubleCoset_mk_eq_iff_exists_fixing
+#print axioms ValuativeRel.doubleCoset_mk_eq_iff_exists_algEquiv
+#print axioms ValuativeRel.finrank_compositum_eq_of_doubleCoset_mk_eq
+#print axioms ValuativeRel.fixingSubgroup_lift_separableClosure
+#print axioms ValuativeRel.sum_finrank_compositum_of_isSeparable
+#print axioms ValuativeRel.instFiniteDoubleCosetFixingSubgroup
+
+-- Stage 5: Ostrowski/LocalDegree
+#print axioms ValuativeRel.sum_finrank_compositum_eq_of_isSeparable_right
+#print axioms ValuativeRel.comapExtension
+#print axioms ValuativeRel.coe_comapExtension
+#print axioms ValuativeRel.comapExtension_eq_iff_doubleCoset_mk_eq
+#print axioms ValuativeRel.doubleCosetEquivExtensions
+#print axioms ValuativeRel.doubleCosetEquivExtensions_mk
+#print axioms ValuativeRel.finrank_henselization_sup_eq
+
+-- Stage 5: Ostrowski/Sum
+#print axioms ValuativeRel.chooseExtensionToAlgClosure
+#print axioms ValuativeRel.comap_chooseExtensionToAlgClosure
+#print axioms ValuativeRel.localDegree
+#print axioms ValuativeRel.localDegree_eq_of_comap_eq
+#print axioms ValuativeRel.sum_localDegree_eq_finrank
+#print axioms ValuativeRel.extensionRamificationIdx_mul_extensionInertiaDeg_le_localDegree
+#print axioms ValuativeRel.sum_extensionRamificationIdx_mul_extensionInertiaDeg_le_finrank
+#print axioms ValuativeRel.finsum_extensionRamificationIdx_mul_extensionInertiaDeg_le_finrank
+#print axioms ValuativeRel.natCard_extensions_le_finrank
+#print axioms ValuativeRel.ramificationIdx_mul_inertiaDeg_mul_natCard_le_finrank
+#print axioms ValuativeRel.sum_extensionRamificationIdx_mul_extensionInertiaDeg_eq_of_subsingleton
+#print axioms ValuationSubring.natCard_lyingOver_le_finrank
+
+-- Stage 5: Ostrowski/IdealBridge
+#print axioms ValuationSubring.algebraIntegralClosureOfLyingOver
+#print axioms ValuationSubring.isLocalization_atPrime_idealOfLyingOver
+#print axioms ValuationSubring.lyingOverEquivPrimesOver
+#print axioms ValuationSubring.coe_lyingOverEquivPrimesOver_apply
+#print axioms ValuativeExtension.integerEquivValuationSubring
+#print axioms ValuativeExtension.inertiaDeg_eq_ideal_inertiaDeg
+
+-- Stage 5: Ostrowski/Equality
+#print axioms ValuativeExtension.ramificationIdx_eq_ideal_ramificationIdx
+#print axioms ValuativeRel.sum_extensionRamificationIdx_mul_extensionInertiaDeg_eq_finrank
+#print axioms ValuativeRel.sum_extensionRamificationIdx_mul_extensionInertiaDeg_eq_finrank_of_isSeparable
+#print axioms ValuativeRel.finsum_extensionRamificationIdx_mul_extensionInertiaDeg_eq_finrank
