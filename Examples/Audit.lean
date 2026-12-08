@@ -7,6 +7,7 @@ module
 
 public import FundamentalInequality.ExtensionExistence
 public import FundamentalInequality.ExtensionDictionary
+public import FundamentalInequality.Conjugacy
 public import Examples.ArtinSchreierDefect
 public import Examples.PadicSqrtP
 public import FundamentalInequality.Comap
@@ -234,3 +235,35 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms ValuationSubring.stabilizer_lyingOver
 #print axioms ValuativeRel.mem_decompositionSubgroup_iff_vle
 #print axioms ValuativeRel.mem_decompositionSubgroup_iff
+
+#print axioms ValuativeRel.comap_vle_iff
+#print axioms ValuativeRel.comap_id
+#print axioms ValuativeRel.comap_comap
+#print axioms ValuativeRel.mem_valuationSubringEquiv_iff
+#print axioms ValuativeRel.mem_extensions_iff_mem_lyingOver
+#print axioms ValuativeRel.algEquivMulAction
+#print axioms ValuativeRel.smul_eq_comap
+#print axioms ValuativeRel.valuationSubringEquiv_smul
+#print axioms ValuativeRel.smul_mem_extensions
+#print axioms ValuativeRel.extensionsMulAction
+#print axioms ValuativeRel.coe_smul_extensions
+#print axioms ValuativeRel.extensionsEquivLyingOver_smul
+#print axioms ValuationSubring.algebraMap_mem_nonunits_iff
+#print axioms ValuationSubring.mem_of_isIntegral
+#print axioms ValuationSubring.isIntegral_of_forall_mem
+#print axioms ValuationSubring.idealOfLyingOver
+#print axioms ValuationSubring.mem_idealOfLyingOver_iff
+#print axioms ValuationSubring.under_idealOfLyingOver
+#print axioms ValuationSubring.isMaximal_idealOfLyingOver
+#print axioms ValuationSubring.exists_isIntegral_mul_eq
+#print axioms ValuationSubring.le_of_mem_lyingOver
+#print axioms ValuationSubring.eq_of_mem_lyingOver
+#print axioms ValuationSubring.idealOfLyingOver_injective
+#print axioms ValuationSubring.eq_of_le_of_mem_lyingOver
+#print axioms ValuationSubring.instSubsingletonLyingOver
+#print axioms ValuationSubring.mem_nonunits_smul_iff
+#print axioms ValuationSubring.exists_smul_eq_of_mem_lyingOver
+#print axioms ValuationSubring.isPretransitive_lyingOver
+#print axioms ValuativeRel.instSubsingletonExtensions
+#print axioms ValuativeRel.isPretransitive_extensions
+#print axioms ValuativeRel.exists_comap_eq_of_mem_extensions
