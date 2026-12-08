@@ -96,6 +96,42 @@ theorem isIntegral_of_forall_mem {A : ValuationSubring K} {x : L}
   refine hxV (hx V fun a ha ↦ hRV ?_)
   exact (integralClosure A L).algebraMap_mem ⟨a, ha⟩
 
+/-- The center `M_B ∩ R` on `R = integralClosure A L` of a valuation subring `B` of `L`
+lying over `A`, as an ideal of `R`. -/
+def idealOfLyingOver {A : ValuationSubring K} (B : A.lyingOver L) :
+    Ideal (integralClosure A L) :=
+  (IsLocalRing.maximalIdeal (B : ValuationSubring L)).comap
+    (((integralClosure A L).val : integralClosure A L →+* L).codRestrict (B : ValuationSubring L)
+      fun r ↦ mem_of_isIntegral (mem_lyingOver.mp B.2).ge ((mem_integralClosure_iff _ _).mp r.2))
+
+/-- An element of `integralClosure A L` lies in the center of `B` if and only if it is a nonunit
+of `B`. -/
+theorem mem_idealOfLyingOver_iff {A : ValuationSubring K} (B : A.lyingOver L)
+    {r : integralClosure A L} :
+    r ∈ idealOfLyingOver B ↔ (r : L) ∈ (B : ValuationSubring L).nonunits := by
+  rw [idealOfLyingOver, Ideal.mem_comap, ← coe_mem_nonunits_iff]
+  rfl
+
+/-- The pullback to `A` of the center of `B` is the maximal ideal of `A`. -/
+theorem under_idealOfLyingOver {A : ValuationSubring K} (B : A.lyingOver L) :
+    (idealOfLyingOver B).under A = IsLocalRing.maximalIdeal A := by
+  ext a
+  rw [Ideal.under, Ideal.mem_comap, mem_idealOfLyingOver_iff, ← coe_mem_nonunits_iff]
+  change algebraMap A L a ∈ (B : ValuationSubring L).nonunits ↔ (a : K) ∈ A.nonunits
+  rw [IsScalarTower.algebraMap_apply A K L, algebraMap_mem_nonunits_iff B.2]
+  rfl
+
+/-- The center on `integralClosure A L` of a valuation subring lying over `A` is a maximal ideal
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Lemmas 6.49 and 6.50). -/
+theorem isMaximal_idealOfLyingOver {A : ValuationSubring K} (B : A.lyingOver L) :
+    (idealOfLyingOver B).IsMaximal := by
+  have : (idealOfLyingOver B).IsPrime := Ideal.IsPrime.comap _
+  exact Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := A) (idealOfLyingOver B)
+    (by rw [under_idealOfLyingOver]; exact IsLocalRing.maximalIdeal.isMaximal A)
+
+/-- For algebraic `L/K` and `B` lying over `A`, every element `x ∈ B` can be written as a
+quotient `r / s` (`x * s = r`) of elements of `integralClosure A L` with `s` a unit of `B`
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Lemma 6.50). -/
 theorem exists_isIntegral_mul_eq [Algebra.IsAlgebraic K L] {A : ValuationSubring K}
     {B : ValuationSubring L} (hB : B ∈ A.lyingOver L) {x : L} (hx : x ∈ B) :
     ∃ r s : L, IsIntegral A r ∧ IsIntegral A s ∧ s ∉ B.nonunits ∧ x * s = r := by
@@ -192,6 +228,8 @@ theorem exists_isIntegral_mul_eq [Algebra.IsAlgebraic K L] {A : ValuationSubring
   have h1 := B.nonunits.sub_mem hyB ht
   simp [hb_def, div_self ham, mem_nonunits_iff] at h1
 
+/-- For algebraic `L/K` and `B, B'` lying over `A`, if every integral nonunit of `B'` is a
+nonunit of `B`, then `B ≤ B'`. -/
 theorem le_of_mem_lyingOver [Algebra.IsAlgebraic K L] {A : ValuationSubring K}
     {B B' : ValuationSubring L} (hB : B ∈ A.lyingOver L) (hB' : B' ∈ A.lyingOver L)
     (h : ∀ x : L, IsIntegral A x → x ∈ B'.nonunits → x ∈ B.nonunits) : B ≤ B' := by
@@ -203,12 +241,42 @@ theorem le_of_mem_lyingOver [Algebra.IsAlgebraic K L] {A : ValuationSubring K}
   rw [← mul_div_cancel_right₀ x hs'.1, div_eq_mul_inv]
   exact B'.mul_mem _ _ (mem_of_isIntegral hA hr) hs'.2
 
+/-- For algebraic `L/K`, a valuation subring of `L` lying over `A` is determined by its center
+(the integral elements that are nonunits)
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Lemma 6.50). -/
 theorem eq_of_mem_lyingOver [Algebra.IsAlgebraic K L] {A : ValuationSubring K}
     {B B' : ValuationSubring L} (hB : B ∈ A.lyingOver L) (hB' : B' ∈ A.lyingOver L)
     (h : ∀ x : L, IsIntegral A x → (x ∈ B.nonunits ↔ x ∈ B'.nonunits)) : B = B' :=
   le_antisymm (le_of_mem_lyingOver hB hB' fun x hx ↦ (h x hx).2)
     (le_of_mem_lyingOver hB' hB fun x hx ↦ (h x hx).1)
 
+/-- For algebraic `L/K`, the map sending a valuation subring of `L` lying over `A` to its center
+on `integralClosure A L` is injective
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Lemma 6.50). -/
+theorem idealOfLyingOver_injective [Algebra.IsAlgebraic K L] (A : ValuationSubring K) :
+    Function.Injective (idealOfLyingOver (A := A) (L := L)) := by
+  intro B B' h
+  refine Subtype.ext (eq_of_mem_lyingOver B.2 B'.2 fun x hx ↦ ?_)
+  rw [← mem_idealOfLyingOver_iff B (r := ⟨x, hx⟩), ← mem_idealOfLyingOver_iff B' (r := ⟨x, hx⟩), h]
+
+/-- Incomparability: for algebraic `L/K`, if two valuation subrings of `L` lying over `A` satisfy
+`B ≤ B'`, then `B = B'`
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Corollary 6.59). -/
+theorem eq_of_le_of_mem_lyingOver [Algebra.IsAlgebraic K L] {A : ValuationSubring K}
+    {B B' : ValuationSubring L} (hB : B ∈ A.lyingOver L) (hB' : B' ∈ A.lyingOver L)
+    (h : B ≤ B') : B = B' := by
+  have hle : idealOfLyingOver ⟨B', hB'⟩ ≤ idealOfLyingOver ⟨B, hB⟩ := by
+    intro r hr
+    rw [mem_idealOfLyingOver_iff] at hr ⊢
+    rw [mem_nonunits_iff_or] at hr ⊢
+    exact hr.imp_right fun hinv hBinv ↦ hinv (h hBinv)
+  have heq : idealOfLyingOver ⟨B', hB'⟩ = idealOfLyingOver ⟨B, hB⟩ :=
+    (isMaximal_idealOfLyingOver ⟨B', hB'⟩).eq_of_le
+      (isMaximal_idealOfLyingOver ⟨B, hB⟩).ne_top hle
+  exact (congrArg Subtype.val (idealOfLyingOver_injective A heq)).symm
+
+/-- For a purely inseparable extension `L/K`, there is at most one valuation subring of `L` lying
+over `A` ([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Corollary 6.57). -/
 instance instSubsingletonLyingOver [IsPurelyInseparable K L] (A : ValuationSubring K) :
     Subsingleton (A.lyingOver L) := by
   refine ⟨fun B B' ↦ Subtype.ext (SetLike.ext fun x ↦ ?_)⟩
@@ -221,6 +289,7 @@ instance instSubsingletonLyingOver [IsPurelyInseparable K L] (A : ValuationSubri
 
 open scoped Pointwise
 
+/-- Membership in the nonunits of a Galois-translated valuation subring. -/
 theorem mem_nonunits_smul_iff {σ : L ≃ₐ[K] L} {B : ValuationSubring L} {x : L} :
     x ∈ (σ • B).nonunits ↔ σ⁻¹ x ∈ B.nonunits := by
   simp only [mem_nonunits_iff_or, mem_pointwise_smul_iff_inv_smul_mem, AlgEquiv.smul_def,
@@ -275,34 +344,25 @@ private theorem exists_smul_eq_of_isGalois [IsGalois K L] {B B' : ValuationSubri
     rw [MulAction.mem_stabilizer_iff,
       MulAction.mem_stabilizer_iff, Subtype.ext_iff, coe_smul_integralClosure]
     rfl
-  let P (C : ValuationSubring L) (hC : C ∈ A.lyingOver L) : Ideal R :=
-    (IsLocalRing.maximalIdeal C).comap ((R.val : R →+* L).codRestrict C
-      fun r ↦ mem_of_isIntegral (mem_lyingOver.mp hC).ge ((mem_integralClosure_iff _ _).mp r.2))
-  have hP (C : ValuationSubring L) (hC : C ∈ A.lyingOver L) (r : R) :
-      r ∈ P C hC ↔ (r : L) ∈ C.nonunits := by
-    rw [Ideal.mem_comap, ← coe_mem_nonunits_iff]
-    rfl
-  have hPp (C : ValuationSubring L) (hC : C ∈ A.lyingOver L) : (P C hC).IsPrime :=
-    Ideal.IsPrime.comap _
-  clear_value P
-  have := hPp B hB
-  have := hPp B' hB'
-  have hunder : (P B hB).under A = (P B' hB').under A := by
-    ext a
-    rw [Ideal.under, Ideal.mem_comap, Ideal.mem_comap, hP, hP]
-    change algebraMap A L a ∈ B.nonunits ↔ algebraMap A L a ∈ B'.nonunits
-    rw [IsScalarTower.algebraMap_apply A K L, algebraMap_mem_nonunits_iff hB,
-      algebraMap_mem_nonunits_iff hB']
+  have : (idealOfLyingOver (A := A) ⟨B, hB⟩).IsPrime :=
+    (isMaximal_idealOfLyingOver ⟨B, hB⟩).isPrime
+  have : (idealOfLyingOver (A := A) ⟨B', hB'⟩).IsPrime :=
+    (isMaximal_idealOfLyingOver ⟨B', hB'⟩).isPrime
+  have hunder : (idealOfLyingOver ⟨B, hB⟩).under A = (idealOfLyingOver ⟨B', hB'⟩).under A :=
+    (under_idealOfLyingOver ⟨B, hB⟩).trans (under_idealOfLyingOver ⟨B', hB'⟩).symm
   obtain ⟨σ, hσ⟩ := Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite (A := A)
-    (G := Gal(L/K)) (P B hB) (P B' hB') hunder
+    (G := Gal(L/K)) (idealOfLyingOver ⟨B, hB⟩) (idealOfLyingOver ⟨B', hB'⟩) hunder
   refine ⟨σ, eq_of_mem_lyingOver (smul_mem_lyingOver σ hB) hB' fun x hx ↦ ?_⟩
-  rw [mem_nonunits_smul_iff, ← hP B' hB' ⟨x, hx⟩, hσ, Ideal.mem_pointwise_smul_iff_inv_smul_mem,
-    hP B hB]
+  rw [mem_nonunits_smul_iff, ← mem_idealOfLyingOver_iff ⟨B', hB'⟩ (r := ⟨x, hx⟩), hσ,
+    Ideal.mem_pointwise_smul_iff_inv_smul_mem, mem_idealOfLyingOver_iff ⟨B, hB⟩]
   rfl
 
 end Galois
 
-/-- Kuhlmann Theorem 6.52 -/
+/-- For a normal extension `L/K` (of arbitrary degree), any two valuation subrings of `L` lying
+over `A` are conjugate under `L ≃ₐ[K] L`
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Theorem 6.52; see also Theorem 6.53 for
+the consequence for arbitrary algebraic extensions). -/
 theorem exists_smul_eq_of_mem_lyingOver [Normal K L] {A : ValuationSubring K}
     {B B' : ValuationSubring L} (hB : B ∈ A.lyingOver L) (hB' : B' ∈ A.lyingOver L) :
     ∃ σ : L ≃ₐ[K] L, σ • B = B' := by
@@ -324,6 +384,9 @@ theorem exists_smul_eq_of_mem_lyingOver [Normal K L] {A : ValuationSubring K}
   exact ⟨σ, congrArg Subtype.val
     (Subsingleton.elim (⟨σ • B, hmem⟩ : (B'.comap (algebraMap S L)).lyingOver L) ⟨B', rfl⟩)⟩
 
+/-- For a normal extension `L/K`, the Galois group `L ≃ₐ[K] L` acts transitively on the valuation
+subrings of `L` lying over `A`
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Theorem 6.52). -/
 instance isPretransitive_lyingOver [Normal K L] (A : ValuationSubring K) :
     MulAction.IsPretransitive (L ≃ₐ[K] L) (A.lyingOver L) :=
   ⟨fun B B' ↦
@@ -331,3 +394,39 @@ instance isPretransitive_lyingOver [Normal K L] (A : ValuationSubring K) :
     ⟨σ, Subtype.ext hσ⟩⟩
 
 end ValuationSubring
+
+namespace ValuativeRel
+
+open scoped Pointwise
+
+variable {K L : Type*} [Field K] [Field L] [Algebra K L]
+
+/-- For a purely inseparable extension `L/K`, there is at most one extension of a valuative
+relation from `K` to `L`
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Corollary 6.57). -/
+instance instSubsingletonExtensions (K L : Type*) [Field K] [Field L] [Algebra K L]
+    [ValuativeRel K] [IsPurelyInseparable K L] : Subsingleton (extensions K L) :=
+  ⟨fun _ _ ↦ (extensionsEquivLyingOver K L).injective (Subsingleton.elim _ _)⟩
+
+/-- For a normal extension `L/K` (of arbitrary degree), the Galois group `L ≃ₐ[K] L` acts
+transitively on the extensions of a valuative relation from `K` to `L`
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Theorem 6.52). -/
+instance isPretransitive_extensions (K L : Type*) [Field K] [Field L] [Algebra K L]
+    [Normal K L] [ValuativeRel K] :
+    MulAction.IsPretransitive (L ≃ₐ[K] L) (extensions K L) := by
+  refine ⟨fun w w' ↦ ?_⟩
+  obtain ⟨σ, hσ⟩ := MulAction.exists_smul_eq (L ≃ₐ[K] L)
+    (extensionsEquivLyingOver K L w) (extensionsEquivLyingOver K L w')
+  exact ⟨σ, (extensionsEquivLyingOver K L).injective (by rw [extensionsEquivLyingOver_smul, hσ])⟩
+
+/-- For a normal extension `L/K` (of arbitrary degree), any two extensions `w, w'` of a valuative
+relation from `K` to `L` are conjugate by a `K`-automorphism `σ` of `L`, in the form `w' = w ∘ σ`
+([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Theorem 6.52; see also Theorem 6.53 for
+arbitrary algebraic extensions). -/
+theorem exists_comap_eq_of_mem_extensions [Normal K L] [ValuativeRel K]
+    {w w' : ValuativeRel L} (hw : w ∈ extensions K L) (hw' : w' ∈ extensions K L) :
+    ∃ σ : L ≃ₐ[K] L, @ValuativeRel.comap L L _ _ w (σ : L →+* L) = w' := by
+  obtain ⟨τ, hτ⟩ := MulAction.exists_smul_eq (L ≃ₐ[K] L) (⟨w, hw⟩ : extensions K L) ⟨w', hw'⟩
+  exact ⟨τ.symm, congrArg Subtype.val hτ⟩
+
+end ValuativeRel
