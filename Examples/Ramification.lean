@@ -26,7 +26,7 @@ Worked checks exercising Stage 7A (`FundamentalInequality.Ramification.*`):
 
 open scoped Pointwise ValuativeRel
 
--- Trivial extension `K / K`: all three ramification groups are `⊤` and all fixed fields are `⊥`.
+-- Trivial extension `K / K`: all three ramification groups are `⊤` and fixed fields are `⊥`.
 example (K : Type*) [Field K] [ValuativeRel K] :
     ValuativeRel.inertiaGroup K (L := K) = ⊤ ∧
       ValuativeRel.ramificationGroup K (L := K) = ⊤ ∧
@@ -36,13 +36,23 @@ example (K : Type*) [Field K] [ValuativeRel K] :
     ext x
     simpa using σ.commutes x
   have hi : ValuativeRel.inertiaGroup K (L := K) = ⊤ := by
-    rw [eq_top_iff]; intro σ _; rw [htriv σ]; exact Subgroup.one_mem _
+    rw [eq_top_iff]
+    intro σ _
+    rw [htriv σ]
+    exact Subgroup.one_mem _
   have hr : ValuativeRel.ramificationGroup K (L := K) = ⊤ := by
-    rw [eq_top_iff]; intro σ _; rw [htriv σ]; exact Subgroup.one_mem _
+    rw [eq_top_iff]
+    intro σ _
+    rw [htriv σ]
+    exact Subgroup.one_mem _
   have hT : ValuativeRel.inertiaField K (L := K) = ⊥ := by
-    rw [eq_bot_iff]; intro x _; exact IntermediateField.mem_bot.mpr ⟨x, rfl⟩
+    rw [eq_bot_iff]
+    intro x _
+    exact IntermediateField.mem_bot.mpr ⟨x, rfl⟩
   have hV : ValuativeRel.ramificationField K (L := K) = ⊥ := by
-    rw [eq_bot_iff]; intro x _; exact IntermediateField.mem_bot.mpr ⟨x, rfl⟩
+    rw [eq_bot_iff]
+    intro x _
+    exact IntermediateField.mem_bot.mpr ⟨x, rfl⟩
   exact ⟨hi, hr, hT, hV⟩
 
 -- Totally ramified extension `ℚ_[p](√p) / ℚ_[p]`: unique extension (`G^d = ⊤`) and `f = 1`,
@@ -70,8 +80,10 @@ example (p : ℕ) [Fact p.Prime] :
     intro σ _
     have hσ_d : σ ∈ (ValuativeRel.valuation L).valuationSubring.decompositionSubgroup K :=
       hGd ▸ Subgroup.mem_top σ
-    have hker : (⟨σ, hσ_d⟩ : (ValuativeRel.valuation L).valuationSubring.decompositionSubgroup K) ∈
-        (ValuativeExtension.residueAutHom K L).ker := by
+    have hker :
+        (⟨σ, hσ_d⟩ :
+            (ValuativeRel.valuation L).valuationSubring.decompositionSubgroup K) ∈
+          (ValuativeExtension.residueAutHom K L).ker := by
       rw [MonoidHom.mem_ker]
       ext ζ
       obtain ⟨c, rfl⟩ := hsurj ζ
@@ -80,10 +92,12 @@ example (p : ℕ) [Fact p.Prime] :
     exact ⟨⟨σ, hσ_d⟩, hker, rfl⟩
   exact ⟨hGd, hGi⟩
 
--- Artin–Schreier defect family: unique extension (`G^d = ⊤`) and `f = 1`, hence `G^i = G^d = ⊤`.
+-- Artin–Schreier defect family: unique extension (`G^d = ⊤`) and `f = 1`,
+-- hence `G^i = G^d = ⊤`.
 example (p : ℕ) [Fact p.Prime] :
     ValuationSubring.decompositionSubgroup (ArtinSchreierDefect.Hull p)
-        (ValuativeRel.valuation (ArtinSchreierDefect.General.Extension p)).valuationSubring = ⊤ ∧
+        (ValuativeRel.valuation
+          (ArtinSchreierDefect.General.Extension p)).valuationSubring = ⊤ ∧
       ValuativeRel.inertiaGroup (ArtinSchreierDefect.Hull p)
         (L := ArtinSchreierDefect.General.Extension p) = ⊤ := by
   let K := ArtinSchreierDefect.Hull p
@@ -107,8 +121,10 @@ example (p : ℕ) [Fact p.Prime] :
     intro σ _
     have hσ_d : σ ∈ (ValuativeRel.valuation L).valuationSubring.decompositionSubgroup K :=
       hGd ▸ Subgroup.mem_top σ
-    have hker : (⟨σ, hσ_d⟩ : (ValuativeRel.valuation L).valuationSubring.decompositionSubgroup K) ∈
-        (ValuativeExtension.residueAutHom K L).ker := by
+    have hker :
+        (⟨σ, hσ_d⟩ :
+            (ValuativeRel.valuation L).valuationSubring.decompositionSubgroup K) ∈
+          (ValuativeExtension.residueAutHom K L).ker := by
       rw [MonoidHom.mem_ker]
       ext ζ
       obtain ⟨c, rfl⟩ := hsurj ζ
