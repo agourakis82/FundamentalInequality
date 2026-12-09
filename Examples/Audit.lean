@@ -28,6 +28,7 @@ public import FundamentalInequality.Henselian.Immediate
 public import Examples.ArtinSchreierDefect
 public import Examples.PadicSqrtP
 public import FundamentalInequality.Comap
+public import FundamentalInequality.PurelyInseparable
 
 /-!
 # Axiom audit for the worked examples
@@ -282,6 +283,7 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms ValuationSubring.exists_smul_eq_of_mem_lyingOver
 #print axioms ValuationSubring.isPretransitive_lyingOver
 #print axioms ValuativeRel.instSubsingletonExtensions
+#print axioms ValuationSubring.toSubring_eq_perfectClosure_of_mem_lyingOver
 #print axioms ValuativeRel.isPretransitive_extensions
 #print axioms ValuativeRel.exists_comap_eq_of_mem_extensions
 #print axioms ValuationSubring.subsingleton_lyingOver_iff_decompositionSubgroup_eq_top
