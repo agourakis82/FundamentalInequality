@@ -14,11 +14,13 @@ public import FundamentalInequality.Ostrowski.IdealBridge
 Let `L/K` be a field extension and `B` a valuation subring of `L` (or `ValuativeRel L` /
 `ValuativeExtension K L`). Reusing Mathlib's `ValuationSubring.decompositionSubgroup` and
 `ValuationSubring.inertiaSubgroup`, this file develops the inertia group `G^i(L/K, B)` as a
-subgroup of `L ≃ₐ[K] L` and the reduction homomorphism (7.2) into `𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L]`:
+subgroup of `L ≃ₐ[K] L` and the reduction homomorphism (7.2) into
+`𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L]`:
 
 * `ValuationSubring.inertiaGroup` : the image of Mathlib's `B.inertiaSubgroup K` in `L ≃ₐ[K] L`.
 * `ValuativeExtension.residueAutHom` : the reduction homomorphism
-  `G^d(L/K, v) →* (𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L])` (**Kuhlmann, §7.1, (7.2)**), whose kernel equals
+  `G^d(L/K, v) →* (𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L])`
+  (**Kuhlmann, §7.1, (7.2)**), whose kernel equals
   Mathlib's `inertiaSubgroup`.
 * `ValuationSubring.mem_inertiaGroup_iff`, `ValuativeRel.mem_inertiaGroup_iff_vlt`,
   `ValuativeRel.mem_inertiaGroup_iff_valuation_lt` : the valuative characterization
@@ -54,8 +56,9 @@ instance instNormalInertiaSubgroup (B : ValuationSubring L) :
     (B.inertiaSubgroup K).Normal :=
   MonoidHom.normal_ker _
 
-/-- The inertia group `G^i(L/K, B)` as a subgroup of `L ≃ₐ[K] L`, defined as the image of Mathlib's
-`ValuationSubring.inertiaSubgroup` under the inclusion `B.decompositionSubgroup K →* (L ≃ₐ[K] L)`
+/-- The inertia group `G^i(L/K, B)` as a subgroup of `L ≃ₐ[K] L`, defined as the image of
+Mathlib's `ValuationSubring.inertiaSubgroup` under the inclusion
+`B.decompositionSubgroup K →* (L ≃ₐ[K] L)`
 ([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], §7.1, (7.3)). -/
 noncomputable def inertiaGroup (K : Type*) {L : Type*} [Field K] [Field L] [Algebra K L]
     (B : ValuationSubring L) : Subgroup (L ≃ₐ[K] L) :=
@@ -82,9 +85,11 @@ theorem mem_inertiaSubgroup_iff {B : ValuationSubring L} {g : B.decompositionSub
   rw [inertiaSubgroup, MonoidHom.mem_ker, RingEquiv.ext_iff]
   constructor
   · intro h x hx
-    have hx' : IsLocalRing.residue B (g • (⟨x, hx⟩ : B)) = IsLocalRing.residue B ⟨x, hx⟩ := by
+    have hx' :
+        IsLocalRing.residue B (g • (⟨x, hx⟩ : B)) = IsLocalRing.residue B ⟨x, hx⟩ := by
       simpa using h (IsLocalRing.residue B ⟨x, hx⟩)
-    rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff, ← coe_mem_nonunits_iff] at hx'
+    rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff,
+      ← coe_mem_nonunits_iff] at hx'
     exact hx'
   · intro h ζ
     obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective ζ
@@ -96,17 +101,19 @@ theorem mem_inertiaSubgroup_iff {B : ValuationSubring L} {g : B.decompositionSub
 `σ ∈ G^i` iff `σ ∈ G^d` and `σ x - x ∈ B.nonunits` for all `x ∈ B`. -/
 theorem mem_inertiaGroup_iff_mem_decompositionSubgroup_and {B : ValuationSubring L}
     {σ : L ≃ₐ[K] L} :
-    σ ∈ B.inertiaGroup K ↔ σ ∈ B.decompositionSubgroup K ∧ ∀ x ∈ B, σ x - x ∈ B.nonunits := by
+    σ ∈ B.inertiaGroup K ↔
+      σ ∈ B.decompositionSubgroup K ∧ ∀ x ∈ B, σ x - x ∈ B.nonunits := by
   constructor
   · rintro ⟨g, hg, rfl⟩
     exact ⟨g.2, mem_inertiaSubgroup_iff.mp hg⟩
   · rintro ⟨hσ, h⟩
     exact ⟨⟨σ, hσ⟩, mem_inertiaSubgroup_iff.mpr h, rfl⟩
 
-/-- **Kuhlmann, §7.1, (7.3) and Theorem 7.2(b)**: for an algebraic extension `L/K`, `σ ∈ L ≃ₐ[K] L`
-lies in the inertia group `B.inertiaGroup K` if and only if `σ x - x ∈ B.nonunits` for every
-`x ∈ B`. -/
-theorem mem_inertiaGroup_iff [Algebra.IsAlgebraic K L] {B : ValuationSubring L} {σ : L ≃ₐ[K] L} :
+/-- **Kuhlmann, §7.1, (7.3) and Theorem 7.2(b)**: for an algebraic extension `L/K`,
+`σ ∈ L ≃ₐ[K] L` lies in the inertia group `B.inertiaGroup K` if and only if
+`σ x - x ∈ B.nonunits` for every `x ∈ B`. -/
+theorem mem_inertiaGroup_iff [Algebra.IsAlgebraic K L] {B : ValuationSubring L}
+    {σ : L ≃ₐ[K] L} :
     σ ∈ B.inertiaGroup K ↔ ∀ x ∈ B, σ x - x ∈ B.nonunits := by
   rw [mem_inertiaGroup_iff_mem_decompositionSubgroup_and, and_iff_right_iff_imp]
   intro h
@@ -153,7 +160,8 @@ theorem inertiaGroup_smul (ι : L ≃ₐ[K] L) (B : ValuationSubring L) :
 /-- `B.inertiaGroup K` is invariant under conjugation by elements of `B.decompositionSubgroup K`
 ([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Theorem 7.2(b), Lemma 7.6). -/
 theorem conj_mem_inertiaGroup_of_mem_decompositionSubgroup {B : ValuationSubring L}
-    {σ τ : L ≃ₐ[K] L} (hσ : σ ∈ B.inertiaGroup K) (hτ : τ ∈ B.decompositionSubgroup K) :
+    {σ τ : L ≃ₐ[K] L} (hσ : σ ∈ B.inertiaGroup K)
+    (hτ : τ ∈ B.decompositionSubgroup K) :
     τ * σ * τ⁻¹ ∈ B.inertiaGroup K := by
   have hB : τ • B = B := MulAction.mem_stabilizer_iff.mp hτ
   rw [← hB, mem_inertiaGroup_smul_iff]
@@ -204,14 +212,13 @@ theorem inertiaGroup_le_decompositionSubgroup [ValuativeRel L] :
     inertiaGroup K (L := L) ≤ (valuation L).valuationSubring.decompositionSubgroup K :=
   ValuationSubring.inertiaGroup_le_decompositionSubgroup _
 
-/-- Helper: membership in `B.nonunits` for `B = (valuation L).valuationSubring` in terms of
-`valuation L x < 1`. -/
+/-- Membership in `(valuation L).valuationSubring.nonunits` in terms of `valuation L x < 1`. -/
 theorem mem_nonunits_valuationSubring_iff_valuation_lt_one [ValuativeRel L] {x : L} :
     x ∈ (valuation L).valuationSubring.nonunits ↔ valuation L x < 1 := by
   rw [ValuationSubring.mem_nonunits_iff_or]
   constructor
   · rintro (rfl | hinv)
-    · rw [map_zero]; exact zero_lt_one
+    · simp
     · by_contra hge
       rw [not_lt] at hge
       have hx0 : x ≠ 0 := fun h0 ↦ by simp [h0] at hge
@@ -229,8 +236,7 @@ theorem mem_nonunits_valuationSubring_iff_valuation_lt_one [ValuativeRel L] {x :
       rw [map_inv₀, inv_le_one₀ hpos] at hle
       exact (not_lt.mpr hle) hlt
 
-/-- Helper: membership in `B.nonunits` for `B = (valuation L).valuationSubring` in terms of
-`x <ᵥ 1`. -/
+/-- Membership in `(valuation L).valuationSubring.nonunits` in terms of `x <ᵥ 1`. -/
 theorem mem_nonunits_valuationSubring_iff_vlt_one [ValuativeRel L] {x : L} :
     x ∈ (valuation L).valuationSubring.nonunits ↔ x <ᵥ 1 := by
   rw [mem_nonunits_valuationSubring_iff_valuation_lt_one, ← map_one (valuation L),
@@ -246,8 +252,8 @@ theorem mem_inertiaGroup_iff_valuation_lt [Algebra.IsAlgebraic K L] [ValuativeRe
   rw [mem_nonunits_valuationSubring_iff_valuation_lt_one]
   rfl
 
-/-- **Kuhlmann, §7.1, (7.3)** (`vlt` form): for an algebraic extension `L/K`, `σ ∈ G^i` if and only
-if `σ x - x <ᵥ 1` for all `x : L` with `x ≤ᵥ 1`. -/
+/-- **Kuhlmann, §7.1, (7.3)** (`vlt` form): for an algebraic extension `L/K`, `σ ∈ G^i` if and
+only if `σ x - x <ᵥ 1` for all `x : L` with `x ≤ᵥ 1`. -/
 theorem mem_inertiaGroup_iff_vlt [Algebra.IsAlgebraic K L] [ValuativeRel L] {σ : L ≃ₐ[K] L} :
     σ ∈ inertiaGroup K (L := L) ↔ ∀ x : L, x ≤ᵥ 1 → σ x - x <ᵥ 1 := by
   rw [inertiaGroup, ValuationSubring.mem_inertiaGroup_iff]
@@ -302,14 +308,16 @@ noncomputable def integerAlgEquivOfDecomposition
   map_add' _ _ := Subtype.ext (map_add g.1 _ _)
   commutes' a := Subtype.ext (g.1.commutes a.1)
 
+/-- The underlying action of `integerAlgEquivOfDecomposition K L g` on `L` is `g.1`. -/
 @[simp]
 theorem coe_integerAlgEquivOfDecomposition
     (g : (ValuativeRel.valuation L).valuationSubring.decompositionSubgroup K) (x : 𝒪[L]) :
     (integerAlgEquivOfDecomposition K L g x : L) = g.1 x.1 :=
   rfl
 
-/-- **Kuhlmann, §7.1, (7.2)**: the reduction homomorphism from the decomposition group `G^d(L/K, v)`
-to `𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L]`, induced on residue fields by the action of `G^d` on `𝒪[L]`. -/
+/-- **Kuhlmann, §7.1, (7.2)**: the reduction homomorphism from the decomposition group
+`G^d(L/K, v)` to `𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L]`, induced on residue fields by the action of `G^d`
+on `𝒪[L]`. -/
 noncomputable def residueAutHom :
     (ValuativeRel.valuation L).valuationSubring.decompositionSubgroup K →*
       (𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L]) where
@@ -325,6 +333,8 @@ noncomputable def residueAutHom :
     simp only [AlgEquiv.mul_apply, IsLocalRing.ResidueField.mapAlgEquiv'_residue]
     rfl
 
+/-- Evaluating `residueAutHom K L g` on the residue of `x ∈ 𝒪[L]` applies
+`integerAlgEquivOfDecomposition K L g` before taking the residue. -/
 @[simp]
 theorem residueAutHom_apply_residue
     (g : (ValuativeRel.valuation L).valuationSubring.decompositionSubgroup K) (x : 𝒪[L]) :
@@ -360,7 +370,8 @@ theorem ker_residueAutHom :
       IsLocalRing.residue_eq_zero_iff, mem_maximalIdeal_integer_iff]
     exact h x.1 x.2
 
-/-- The image in `L ≃ₐ[K] L` of the kernel of `residueAutHom K L` equals `ValuativeRel.inertiaGroup`
+/-- The image in `L ≃ₐ[K] L` of the kernel of `residueAutHom K L` equals
+`ValuativeRel.inertiaGroup`
 ([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], §7.1, (7.2)–(7.3)). -/
 theorem map_ker_residueAutHom :
     (residueAutHom K L).ker.map

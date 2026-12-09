@@ -16,10 +16,10 @@ public import Mathlib.FieldTheory.Normal.Defs
 Let `L/K` be a normal algebraic extension of valued fields (of arbitrary degree, rank, and
 characteristic). This file proves **Kuhlmann, Lemma 6.61**:
 
-* Every element `ζ ∈ 𝓀[L]` lifts to an element `a ∈ 𝒪[L]` (in fact integral over `𝒪[K]`) whose
-  minimal polynomial over `K` has integral coefficients and splits over `𝒪[L]`, so that every
-  conjugate `ξ` of `ζ` over `𝓀[K]` (in any extension `Ω` of `𝓀[L]`, or in `𝓀[L]` itself) is
-  realized as the residue of `σ a` for some `σ : L ≃ₐ[K] L`.
+* Every element `ζ ∈ 𝓀[L]` lifts to an element `a ∈ 𝒪[L]` (integral over `𝒪[K]`)
+  whose minimal polynomial over `K` has integral coefficients and splits over `𝒪[L]`, so that
+  every conjugate `ξ` of `ζ` over `𝓀[K]` (in any extension `Ω` of `𝓀[L]`, or in `𝓀[L]`)
+  is realized as the residue of `σ a` for some `σ : L ≃ₐ[K] L`.
 * In particular, `𝓀[L] / 𝓀[K]` is a normal algebraic extension
   (`ValuativeExtension.instNormalResidueField`).
 
@@ -114,13 +114,17 @@ private theorem exists_monic_splits_of_normal [Normal K L] (ζ : 𝓀[L]) :
   let eK : A ≃+* 𝒪[K] := (integerEquivValuationSubring K).symm
   let pO : 𝒪[K][X] := pA.map eK.toRingHom
   let pRes : 𝓀[K][X] := pO.map (IsLocalRing.residue 𝒪[K])
+  have hcomp : ((algebraMap 𝒪[L] L).comp (algebraMap 𝒪[K] 𝒪[L])).comp eK.toRingHom =
+      algebraMap A L := by
+    ext a
+    exact (IsScalarTower.algebraMap_apply A K L a).symm
+  have hcomm : (algebraMap 𝓀[K] 𝓀[L]).comp (IsLocalRing.residue 𝒪[K]) =
+      (IsLocalRing.residue 𝒪[L]).comp (algebraMap 𝒪[K] 𝒪[L]) := by
+    ext a
+    exact IsLocalRing.ResidueField.algebraMap_residue a
   have hpO_mapOL : pO.map (algebraMap 𝒪[K] 𝒪[L]) = (s.map fun y ↦ X - C y).prod := by
     apply Polynomial.map_injective (algebraMap 𝒪[L] L) Subtype.val_injective
     rw [Polynomial.map_map, Polynomial.map_multiset_prod, Multiset.map_map]
-    have hcomp : ((algebraMap 𝒪[L] L).comp (algebraMap 𝒪[K] 𝒪[L])).comp eK.toRingHom =
-        algebraMap A L := by
-      ext a
-      exact (IsScalarTower.algebraMap_apply A K L a).symm
     have hlhs : (pO.map (algebraMap 𝒪[K] 𝒪[L])).map (algebraMap 𝒪[L] L) = pL := by
       dsimp only [pO, pL]
       rw [← hpA_mapL, Polynomial.map_map, Polynomial.map_map, hcomp]
@@ -131,10 +135,6 @@ private theorem exists_monic_splits_of_normal [Normal K L] (ζ : 𝓀[L]) :
     rfl
   have hpRes_map : pRes.map (algebraMap 𝓀[K] 𝓀[L]) =
       (s.map fun y ↦ X - C (IsLocalRing.residue 𝒪[L] y)).prod := by
-    have hcomm : (algebraMap 𝓀[K] 𝓀[L]).comp (IsLocalRing.residue 𝒪[K]) =
-        (IsLocalRing.residue 𝒪[L]).comp (algebraMap 𝒪[K] 𝒪[L]) := by
-      ext a
-      exact IsLocalRing.ResidueField.algebraMap_residue a
     calc pRes.map (algebraMap 𝓀[K] 𝓀[L])
         = pO.map ((algebraMap 𝓀[K] 𝓀[L]).comp (IsLocalRing.residue 𝒪[K])) := by
           dsimp only [pRes]
@@ -150,23 +150,15 @@ private theorem exists_monic_splits_of_normal [Normal K L] (ζ : 𝓀[L]) :
           simp
   have haeval_r : Polynomial.aeval (⟨r.1, hr⟩ : 𝒪[L]) pO = 0 := by
     apply Subtype.val_injective
-    have hcomp : ((algebraMap 𝒪[L] L).comp (algebraMap 𝒪[K] 𝒪[L])).comp eK.toRingHom =
-        algebraMap A L := by
-      ext a
-      exact (IsScalarTower.algebraMap_apply A K L a).symm
-    change (algebraMap 𝒪[L] L) (Polynomial.eval₂ (algebraMap 𝒪[K] 𝒪[L]) ⟨r.1, hr⟩ pO) = 0
+    change (algebraMap 𝒪[L] L)
+        (Polynomial.eval₂ (algebraMap 𝒪[K] 𝒪[L]) ⟨r.1, hr⟩ pO) = 0
     dsimp only [pO]
     rw [Polynomial.hom_eval₂, Polynomial.eval₂_map, hcomp]
     exact minpoly.aeval A (r : L)
   have haeval_ζ : Polynomial.aeval ζ pRes = 0 := by
     rw [← hres_r, Polynomial.aeval_def]
     dsimp only [pRes]
-    rw [Polynomial.eval₂_map]
-    have hcomm : (algebraMap 𝓀[K] 𝓀[L]).comp (IsLocalRing.residue 𝒪[K]) =
-        (IsLocalRing.residue 𝒪[L]).comp (algebraMap 𝒪[K] 𝒪[L]) := by
-      ext a
-      exact IsLocalRing.ResidueField.algebraMap_residue a
-    rw [hcomm, ← Polynomial.hom_eval₂]
+    rw [Polynomial.eval₂_map, hcomm, ← Polynomial.hom_eval₂]
     change IsLocalRing.residue 𝒪[L] (Polynomial.aeval (⟨r.1, hr⟩ : 𝒪[L]) pO) = 0
     rw [haeval_r, map_zero]
   refine ⟨r, hr, pRes, hres_r, (hpA_monic.map _).map _, haeval_ζ, s, ?_, hpRes_map⟩
@@ -182,7 +174,8 @@ valuative field extension `L/K` of arbitrary degree, rank, and characteristic, t
 extension `𝓀[L] / 𝓀[K]` is normal (and algebraic). -/
 instance instNormalResidueField [Normal K L] : Normal 𝓀[K] 𝓀[L] := by
   have halg : Algebra.IsAlgebraic 𝓀[K] 𝓀[L] := ⟨fun ζ ↦ by
-    obtain ⟨_, _, pRes, _, hmon, haeval, _⟩ := exists_monic_splits_of_normal (K := K) (L := L) ζ
+    obtain ⟨_, _, pRes, _, hmon, haeval, _⟩ :=
+      exists_monic_splits_of_normal (K := K) (L := L) ζ
     exact ⟨pRes, hmon.ne_zero, haeval⟩⟩
   refine ⟨fun ζ ↦ ?_⟩
   obtain ⟨_, _, pRes, _, hmon, haeval, s, _, hprod⟩ :=
@@ -201,11 +194,12 @@ instance instNormalResidueField [Normal K L] : Normal 𝓀[K] 𝓀[L] := by
   exact hsplits.of_dvd (hmon.map _).ne_zero (Polynomial.map_dvd (algebraMap 𝓀[K] 𝓀[L]) hdvd)
 
 /-- **Kuhlmann, Lemma 6.61** (conjugate lifting in an arbitrary extension `Ω` of `𝓀[L]`): for a
-normal algebraic valuative extension `L/K`, any `ζ ∈ 𝓀[L]` and any root `ξ ∈ Ω` of `minpoly 𝓀[K] ζ`,
-there exist `a ∈ 𝒪[L]` and `σ : L ≃ₐ[K] L` such that `ā = ζ`, `σ a ∈ 𝒪[L]`, and `(σ a)̄ = ξ` in
-`Ω`. -/
+normal algebraic valuative extension `L/K`, any `ζ ∈ 𝓀[L]` and any root `ξ ∈ Ω` of
+`minpoly 𝓀[K] ζ`, there exist `a ∈ 𝒪[L]` and `σ : L ≃ₐ[K] L` such that `ā = ζ`,
+`σ a ∈ 𝒪[L]`, and `(σ a)̄ = ξ` in `Ω`. -/
 theorem exists_algEquiv_residue_eq_of_aeval_minpoly [Normal K L]
-    {Ω : Type*} [Field Ω] [Algebra 𝓀[K] Ω] [Algebra 𝓀[L] Ω] [IsScalarTower 𝓀[K] 𝓀[L] Ω]
+    {Ω : Type*} [Field Ω] [Algebra 𝓀[K] Ω] [Algebra 𝓀[L] Ω]
+    [IsScalarTower 𝓀[K] 𝓀[L] Ω]
     (ζ : 𝓀[L]) {ξ : Ω} (hξ : Polynomial.aeval ξ (minpoly 𝓀[K] ζ) = 0) :
     ∃ (a : 𝒪[L]) (σ : L ≃ₐ[K] L) (hσa : σ a.1 ∈ 𝒪[L]),
       IsLocalRing.residue 𝒪[L] a = ζ ∧
@@ -216,8 +210,8 @@ theorem exists_algEquiv_residue_eq_of_aeval_minpoly [Normal K L]
   have haeval_ξ : Polynomial.aeval ξ pRes = 0 := by
     rw [hq, map_mul, hξ, zero_mul]
   have heval_prod :
-      ((s.map fun y ↦ X - C (algebraMap 𝓀[L] Ω (IsLocalRing.residue 𝒪[L] y))).prod).eval ξ =
-        0 := by
+      ((s.map fun y ↦
+          X - C (algebraMap 𝓀[L] Ω (IsLocalRing.residue 𝒪[L] y))).prod).eval ξ = 0 := by
     have hmap : pRes.map (algebraMap 𝓀[K] Ω) =
         (s.map fun y ↦ X - C (algebraMap 𝓀[L] Ω (IsLocalRing.residue 𝒪[L] y))).prod := by
       rw [IsScalarTower.algebraMap_eq 𝓀[K] 𝓀[L] Ω, ← Polynomial.map_map, hprod,
@@ -236,8 +230,9 @@ theorem exists_algEquiv_residue_eq_of_aeval_minpoly [Normal K L]
   rw [hsub, hy_eq]
 
 /-- **Kuhlmann, Lemma 6.61** (conjugate lifting in `𝓀[L]`): for a normal algebraic valuative
-extension `L/K`, any `ζ ∈ 𝓀[L]` and any conjugate `ξ ∈ 𝓀[L]` of `ζ` over `𝓀[K]`, there exist
-`a ∈ 𝒪[L]` and `σ : L ≃ₐ[K] L` such that `ā = ζ`, `σ a ∈ 𝒪[L]`, and `(σ a)̄ = ξ`. -/
+extension `L/K`, any `ζ ∈ 𝓀[L]` and any conjugate `ξ ∈ 𝓀[L]` of `ζ` over `𝓀[K]`,
+there exist `a ∈ 𝒪[L]` and `σ : L ≃ₐ[K] L` such that `ā = ζ`, `σ a ∈ 𝒪[L]`,
+and `(σ a)̄ = ξ`. -/
 theorem exists_algEquiv_residue_eq [Normal K L] (ζ : 𝓀[L]) {ξ : 𝓀[L]}
     (hξ : Polynomial.aeval ξ (minpoly 𝓀[K] ζ) = 0) :
     ∃ (a : 𝒪[L]) (σ : L ≃ₐ[K] L) (hσa : σ a.1 ∈ 𝒪[L]),
