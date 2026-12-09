@@ -113,7 +113,8 @@ noncomputable def ramificationGroup (K : Type*) {L : Type*} [Field K] [Field L] 
     simpa [inv_div] using inv_sub_one_mem_nonunits h2⟩
 
 /-- Membership in `B.ramificationGroup K` without an algebraicity hypothesis. -/
-theorem mem_ramificationGroup_iff_mem_inertiaGroup_and {B : ValuationSubring L} {σ : L ≃ₐ[K] L} :
+theorem mem_ramificationGroup_iff_mem_inertiaGroup_and {B : ValuationSubring L}
+    {σ : L ≃ₐ[K] L} :
     σ ∈ B.ramificationGroup K ↔
       σ ∈ B.inertiaGroup K ∧ ∀ x : L, x ≠ 0 → σ x / x - 1 ∈ B.nonunits :=
   Iff.rfl
@@ -146,7 +147,8 @@ theorem mem_ramificationGroup_smul_iff (ι σ : L ≃ₐ[K] L) (B : ValuationSub
     simpa [AlgEquiv.mul_apply] using h (ι⁻¹ y) hιy
 
 /-- **Kuhlmann, Corollary 7.4** (subgroup form for ramification groups):
-`(ι • B).ramificationGroup K = Subgroup.map (MulAut.conj ι).toMonoidHom (B.ramificationGroup K)`. -/
+`(ι • B).ramificationGroup K =
+  Subgroup.map (MulAut.conj ι).toMonoidHom (B.ramificationGroup K)`. -/
 theorem ramificationGroup_smul (ι : L ≃ₐ[K] L) (B : ValuationSubring L) :
     (ι • B).ramificationGroup K =
       Subgroup.map (MulAut.conj ι).toMonoidHom (B.ramificationGroup K) := by
@@ -161,7 +163,8 @@ theorem ramificationGroup_smul (ι : L ≃ₐ[K] L) (B : ValuationSubring L) :
 `B.decompositionSubgroup K` ([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation],
 Theorem 7.2(c), Lemma 7.6). -/
 theorem conj_mem_ramificationGroup_of_mem_decompositionSubgroup {B : ValuationSubring L}
-    {σ τ : L ≃ₐ[K] L} (hσ : σ ∈ B.ramificationGroup K) (hτ : τ ∈ B.decompositionSubgroup K) :
+    {σ τ : L ≃ₐ[K] L} (hσ : σ ∈ B.ramificationGroup K)
+    (hτ : τ ∈ B.decompositionSubgroup K) :
     τ * σ * τ⁻¹ ∈ B.ramificationGroup K := by
   have hB : τ • B = B := MulAction.mem_stabilizer_iff.mp hτ
   rw [← hB, mem_ramificationGroup_smul_iff]
@@ -187,8 +190,9 @@ section Algebraic
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]
 
-/-- **Kuhlmann, §7.1, (7.8) and Theorem 7.2(c)**: for an algebraic extension `L/K`, `σ ∈ L ≃ₐ[K] L`
-lies in `B.ramificationGroup K` if and only if `σ x / x - 1 ∈ B.nonunits` for every `x ≠ 0`. -/
+/-- **Kuhlmann, §7.1, (7.8) and Theorem 7.2(c)**: for an algebraic extension `L/K`,
+`σ ∈ L ≃ₐ[K] L` lies in `B.ramificationGroup K` if and only if `σ x / x - 1 ∈ B.nonunits`
+for every `x ≠ 0`. -/
 theorem mem_ramificationGroup_iff {B : ValuationSubring L} {σ : L ≃ₐ[K] L} :
     σ ∈ B.ramificationGroup K ↔ ∀ x : L, x ≠ 0 → σ x / x - 1 ∈ B.nonunits := by
   rw [mem_ramificationGroup_iff_mem_inertiaGroup_and, and_iff_right_iff_imp]
@@ -202,7 +206,8 @@ theorem mem_ramificationGroup_iff {B : ValuationSubring L} {σ : L ≃ₐ[K] L} 
     exact mul_mem_nonunits_of_mem (h x hx0) hx
 
 /-- **Kuhlmann, §7.1, (7.8)** (integral-element form): for an algebraic extension `L/K`,
-`σ ∈ B.ramificationGroup K` if and only if `σ x / x - 1 ∈ B.nonunits` for all nonzero `x ∈ B`. -/
+`σ ∈ B.ramificationGroup K` if and only if `σ x / x - 1 ∈ B.nonunits` for all nonzero
+`x ∈ B`. -/
 theorem mem_ramificationGroup_iff_forall_mem {B : ValuationSubring L} {σ : L ≃ₐ[K] L} :
     σ ∈ B.ramificationGroup K ↔ ∀ x ∈ B, x ≠ 0 → σ x / x - 1 ∈ B.nonunits := by
   rw [mem_ramificationGroup_iff]
@@ -254,7 +259,8 @@ private theorem exists_pow_apply_eq_self (σ : L ≃ₐ[K] L) (a : L) :
     by_contra hall
     push Not at hall
     have hinj : Function.Injective (fun k : ℕ ↦ (σ ^ k) a) := fun i j h ↦ by
-      by_contra hne; exact hall i j hne h
+      by_contra hne
+      exact hall i j hne h
     exact Set.infinite_range_of_injective hinj hfin
   rcases lt_or_gt_of_ne hij with hlt | hgt
   · refine ⟨j - i, Nat.sub_pos_of_lt hlt, ?_⟩
@@ -284,7 +290,7 @@ theorem div_mem_of_mem_decompositionSubgroup {B : ValuationSubring L} {σ : L �
   have hpow_pres : ∀ (k : ℕ) (x : L), x ∈ B.nonunits → (σ ^ k) x ∈ B.nonunits := by
     intro k
     induction k with
-    | zero => intro x hx; simpa using hx
+    | zero => exact fun _ hx ↦ by simpa using hx
     | succ k ih =>
       intro x hx
       rw [pow_succ']
@@ -318,8 +324,8 @@ theorem div_mem_of_mem_decompositionSubgroup {B : ValuationSubring L} {σ : L �
 
 /-- For `σ ∈ B.decompositionSubgroup K` and `a ∈ Lˣ` in an algebraic extension `L/K`,
 `σ a / a` is a unit of `B` (so its residue lies in `(IsLocalRing.ResidueField B)ˣ`). -/
-theorem div_notMem_nonunits_of_mem_decompositionSubgroup {B : ValuationSubring L} {σ : L ≃ₐ[K] L}
-    (hσ : σ ∈ B.decompositionSubgroup K) (a : Lˣ) :
+theorem div_notMem_nonunits_of_mem_decompositionSubgroup {B : ValuationSubring L}
+    {σ : L ≃ₐ[K] L} (hσ : σ ∈ B.decompositionSubgroup K) (a : Lˣ) :
     σ a / a ∉ B.nonunits := by
   have hinv : σ⁻¹ ∈ B.decompositionSubgroup K := Subgroup.inv_mem _ hσ
   have hmem : σ⁻¹ (σ a) / σ a ∈ B :=
@@ -338,7 +344,8 @@ noncomputable def ramificationPairingHom (K : Type*) {L : Type*} [Field K] [Fiel
     { toFun := fun a ↦
         Units.mk0
           (IsLocalRing.residue B ⟨σ.1 a / a,
-            div_mem_of_mem_decompositionSubgroup (inertiaGroup_le_decompositionSubgroup B σ.2) a⟩)
+            div_mem_of_mem_decompositionSubgroup
+              (inertiaGroup_le_decompositionSubgroup B σ.2) a⟩)
           (by
             rw [ne_eq, IsLocalRing.residue_eq_zero_iff, ← coe_mem_nonunits_iff]
             exact div_notMem_nonunits_of_mem_decompositionSubgroup
@@ -455,8 +462,8 @@ theorem mem_ramificationGroup_iff_valuation_lt [Algebra.IsAlgebraic K L] [Valuat
   have hpos : 0 < valuation L x := zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hx0)
   rw [hsub, map_div₀, div_lt_one₀ hpos]
 
-/-- **Kuhlmann, §7.1, (7.8)** (`vlt` form): for an algebraic extension `L/K`, `σ ∈ G^r` if and only
-if `σ x - x <ᵥ x` for all `x ≠ 0`. -/
+/-- **Kuhlmann, §7.1, (7.8)** (`vlt` form): for an algebraic extension `L/K`, `σ ∈ G^r` if and
+only if `σ x - x <ᵥ x` for all `x ≠ 0`. -/
 theorem mem_ramificationGroup_iff_vlt [Algebra.IsAlgebraic K L] [ValuativeRel L]
     {σ : L ≃ₐ[K] L} :
     σ ∈ ramificationGroup K (L := L) ↔ ∀ x : L, x ≠ 0 → σ x - x <ᵥ x := by

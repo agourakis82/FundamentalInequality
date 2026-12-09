@@ -65,30 +65,37 @@ noncomputable def ramificationField (K : Type*) {L : Type*} [Field K] [Field L] 
     (B : ValuationSubring L) : IntermediateField K L :=
   IntermediateField.fixedField (B.ramificationGroup K) ⊓ separableClosure K L
 
+/-- Membership in `B.inertiaField K`: fixed by `B.inertiaGroup K` and separable over `K`. -/
 theorem mem_inertiaField_iff {B : ValuationSubring L} {x : L} :
     x ∈ B.inertiaField K ↔
       (∀ σ ∈ B.inertiaGroup K, σ x = x) ∧ IsSeparable K x := by
   simp only [inertiaField, IntermediateField.mem_inf, IntermediateField.mem_fixedField_iff,
     mem_separableClosure_iff]
 
+/-- Membership in `B.ramificationField K`: fixed by `B.ramificationGroup K` and separable
+over `K`. -/
 theorem mem_ramificationField_iff {B : ValuationSubring L} {x : L} :
     x ∈ B.ramificationField K ↔
       (∀ σ ∈ B.ramificationGroup K, σ x = x) ∧ IsSeparable K x := by
   simp only [ramificationField, IntermediateField.mem_inf, IntermediateField.mem_fixedField_iff,
     mem_separableClosure_iff]
 
+/-- The inertia field is contained in the fixed field of `B.inertiaGroup K`. -/
 theorem inertiaField_le_fixedField (B : ValuationSubring L) :
     B.inertiaField K ≤ IntermediateField.fixedField (B.inertiaGroup K) :=
   inf_le_left
 
+/-- The inertia field is contained in `separableClosure K L`. -/
 theorem inertiaField_le_separableClosure (B : ValuationSubring L) :
     B.inertiaField K ≤ separableClosure K L :=
   inf_le_right
 
+/-- The ramification field is contained in the fixed field of `B.ramificationGroup K`. -/
 theorem ramificationField_le_fixedField (B : ValuationSubring L) :
     B.ramificationField K ≤ IntermediateField.fixedField (B.ramificationGroup K) :=
   inf_le_left
 
+/-- The ramification field is contained in `separableClosure K L`. -/
 theorem ramificationField_le_separableClosure (B : ValuationSubring L) :
     B.ramificationField K ≤ separableClosure K L :=
   inf_le_right
@@ -115,7 +122,8 @@ theorem ramificationField_eq_fixedField [Algebra.IsSeparable K L] (B : Valuation
     B.ramificationField K = IntermediateField.fixedField (B.ramificationGroup K) := by
   rw [ramificationField, (separableClosure.eq_top_iff K L).mpr inferInstance, inf_top_eq]
 
-/-- **Kuhlmann, Lemma 7.6**: the decomposition field is contained in the inertia field (`Z ≤ T`). -/
+/-- **Kuhlmann, Lemma 7.6**: the decomposition field is contained in the inertia field
+(`Z ≤ T`). -/
 theorem decompositionField_le_inertiaField (B : ValuationSubring L) :
     B.decompositionField K ≤ B.inertiaField K := by
   intro x hx
@@ -123,7 +131,8 @@ theorem decompositionField_le_inertiaField (B : ValuationSubring L) :
   exact mem_inertiaField_iff.mpr
     ⟨fun σ hσ ↦ hx.1 σ (inertiaGroup_le_decompositionSubgroup B hσ), hx.2⟩
 
-/-- **Kuhlmann, Lemma 7.6**: the inertia field is contained in the ramification field (`T ≤ V`). -/
+/-- **Kuhlmann, Lemma 7.6**: the inertia field is contained in the ramification field
+(`T ≤ V`). -/
 theorem inertiaField_le_ramificationField (B : ValuationSubring L) :
     B.inertiaField K ≤ B.ramificationField K := by
   intro x hx
@@ -216,8 +225,8 @@ private theorem mem_inertiaGroup_iff_restrictNormal_separableClosure
     · exact Or.inl (Subtype.ext (hsub.trans h0))
     · refine Or.inr fun hmem ↦ hinv ?_
       change S.val (((AlgEquiv.restrictNormalHom S σ) y - y)⁻¹) ∈ B at hmem
-      rwa [map_inv₀, show S.val ((AlgEquiv.restrictNormalHom S σ) y - y) = σ y.1 - y.1 from hsub]
-        at hmem
+      rwa [map_inv₀,
+        show S.val ((AlgEquiv.restrictNormalHom S σ) y - y) = σ y.1 - y.1 from hsub] at hmem
   · intro h x hx
     let p := ringExpChar S
     have hpL : ExpChar L p := expChar_of_injective_ringHom (algebraMap S L).injective p
@@ -311,7 +320,8 @@ private theorem mem_ramificationGroup_iff_restrictNormal_separableClosure
 private theorem fixedField_inf_separableClosure_eq_lift
     (H : Subgroup (L ≃ₐ[K] L))
     (HS : Subgroup (separableClosure K L ≃ₐ[K] separableClosure K L))
-    (hH : ∀ σ : L ≃ₐ[K] L, σ ∈ H ↔ AlgEquiv.restrictNormalHom (separableClosure K L) σ ∈ HS) :
+    (hH : ∀ σ : L ≃ₐ[K] L,
+      σ ∈ H ↔ AlgEquiv.restrictNormalHom (separableClosure K L) σ ∈ HS) :
     IntermediateField.fixedField H ⊓ separableClosure K L =
       IntermediateField.lift (IntermediateField.fixedField HS) := by
   let S := separableClosure K L
@@ -343,7 +353,8 @@ private theorem fixingSubgroup_inf_separableClosure_eq
     (H : Subgroup (L ≃ₐ[K] L))
     (HS : Subgroup (separableClosure K L ≃ₐ[K] separableClosure K L))
     (hHS_closed : IsClosed (HS : Set (separableClosure K L ≃ₐ[K] separableClosure K L)))
-    (hH : ∀ σ : L ≃ₐ[K] L, σ ∈ H ↔ AlgEquiv.restrictNormalHom (separableClosure K L) σ ∈ HS) :
+    (hH : ∀ σ : L ≃ₐ[K] L,
+      σ ∈ H ↔ AlgEquiv.restrictNormalHom (separableClosure K L) σ ∈ HS) :
     (IntermediateField.fixedField H ⊓ separableClosure K L).fixingSubgroup = H := by
   let S := separableClosure K L
   have hgal : (IntermediateField.fixedField HS).fixingSubgroup = HS :=
@@ -410,7 +421,8 @@ private theorem isGalois_extendScalars_of_stable {E F : IntermediateField K L} (
       have hy_root : ((minpoly E x).map (algebraMap E L)).IsRoot y := by
         rw [Polynomial.IsRoot.def, hs, Polynomial.eval_mul, Polynomial.eval_C,
           Polynomial.eval_multiset_prod, Multiset.map_map]
-        have h0 : (0 : L) ∈ s.map (Polynomial.eval y ∘ fun r ↦ Polynomial.X - Polynomial.C r) :=
+        have h0 : (0 : L) ∈
+            s.map (Polynomial.eval y ∘ fun r ↦ Polynomial.X - Polynomial.C r) :=
           Multiset.mem_map.mpr ⟨y, hy, by simp⟩
         rw [Multiset.prod_eq_zero h0, mul_zero]
       have hy_aeval : Polynomial.aeval y (minpoly E (x.1 : L)) = 0 := by
@@ -499,11 +511,15 @@ noncomputable abbrev ramificationField (K : Type*) {L : Type*} [Field K] [Field 
     [ValuativeRel L] : IntermediateField K L :=
   (valuation L).valuationSubring.ramificationField K
 
+/-- When `L/K` is separable, `inertiaField K` coincides with
+`IntermediateField.fixedField (inertiaGroup K)`. -/
 theorem inertiaField_eq_fixedField [ValuativeRel L] [Algebra.IsSeparable K L] :
     inertiaField K (L := L) =
       IntermediateField.fixedField (inertiaGroup K (L := L)) :=
   ValuationSubring.inertiaField_eq_fixedField _
 
+/-- When `L/K` is separable, `ramificationField K` coincides with
+`IntermediateField.fixedField (ramificationGroup K)`. -/
 theorem ramificationField_eq_fixedField [ValuativeRel L] [Algebra.IsSeparable K L] :
     ramificationField K (L := L) =
       IntermediateField.fixedField (ramificationGroup K (L := L)) :=
