@@ -22,7 +22,8 @@ functorial properties for intermediate fields `E : IntermediateField K L`:
 * **Kuhlmann, Corollary 7.8** (normal subextension `E/K`):
   - Group inclusions: `res_E(G^i(L/K)) ≤ G^i(E/K)` and `res_E(G^r(L/K)) ≤ G^r(E/K)`
     (equality for `G^d` is already `ValuationSubring.map_restrictNormalHom_decompositionSubgroup`
-    in `DecompositionFieldProps.lean`; equality for `G^i` is Lemma 7.14 in `InertiaField.lean`).
+    in `DecompositionFieldProps.lean`; equality for `G^i` is Lemma 7.14 in
+    `ResidueSurjective.lean`).
   - Field inclusions: `(E/K)^i ≤ T ⊓ E` and `(E/K)^r ≤ V ⊓ E`
     (in both `ValuationSubring` and `ValuativeRel` form).
 
@@ -33,8 +34,6 @@ functorial properties for intermediate fields `E : IntermediateField K L`:
 
 @[expose] public section
 
-open scoped Pointwise ValuativeRel
-
 namespace ValuationSubring
 
 section Subextension
@@ -42,7 +41,8 @@ section Subextension
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
 /-- **Kuhlmann, Lemma 7.7** (membership form for `G^d`): `τ : L ≃ₐ[E] L` belongs to
-`B.decompositionSubgroup E` iff its image in `L ≃ₐ[K] L` belongs to `B.decompositionSubgroup K`. -/
+`B.decompositionSubgroup E` iff its image in `L ≃ₐ[K] L` belongs to
+`B.decompositionSubgroup K`. -/
 theorem mem_decompositionSubgroup_intermediateField_iff (B : ValuationSubring L)
     (E : IntermediateField K L) (τ : L ≃ₐ[E] L) :
     τ ∈ B.decompositionSubgroup E ↔
@@ -106,7 +106,8 @@ theorem map_inertiaGroup_intermediateField (B : ValuationSubring L)
 `B.ramificationGroup E` iff its image in `L ≃ₐ[K] L` belongs to `B.ramificationGroup K`. -/
 theorem mem_ramificationGroup_intermediateField_iff (B : ValuationSubring L)
     (E : IntermediateField K L) (τ : L ≃ₐ[E] L) :
-    τ ∈ B.ramificationGroup E ↔ (E.fixingSubgroupEquiv.symm τ).1 ∈ B.ramificationGroup K := by
+    τ ∈ B.ramificationGroup E ↔
+      (E.fixingSubgroupEquiv.symm τ).1 ∈ B.ramificationGroup K := by
   rw [mem_ramificationGroup_iff_mem_inertiaGroup_and,
     mem_ramificationGroup_iff_mem_inertiaGroup_and,
     mem_inertiaGroup_intermediateField_iff]
@@ -161,7 +162,8 @@ private theorem restrictScalars_eq_sup_of_fixingSubgroup
         rw [congrFun (E.coe_fixingSubgroupEquiv_symm_apply τE) y, hτE_eq y]
         exact ρL.commutes ⟨y, (le_sup_right : F ≤ E ⊔ F) hy⟩
       apply Subtype.ext
-      have h1 : (ρ ⟨x, hx_SM⟩ : L) = ρL x := (AlgEquiv.liftNormal_commutes ρ L ⟨x, hx_SM⟩).symm
+      have h1 : (ρ ⟨x, hx_SM⟩ : L) = ρL x :=
+        (AlgEquiv.liftNormal_commutes ρ L ⟨x, hx_SM⟩).symm
       rw [h1, ← hτE_eq x]
       exact hFE_fix τE hτE_fixF x hx
     obtain ⟨m, hm⟩ := IntermediateField.mem_bot.mp

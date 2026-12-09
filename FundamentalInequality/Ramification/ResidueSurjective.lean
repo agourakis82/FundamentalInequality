@@ -75,7 +75,8 @@ private theorem residueAutHom_surjective_of_isGalois [IsGalois K L] :
     rw [ha, AlgEquiv.commutes]⟩
   have : Algebra.IsInvariant A R Gal(L/K) := ⟨fun r hr ↦ by
     have hfix : ∀ σ : Gal(L/K), σ r = r := fun σ ↦ congrArg Subtype.val (hr σ)
-    obtain ⟨k, hk⟩ := IntermediateField.mem_bot.mp ((InfiniteGalois.mem_bot_iff_fixed _).mpr hfix)
+    obtain ⟨k, hk⟩ :=
+      IntermediateField.mem_bot.mp ((InfiniteGalois.mem_bot_iff_fixed _).mpr hfix)
     have hint : IsIntegral A k := by
       have := r.2
       rw [mem_integralClosure_iff, ← hk, isIntegral_algebraMap_iff] at this
@@ -149,7 +150,7 @@ private theorem residueAutHom_surjective_of_isGalois [IsGalois K L] :
       rfl
     have heq := ValuationSubring.idealOfLyingOver_injective A (hsmul_q.symm.trans hσ)
     exact MulAction.mem_stabilizer_iff.mpr (congrArg Subtype.val heq)
-  -- Given `τ : 𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L]`, pull it back to `(R ⧸ q) ≃ₐ[A ⧸ p] (R ⧸ q)`.
+  -- Pull `τ : 𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L]` back to `(R ⧸ q) ≃ₐ[A ⧸ p] (R ⧸ q)`.
   intro τ
   let τQ : (R ⧸ q) ≃ₐ[A ⧸ p] (R ⧸ q) :=
     { toRingEquiv := (eQ.trans τ.toRingEquiv).trans eQ.symm
@@ -181,7 +182,9 @@ private theorem isPurelyInseparable_residueField_of_isPurelyInseparable
     [IsPurelyInseparable K L] : IsPurelyInseparable 𝓀[K] 𝓀[L] := by
   have hExpK : ExpChar K (ringExpChar K) := inferInstance
   generalize hpdef : ringExpChar K = p at hExpK
-  have hlift : ∀ ζ : 𝓀[L], ∃ n : ℕ, ∃ a : 𝓀[K], algebraMap 𝓀[K] 𝓀[L] a = ζ ^ (p ^ n) := by
+  have hlift :
+      ∀ ζ : 𝓀[L], ∃ n : ℕ, ∃ a : 𝓀[K],
+        algebraMap 𝓀[K] 𝓀[L] a = ζ ^ (p ^ n) := by
     intro ζ
     obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective ζ
     obtain ⟨n, a, ha⟩ := IsPurelyInseparable.pow_mem K p x.1
@@ -214,8 +217,8 @@ private theorem isPurelyInseparable_residueField_of_isPurelyInseparable
     rw [isPurelyInseparable_iff_pow_mem 𝓀[K] p]
     exact hlift
 
-private theorem eq_of_agree_on_isPurelyInseparable {k₁ k₂ k₃ : Type*} [Field k₁] [Field k₂]
-    [Field k₃] [Algebra k₁ k₂] [Algebra k₁ k₃] [Algebra k₂ k₃] [IsScalarTower k₁ k₂ k₃]
+private theorem eq_of_agree_on_isPurelyInseparable {k₁ k₂ k₃ : Type*} [Field k₁]
+    [Field k₂] [Field k₃] [Algebra k₁ k₃] [Algebra k₂ k₃]
     [IsPurelyInseparable k₂ k₃] {f g : k₃ ≃ₐ[k₁] k₃}
     (h : ∀ x : k₂, f (algebraMap k₂ k₃ x) = g (algebraMap k₂ k₃ x)) : f = g := by
   ext y
@@ -228,7 +231,8 @@ private theorem eq_of_agree_on_isPurelyInseparable {k₁ k₂ k₃ : Type*} [Fie
 
 /-- **Kuhlmann, Theorem 7.13** (surjectivity of (7.2)): for any normal algebraic valuative
 extension `L/K` (of arbitrary degree, rank, and characteristic, separable or inseparable), the
-reduction homomorphism `residueAutHom K L : G^d(L/K, v) →* (𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L])` is surjective. -/
+reduction homomorphism `residueAutHom K L : G^d(L/K, v) →* (𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L])`
+is surjective. -/
 theorem residueAutHom_surjective [Normal K L] :
     Function.Surjective (residueAutHom K L) := by
   let S := separableClosure K L
@@ -255,8 +259,10 @@ theorem residueAutHom_surjective [Normal K L] :
       rw [ValuationSubring.mem_lyingOver, ValuationSubring.comap_smul_restrictNormalHom S σ, hσ]
       exact hgS_stab
     exact MulAction.mem_stabilizer_iff.mpr
-      (congrArg Subtype.val (Subsingleton.elim (⟨σ • _, hmem⟩ : BS.lyingOver L) ⟨_, rfl⟩))
-  refine ⟨⟨σ, hσ_mem⟩, eq_of_agree_on_isPurelyInseparable (k₁ := 𝓀[K]) (k₂ := 𝓀[S]) fun ζ ↦ ?_⟩
+      (congrArg Subtype.val
+        (Subsingleton.elim (⟨σ • _, hmem⟩ : BS.lyingOver L) ⟨_, rfl⟩))
+  refine ⟨⟨σ, hσ_mem⟩,
+    eq_of_agree_on_isPurelyInseparable (k₁ := 𝓀[K]) (k₂ := 𝓀[S]) fun ζ ↦ ?_⟩
   obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective ζ
   rw [IsLocalRing.ResidueField.algebraMap_residue, residueAutHom_apply_residue]
   have hτ_comm : τ (algebraMap 𝓀[S] 𝓀[L] (IsLocalRing.residue 𝒪[S] x)) =
@@ -281,6 +287,8 @@ noncomputable def decompositionQuotientInertiaEquiv [Normal K L] :
   (QuotientGroup.quotientMulEquivOfEq (ker_residueAutHom K L).symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective (residueAutHom K L) (residueAutHom_surjective))
 
+/-- Evaluating `decompositionQuotientInertiaEquiv` on the coset of `g ∈ G^d` gives
+`residueAutHom K L g`. -/
 @[simp]
 theorem decompositionQuotientInertiaEquiv_mk [Normal K L]
     (g : (ValuativeRel.valuation L).valuationSubring.decompositionSubgroup K) :
@@ -365,8 +373,9 @@ theorem map_restrictNormalHom_inertiaGroup (B : ValuationSubring L)
             change E.val ((ρ y.1 - y.1)⁻¹) ∈ B
             simpa [map_inv₀] using hmem
         let eL := ValuativeExtension.integerEquivValuationSubring L
-        have hunit : IsUnit (eIntσ (algebraMap 𝒪[E] 𝒪[L] y) - algebraMap 𝒪[E] 𝒪[L] y) ↔
-            IsUnit (eL (eIntσ (algebraMap 𝒪[E] 𝒪[L] y) - algebraMap 𝒪[E] 𝒪[L] y)) :=
+        have hunit :
+            IsUnit (eIntσ (algebraMap 𝒪[E] 𝒪[L] y) - algebraMap 𝒪[E] 𝒪[L] y) ↔
+              IsUnit (eL (eIntσ (algebraMap 𝒪[E] 𝒪[L] y) - algebraMap 𝒪[E] 𝒪[L] y)) :=
           ⟨fun h ↦ h.map eL.toRingHom, fun h ↦ by simpa [eL] using h.map eL.symm.toRingHom⟩
         rw [IsLocalRing.mem_maximalIdeal, _root_.mem_nonunits_iff]
         change ¬ IsUnit (eIntσ (algebraMap 𝒪[E] 𝒪[L] y) - algebraMap 𝒪[E] 𝒪[L] y)
@@ -456,7 +465,8 @@ theorem inertiaField_inf_eq_lift (B : ValuationSubring L)
     have hxE : x ∈ E := IntermediateField.lift_le _ hx
     have hxmem := (IntermediateField.mem_lift (⟨x, hxE⟩ : E)).mp hx
     have hxfix : x ∈ IntermediateField.fixedField (B.inertiaGroup K) ⊓ E := by
-      rw [hinf]; exact (IntermediateField.mem_lift (⟨x, hxE⟩ : E)).mpr hxmem.1
+      rw [hinf]
+      exact (IntermediateField.mem_lift (⟨x, hxE⟩ : E)).mpr hxmem.1
     exact ⟨⟨hxfix.1, (map_mem_separableClosure_iff E.val).mpr hxmem.2⟩, hxE⟩
 
 end Lemma714
