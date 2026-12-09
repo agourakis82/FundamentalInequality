@@ -42,7 +42,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 3 | Defectless equality `e f = [L:K]` over complete discretely valued fields | done (equality) | L |
 | 4 | Henselian valued fields: uniqueness of extension, henselization (Kuhlmann §7.8, Ch. 9) | done (4A–4D) | XL |
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
-| 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | planned | L–XL |
+| 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A done; 6B planned | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | planned | XL |
 | 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | planned | XL |
 | 9 | Upstreaming to Mathlib | planned, runs alongside 2–8 | — |
@@ -326,30 +326,69 @@ ideal-theoretic API for the DVR equality case:
   Theorem 7.49 and remain optional; arbitrary-rank weak approximation (the alternative route
   without henselizations) is likewise not needed. Stage 6 (defect) is next.
 
-## Stage 6: the defect (planned)
+## Stage 6: the defect (6A done; 6B planned)
 
-- **Statement.** For a finite `L/K` with `[Lʰ : Kʰ]` finite, the defect is
-  `d(L/K) = [Lʰ : Kʰ] / (e f)` (Kuhlmann, formula (11.1)). It is a positive
-  integer and a power of the characteristic exponent of the residue field
-  (Lemma 11.17, "Lemma of Ostrowski"). `K` is defectless in `L` when equality
-  holds in Ostrowski's sum; this property is transitive in towers
-  (Lemma 11.6). `K` is a defectless field when it is defectless in every finite
-  extension. Every valued field of residue characteristic `0` is defectless
-  (Theorem 11.23).
+Stage 6A is complete for valuations of arbitrary rank, in all characteristics, and in full universe
+generality (`IsDefectlessIn` and `IsDefectless` for `K : Type u`, `L : Type v`; `defect` for
+intermediate fields of `AlgebraicClosure K / K`):
+
+- `FundamentalInequality/Defect/Basic.lean`: rational-valued defect `ValuativeRel.defect`
+  (Kuhlmann, §11.1, equation (11.1)), independence of the chosen extension to `AlgebraicClosure K`
+  (`defect_eq_of_comap_eq`), `defect_pos`, `one_le_defect` (from (7.25)),
+  `localDegree_eq_defect_mul`, `defect_eq_one_iff`, equation (11.2)
+  (`sum_defect_mul_eq_finrank`, `finsum_defect_mul_eq_finrank`), Lemma 11.1
+  (`localDegree_eq_finrank_of_subsingleton`, `defect_eq_finrank_div_of_subsingleton`,
+  `defect_eq_finrank_div_of_isHenselian`, `defect_mul_eq_finrank_of_subsingleton`), Lemma 11.3
+  (`localDegree_eq_finrank_sup_of_normal`, `localDegree_eq_of_normal`, `defect_eq_of_normal`,
+  `finrank_eq_defect_mul_of_normal`, equation (11.4)), invariance under `K`-algebra equivalences
+  (`localDegree_extensionsEquivOfAlgEquiv`, `defect_extensionsEquivOfAlgEquiv`; cf. Lemma 11.2),
+  and `localDegree_bot` / `defect_bot`.
+- `FundamentalInequality/Defect/Defectless.lean`: `ValuativeRel.IsDefectlessIn` (Kuhlmann, §11.2,
+  fundamental equality `∑ᶠ w, e(w) * f(w) = [L : K]`), `isDefectlessIn_iff_sum_eq_finrank`,
+  `isDefectlessIn_congr`, `isDefectlessIn_iff_forall_defect_eq_one`, Corollary 11.13
+  (`isDefectlessIn_iff_defect_eq_one_of_normal`,
+  `isDefectlessIn_iff_defect_eq_one_of_subsingleton`,
+  `isDefectlessIn_iff_defect_eq_one_of_isHenselian`), Type-general unique-extension and normal
+  specializations, finite Corollary 11.7 (`finrank_eq_one_of_isImmediate_of_isDefectlessIn`), and
+  known defectless cases (`isDefectlessIn_self`, `isDefectlessIn_bot`, DVR cases
+  `isDefectlessIn_of_isDiscreteValuationRing` /
+  `isDefectlessIn_of_isDiscreteValuationRing_of_isSeparable`, and complete-discrete
+  `isDefectlessIn_of_completeSpace_of_isDiscrete`).
+- `FundamentalInequality/Defect/Tower.lean`: extension restriction and fiber equivalence
+  (`restrictExtension`, `extensionsEquivSigma`, `restrictExtension_surjective`), tower
+  factorization of Ostrowski's sum, **Lemma 11.6** transitivity (`isDefectlessIn_tower_iff`,
+  `IsDefectlessIn.of_tower`, `IsDefectlessIn.tower_top`, `IsDefectlessIn.trans`), **Lemma 11.4**
+  multiplicativity of the defect in towers in the unique-extension and henselian cases
+  (`defect_tower_of_subsingleton`, `defect_tower_of_isHenselian`), defectless-field class
+  `ValuativeRel.IsDefectless` (§11.2) with universe-polymorphic `IsDefectless.isDefectlessIn`,
+  **Corollary 11.8** (`isDefectless_iff_forall_normal`,
+  `isDefectless_iff_forall_normal_defect_eq_one`), **Lemma 11.9(a)** forward direction
+  (`IsDefectless.of_finiteDimensional`), and `IsDefectless.of_completeSpace_of_isDiscrete`.
+- `Examples/Defect.lean`: verifies `¬ IsDefectlessIn`, `¬ IsDefectless`, and `d = p > 1` on the
+  Artin–Schreier defect family for every prime `p`, and `IsDefectlessIn`, `IsDefectless`, `d = 1`
+  on `ℚ_[p](√p)` / `ℚ_[p]`, plus separable DVR tower transitivity.
+
+- **Deferred to Stage 6B (depends on Stage 7 ramification theory).**
+  - Lemma 11.17 (Lemma of Ostrowski: `d(L/K, v) ∈ ℕ` is a power of the characteristic exponent of
+    the residue field) and Corollaries 11.18–11.22 (including Lemmas 11.21–11.22 on the
+    decomposition, inertia, and ramification fields).
+  - Theorem 11.23 (every valued field of residue characteristic `0` is defectless) and
+    Corollaries 11.24–11.25.
+  - General (non-unique-extension) Lemma 11.4 (requires transporting `henselization` across
+    `AlgebraicClosure E ≃ₐ[E] AlgebraicClosure K`), Lemma 11.5 (vector-space defect), and
+    Lemma 11.11 / Theorem 11.12 (`K` is defectless iff `K^h` is defectless, plus converse of
+    Lemma 11.9(a) and Lemma 11.9(b)).
 - **Kuhlmann.** Chapter 11: §11.1 "The (henselian) defect", §11.2 "Defectless
-  extensions and defectless fields", §11.3 "The Lemma of Ostrowski", §11.5
-  "Examples for non-trivial defect".
+  extensions and defectless fields", §11.3 "The Lemma of Ostrowski", §11.4 "More about
+  defectless fields", §11.5 "Examples for non-trivial defect".
 - **Mathlib found.** `Module.finrank_mul_finrank`;
   `ValuationSubring.decompositionSubgroup` and
   `ValuationSubring.inertiaSubgroup` in
   `Mathlib/RingTheory/Valuation/RamificationGroup.lean`.
 - **Missing.** Any notion of defect or defectless extension or field (no match
   for `defect`, `defectless` or `henselization` in the Mathlib tree).
-- **Examples.** The Artin–Schreier example has `d = p` (Kuhlmann §11.5
-  discusses this family); Stage 2 has `d = 1`.
-- **Difficulty.** L for the definition and towers. Ostrowski's lemma needs the
-  ramification theory of Stage 7 (its proof uses the decomposition, inertia and
-  ramification fields), so it is XL.
+- **Difficulty.** L for Stage 6A (done). Stage 6B needs the ramification theory of Stage 7
+  (decomposition, inertia, and ramification fields), so it is XL.
 
 ## Stage 7: ramification theory of valued fields (planned)
 
