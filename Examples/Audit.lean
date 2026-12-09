@@ -20,6 +20,14 @@ public import FundamentalInequality.Ostrowski.Equality
 public import FundamentalInequality.Defect.Basic
 public import FundamentalInequality.Defect.Defectless
 public import FundamentalInequality.Defect.Tower
+public import FundamentalInequality.Ramification.ResidueNormal
+public import FundamentalInequality.Ramification.Inertia
+public import FundamentalInequality.Ramification.RamificationGroup
+public import FundamentalInequality.Ramification.FixedFields
+public import FundamentalInequality.Ramification.Functorial
+public import FundamentalInequality.Ramification.ResidueSurjective
+public import FundamentalInequality.Ramification.InertiaField
+public import FundamentalInequality.Ramification.InertiaDegree
 public import FundamentalInequality.Henselian.DecompositionField
 public import FundamentalInequality.Henselian.DecompositionFieldProps
 public import FundamentalInequality.Henselian.Henselization
@@ -561,3 +569,138 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms ValuativeRel.isDefectless_iff_forall_normal_defect_eq_one
 #print axioms ValuativeRel.IsDefectless.of_finiteDimensional
 #print axioms ValuativeRel.IsDefectless.of_completeSpace_of_isDiscrete
+
+-- Stage 7A: Ramification/ResidueNormal
+#print axioms ValuativeExtension.instNormalResidueField
+#print axioms ValuativeExtension.exists_algEquiv_residue_eq_of_aeval_minpoly
+#print axioms ValuativeExtension.exists_algEquiv_residue_eq
+
+-- Stage 7A: Ramification/Inertia
+#print axioms ValuationSubring.instNormalInertiaSubgroup
+#print axioms ValuationSubring.inertiaGroup
+#print axioms ValuationSubring.inertiaGroup_le_decompositionSubgroup
+#print axioms ValuationSubring.subgroupOf_inertiaGroup_decompositionSubgroup
+#print axioms ValuationSubring.mem_inertiaSubgroup_iff
+#print axioms ValuationSubring.mem_inertiaGroup_iff_mem_decompositionSubgroup_and
+#print axioms ValuationSubring.mem_inertiaGroup_iff
+#print axioms ValuationSubring.mem_inertiaGroup_smul_iff
+#print axioms ValuationSubring.inertiaGroup_smul
+#print axioms ValuationSubring.conj_mem_inertiaGroup_of_mem_decompositionSubgroup
+#print axioms ValuationSubring.isClosed_inertiaGroup
+#print axioms ValuativeRel.inertiaGroup
+#print axioms ValuativeRel.inertiaGroup_le_decompositionSubgroup
+#print axioms ValuativeRel.mem_nonunits_valuationSubring_iff_valuation_lt_one
+#print axioms ValuativeRel.mem_nonunits_valuationSubring_iff_vlt_one
+#print axioms ValuativeRel.mem_inertiaGroup_iff_valuation_lt
+#print axioms ValuativeRel.mem_inertiaGroup_iff_vlt
+#print axioms ValuativeRel.isClosed_inertiaGroup
+#print axioms ValuativeRel.inertiaGroup_smul
+#print axioms ValuativeExtension.integerAlgEquivOfDecomposition
+#print axioms ValuativeExtension.coe_integerAlgEquivOfDecomposition
+#print axioms ValuativeExtension.residueAutHom
+#print axioms ValuativeExtension.residueAutHom_apply_residue
+#print axioms ValuativeExtension.ker_residueAutHom
+#print axioms ValuativeExtension.map_ker_residueAutHom
+
+-- Stage 7A: Ramification/RamificationGroup
+#print axioms ValuationSubring.ramificationGroup
+#print axioms ValuationSubring.mem_ramificationGroup_iff_mem_inertiaGroup_and
+#print axioms ValuationSubring.ramificationGroup_le_inertiaGroup
+#print axioms ValuationSubring.ramificationGroup_le_decompositionSubgroup
+#print axioms ValuationSubring.mem_ramificationGroup_smul_iff
+#print axioms ValuationSubring.ramificationGroup_smul
+#print axioms ValuationSubring.conj_mem_ramificationGroup_of_mem_decompositionSubgroup
+#print axioms ValuationSubring.instNormalRamificationGroupSubgroupOfDecomposition
+#print axioms ValuationSubring.instNormalRamificationGroupSubgroupOfInertia
+#print axioms ValuationSubring.mem_ramificationGroup_iff
+#print axioms ValuationSubring.mem_ramificationGroup_iff_forall_mem
+#print axioms ValuationSubring.isClosed_ramificationGroup
+#print axioms ValuationSubring.div_mem_of_mem_decompositionSubgroup
+#print axioms ValuationSubring.div_notMem_nonunits_of_mem_decompositionSubgroup
+#print axioms ValuationSubring.ramificationPairingHom
+#print axioms ValuationSubring.ker_ramificationPairingHom
+#print axioms ValuativeRel.ramificationGroup
+#print axioms ValuativeRel.ramificationGroup_le_inertiaGroup
+#print axioms ValuativeRel.ramificationGroup_le_decompositionSubgroup
+#print axioms ValuativeRel.mem_ramificationGroup_iff_valuation_lt
+#print axioms ValuativeRel.mem_ramificationGroup_iff_vlt
+#print axioms ValuativeRel.mem_ramificationGroup_iff_forall_mem_vlt
+#print axioms ValuativeRel.isClosed_ramificationGroup
+#print axioms ValuativeRel.ramificationGroup_smul
+
+-- Stage 7A: Ramification/FixedFields
+#print axioms ValuationSubring.inertiaField
+#print axioms ValuationSubring.ramificationField
+#print axioms ValuationSubring.mem_inertiaField_iff
+#print axioms ValuationSubring.mem_ramificationField_iff
+#print axioms ValuationSubring.inertiaField_le_fixedField
+#print axioms ValuationSubring.inertiaField_le_separableClosure
+#print axioms ValuationSubring.ramificationField_le_fixedField
+#print axioms ValuationSubring.ramificationField_le_separableClosure
+#print axioms ValuationSubring.instIsSeparableInertiaField
+#print axioms ValuationSubring.instIsSeparableRamificationField
+#print axioms ValuationSubring.inertiaField_eq_fixedField
+#print axioms ValuationSubring.ramificationField_eq_fixedField
+#print axioms ValuationSubring.decompositionField_le_inertiaField
+#print axioms ValuationSubring.inertiaField_le_ramificationField
+#print axioms ValuationSubring.decompositionField_le_ramificationField
+#print axioms ValuationSubring.inertiaField_smul
+#print axioms ValuationSubring.ramificationField_smul
+#print axioms ValuationSubring.fixingSubgroup_inertiaField
+#print axioms ValuationSubring.fixingSubgroup_ramificationField
+#print axioms ValuationSubring.isGalois_inertiaField_over_decompositionField
+#print axioms ValuationSubring.isGalois_ramificationField_over_decompositionField
+#print axioms ValuationSubring.isGalois_ramificationField_over_inertiaField
+#print axioms ValuativeRel.inertiaField
+#print axioms ValuativeRel.ramificationField
+#print axioms ValuativeRel.inertiaField_eq_fixedField
+#print axioms ValuativeRel.ramificationField_eq_fixedField
+#print axioms ValuativeRel.decompositionField_le_inertiaField
+#print axioms ValuativeRel.inertiaField_le_ramificationField
+#print axioms ValuativeRel.decompositionField_le_ramificationField
+#print axioms ValuativeRel.fixingSubgroup_inertiaField
+#print axioms ValuativeRel.fixingSubgroup_ramificationField
+
+-- Stage 7A: Ramification/Functorial
+#print axioms ValuationSubring.mem_decompositionSubgroup_intermediateField_iff
+#print axioms ValuationSubring.map_decompositionSubgroup_intermediateField
+#print axioms ValuationSubring.mem_inertiaGroup_intermediateField_iff
+#print axioms ValuationSubring.map_inertiaGroup_intermediateField
+#print axioms ValuationSubring.mem_ramificationGroup_intermediateField_iff
+#print axioms ValuationSubring.map_ramificationGroup_intermediateField
+#print axioms ValuationSubring.decompositionField_intermediateField_restrictScalars
+#print axioms ValuationSubring.inertiaField_intermediateField_restrictScalars
+#print axioms ValuationSubring.ramificationField_intermediateField_restrictScalars
+#print axioms ValuationSubring.map_restrictNormalHom_inertiaGroup_le
+#print axioms ValuationSubring.map_restrictNormalHom_ramificationGroup_le
+#print axioms ValuationSubring.lift_inertiaField_le_inf
+#print axioms ValuationSubring.lift_ramificationField_le_inf
+#print axioms ValuativeRel.decompositionField_intermediateField_restrictScalars
+#print axioms ValuativeRel.inertiaField_intermediateField_restrictScalars
+#print axioms ValuativeRel.ramificationField_intermediateField_restrictScalars
+#print axioms ValuativeRel.lift_inertiaField_le_inf
+#print axioms ValuativeRel.lift_ramificationField_le_inf
+
+-- Stage 7A: Ramification/ResidueSurjective
+#print axioms ValuativeExtension.residueAutHom_surjective
+#print axioms ValuativeExtension.decompositionQuotientInertiaEquiv
+#print axioms ValuativeExtension.decompositionQuotientInertiaEquiv_mk
+#print axioms ValuationSubring.map_restrictNormalHom_inertiaGroup
+#print axioms ValuationSubring.inertiaField_inf_eq_lift
+#print axioms ValuativeRel.inertiaField_inf_eq_lift
+
+-- Stage 7A: Ramification/InertiaField
+#print axioms ValuativeExtension.valuativeExtension_of_intermediateField
+#print axioms ValuativeExtension.valuativeExtension_extendScalars
+#print axioms ValuativeExtension.inertiaFieldGalEquiv
+#print axioms ValuativeExtension.isPurelyInseparable_residueField_inertiaField
+#print axioms ValuativeExtension.finrank_eq_inertiaDeg_of_finite_normal_le_inertiaField
+#print axioms ValuativeExtension.ramificationIdx_eq_one_of_finite_normal_le_inertiaField
+#print axioms ValuativeExtension.isGalois_residueField_of_finite_normal_le_inertiaField
+#print axioms ValuativeExtension.mapValueGroupWithZero_inertiaField_surjective
+#print axioms ValuativeExtension.isSeparable_residueField_inertiaField
+#print axioms ValuativeExtension.fieldRange_residueField_inertiaField_eq_separableClosure
+
+-- Stage 7A: Ramification/InertiaDegree
+#print axioms ValuativeExtension.finrank_eq_inertiaDeg_of_le_inertiaField
+#print axioms ValuativeExtension.ramificationIdx_eq_one_of_le_inertiaField
