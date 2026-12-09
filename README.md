@@ -108,10 +108,20 @@ valuations of arbitrary rank and in arbitrary characteristic), `Nat.card (extens
 `IdealBridge.lean` and `Equality.lean` establish the localization identification
 `IsLocalization.AtPrime B (idealOfLyingOver B)`, the bijection with primes of the integral closure
 (Lemma 6.58), the bridge lemmas comparing valuative `inertiaDeg` (arbitrary rank) and
-`ramificationIdx` (DVR) with `Ideal.inertiaDeg` / `Ideal.ramificationIdx`, and Ostrowski equality
-over a DVR when the integral closure is finite (automatic for separable extensions). The remaining
-roadmap covers the defect (Stage 6), higher ramification theory (Stage 7), and tame extensions
-(Stage 8).
+`ramificationIdx` (DVR) with `Ideal.ramificationIdx` / `Ideal.inertiaDeg`, and Ostrowski equality
+over a DVR when the integral closure is finite (automatic for separable extensions). Stage 6A is
+complete: `FundamentalInequality/Defect/Basic.lean` defines the rational-valued defect
+`ValuativeRel.defect` (Kuhlmann, §11.1, equation (11.1)) and proves equation (11.2), Lemma 11.1
+(unique extension / henselian base), Lemma 11.3 (normal extensions, equation (11.4)), and
+invariance under `K`-algebra equivalences; `Defectless.lean` defines the universe-polymorphic
+predicate `ValuativeRel.IsDefectlessIn` (§11.2), proves Corollary 11.13, finite Corollary 11.7,
+and the trivial, DVR, and complete-discrete cases; and `Tower.lean` proves transitivity in towers
+(Lemma 11.6), multiplicativity of the defect in the unique-extension/henselian case (Lemma 11.4),
+and defines defectless fields `ValuativeRel.IsDefectless` with Corollary 11.8 and Lemma 11.9(a).
+`Examples/Defect.lean` verifies `d = p > 1` (`¬ IsDefectlessIn`) on the Artin–Schreier defect
+family and `d = 1` (`IsDefectlessIn`, `IsDefectless ℚ_[p]`) on `ℚ_[p](√p)`. The remaining roadmap
+covers Stage 6B (Ostrowski's Lemma 11.17 and Theorem 11.23, depending on Stage 7), higher
+ramification theory (Stage 7), and tame extensions (Stage 8).
 For local fields the new equality overlaps with
 `TauCeti.ramificationIndex_mul_inertiaDegree`; Tau Ceti is neither imported nor
 restated. The planned work beyond this scope is in [`ROADMAP.md`](ROADMAP.md).

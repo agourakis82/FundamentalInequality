@@ -17,6 +17,9 @@ public import FundamentalInequality.Ostrowski.LocalDegree
 public import FundamentalInequality.Ostrowski.Sum
 public import FundamentalInequality.Ostrowski.IdealBridge
 public import FundamentalInequality.Ostrowski.Equality
+public import FundamentalInequality.Defect.Basic
+public import FundamentalInequality.Defect.Defectless
+public import FundamentalInequality.Defect.Tower
 public import FundamentalInequality.Henselian.DecompositionField
 public import FundamentalInequality.Henselian.DecompositionFieldProps
 public import FundamentalInequality.Henselian.Henselization
@@ -493,3 +496,68 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms ValuativeRel.sum_extensionRamificationIdx_mul_extensionInertiaDeg_eq_finrank
 #print axioms ValuativeRel.sum_extensionRamificationIdx_mul_extensionInertiaDeg_eq_finrank_of_isSeparable
 #print axioms ValuativeRel.finsum_extensionRamificationIdx_mul_extensionInertiaDeg_eq_finrank
+
+-- Stage 6A: Defect/Basic
+#print axioms ValuativeRel.localDegree_pos
+#print axioms ValuativeRel.defect
+#print axioms ValuativeRel.defect_eq_of_comap_eq
+#print axioms ValuativeRel.defect_pos
+#print axioms ValuativeRel.one_le_defect
+#print axioms ValuativeRel.localDegree_eq_defect_mul
+#print axioms ValuativeRel.defect_eq_one_iff
+#print axioms ValuativeRel.sum_defect_mul_eq_finrank
+#print axioms ValuativeRel.finsum_defect_mul_eq_finrank
+#print axioms ValuativeRel.localDegree_eq_finrank_of_subsingleton
+#print axioms ValuativeRel.defect_eq_finrank_div_of_subsingleton
+#print axioms ValuativeRel.defect_eq_finrank_div_of_isHenselian
+#print axioms ValuativeRel.defect_mul_eq_finrank_of_subsingleton
+#print axioms ValuativeRel.localDegree_eq_finrank_sup_of_normal
+#print axioms ValuativeRel.localDegree_eq_of_normal
+#print axioms ValuativeRel.defect_eq_of_normal
+#print axioms ValuativeRel.finrank_eq_defect_mul_of_normal
+#print axioms ValuativeRel.localDegree_extensionsEquivOfAlgEquiv
+#print axioms ValuativeRel.defect_extensionsEquivOfAlgEquiv
+#print axioms ValuativeRel.localDegree_bot
+#print axioms ValuativeRel.defect_bot
+
+-- Stage 6A: Defect/Defectless
+#print axioms ValuativeRel.IsDefectlessIn
+#print axioms ValuativeRel.isDefectlessIn_iff_sum_eq_finrank
+#print axioms ValuativeRel.isDefectlessIn_iff_finrank_le_finsum
+#print axioms ValuativeRel.isDefectlessIn_congr
+#print axioms ValuativeRel.isDefectlessIn_iff_ramificationIdx_mul_inertiaDeg_eq_finrank_of_subsingleton
+#print axioms ValuativeRel.isDefectlessIn_iff_ramificationIdx_mul_inertiaDeg_mul_natCard_eq_finrank_of_normal
+#print axioms ValuativeRel.finrank_eq_one_of_isImmediate_of_isDefectlessIn
+#print axioms ValuativeRel.isDefectlessIn_iff_forall_defect_eq_one
+#print axioms ValuativeRel.isDefectlessIn_iff_defect_eq_one_of_normal
+#print axioms ValuativeRel.isDefectlessIn_iff_defect_eq_one_of_subsingleton
+#print axioms ValuativeRel.isDefectlessIn_iff_defect_eq_one_of_isHenselian
+#print axioms ValuativeRel.isDefectlessIn_self
+#print axioms ValuativeRel.isDefectlessIn_bot
+#print axioms ValuativeRel.isDefectlessIn_of_isDiscreteValuationRing
+#print axioms ValuativeRel.isDefectlessIn_of_isDiscreteValuationRing_of_isSeparable
+#print axioms ValuativeRel.isDefectlessIn_of_completeSpace_of_isDiscrete
+
+-- Stage 6A: Defect/Tower
+#print axioms ValuativeRel.restrictExtension
+#print axioms ValuativeRel.coe_restrictExtension
+#print axioms ValuativeRel.extensionsEquivSigma
+#print axioms ValuativeRel.restrictExtension_surjective
+#print axioms ValuativeRel.extensionRamificationIdx_extensionsEquivSigma_symm
+#print axioms ValuativeRel.extensionInertiaDeg_extensionsEquivSigma_symm
+#print axioms ValuativeRel.sum_extensionRamificationIdx_mul_extensionInertiaDeg_tower
+#print axioms ValuativeRel.finsum_extensionRamificationIdx_mul_extensionInertiaDeg_tower
+#print axioms ValuativeRel.isDefectlessIn_tower_iff
+#print axioms ValuativeRel.IsDefectlessIn.of_tower
+#print axioms ValuativeRel.IsDefectlessIn.tower_top
+#print axioms ValuativeRel.IsDefectlessIn.trans
+#print axioms ValuativeRel.defect_tower_of_subsingleton
+#print axioms ValuativeRel.defect_tower_of_isHenselian
+#print axioms ValuativeRel.IsDefectless
+#print axioms ValuativeRel.IsDefectless.mk
+#print axioms ValuativeRel.IsDefectless.isDefectlessIn_intermediateField
+#print axioms ValuativeRel.IsDefectless.isDefectlessIn
+#print axioms ValuativeRel.isDefectless_iff_forall_normal
+#print axioms ValuativeRel.isDefectless_iff_forall_normal_defect_eq_one
+#print axioms ValuativeRel.IsDefectless.of_finiteDimensional
+#print axioms ValuativeRel.IsDefectless.of_completeSpace_of_isDiscrete
