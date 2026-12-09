@@ -12,8 +12,8 @@ public import FundamentalInequality.Ramification.InertiaField
 
 This file completes the formalization of **Kuhlmann, Theorem 7.13** by proving that for any
 normal algebraic extension of valued fields `(L/K, v)` (of arbitrary degree, rank, and
-characteristic) and any finite subextension `K₁ / K₀` between the decomposition field `Z` and the
-inertia field `T` (`Z ≤ K₀ ≤ K₁ ≤ T`):
+characteristic) and any finite subextension `K₁ / K₀` between the decomposition field `Z`
+and the inertia field `T` (`Z ≤ K₀ ≤ K₁ ≤ T`):
 
 * `ValuativeExtension.finrank_eq_inertiaDeg_of_le_inertiaField` :
   `Module.finrank K₀ K₁ = ValuativeExtension.inertiaDeg K₀ K₁`.
@@ -132,13 +132,15 @@ private theorem exists_finite_normal_sup_le_inertiaField
   let E : IntermediateField K L := E₀.restrictScalars K
   have hK₀E : K₀ ≤ E := fun x hx ↦ E₀.algebraMap_mem ⟨x, hx⟩
   have hK₁E : K₁ ≤ E := fun x hx ↦ IntermediateField.le_normalClosure K₁₀ hx
-  have hE_eq : IntermediateField.extendScalars hK₀E = E₀ := by ext x; rfl
+  have hE_eq : IntermediateField.extendScalars hK₀E = E₀ :=
+    IntermediateField.ext fun _ ↦ Iff.rfl
   refine ⟨E, hK₀E, hK₁E, hE₀_le_T, ?_, ?_⟩
   · exact (IntermediateField.equivOfEq hE_eq).symm.toLinearEquiv.finiteDimensional
   · exact Normal.of_algEquiv (IntermediateField.equivOfEq hE_eq).symm
 
-/-- **Kuhlmann, Theorem 7.13** (`[K₁ : K₀] = [𝓀[K₁] : 𝓀[K₀]]`): for every finite subextension
-`K₁ / K₀` with `Z ≤ K₀ ≤ K₁ ≤ T`, the field degree equals the inertia degree. -/
+/-- **Kuhlmann, Theorem 7.13** (`[K₁ : K₀] = [𝓀[K₁] : 𝓀[K₀]]`): for every finite
+subextension `K₁ / K₀` with `Z ≤ K₀ ≤ K₁ ≤ T`, the field degree equals
+the inertia degree. -/
 theorem finrank_eq_inertiaDeg_of_le_inertiaField
     {K₀ K₁ : IntermediateField K L}
     (hZK₀ : ValuativeRel.decompositionField K (L := L) ≤ K₀)
@@ -190,8 +192,7 @@ theorem finrank_eq_inertiaDeg_of_le_inertiaField
     refine ⟨fun x ↦ ?_⟩
     have hx_split := (inferInstance : Normal K₁₀ E₀).splits (eE₁.symm x)
     have hcomm : (algebraMap K₁ E₁).comp eK₁.toRingHom =
-        eE₁.toRingHom.comp (algebraMap K₁₀ E₀) := by
-      ext y; rfl
+        eE₁.toRingHom.comp (algebraMap K₁₀ E₀) := RingHom.ext fun _ ↦ rfl
     have hmin : (minpoly K₁₀ (eE₁.symm x)).map eK₁.toRingHom = minpoly K₁ x := by
       apply minpoly.eq_of_irreducible_of_monic
       · have hirr := minpoly.irreducible
@@ -215,16 +216,22 @@ theorem finrank_eq_inertiaDeg_of_le_inertiaField
   have : ValuativeExtension K₀ E₀ := valuativeExtension_extendScalars hK₀E
   have : ValuativeExtension K₁ E₁ := valuativeExtension_extendScalars hK₁E
   have : ValuativeExtension K₁₀ E₀ := ⟨fun _ _ ↦ by
-    rw [ValuativeRel.comap_vle_iff, ValuativeRel.comap_vle_iff]; rfl⟩
+    rw [ValuativeRel.comap_vle_iff, ValuativeRel.comap_vle_iff]
+    rfl⟩
   have hdeg0 : Module.finrank K₀ E₀ = inertiaDeg K₀ E₀ :=
     finrank_eq_inertiaDeg_of_finite_normal_le_inertiaField hZK₀ hK₀E hET
   have hdeg1 : Module.finrank K₁ E₁ = inertiaDeg K₁ E₁ :=
     finrank_eq_inertiaDeg_of_finite_normal_le_inertiaField (hZK₀.trans hK₀K₁) hK₁E hET
   have hf1 : inertiaDeg K₁₀ E₀ = inertiaDeg K₁ E₁ :=
     inertiaDeg_eq_of_ringEquiv eK₁ eE₁ (fun _ ↦ rfl)
-      (fun _ _ ↦ by rw [ValuativeRel.comap_vle_iff, ValuativeRel.comap_vle_iff]; rfl)
-      (fun _ _ ↦ by rw [ValuativeRel.comap_vle_iff, ValuativeRel.comap_vle_iff]; rfl)
-  have hmul_deg : Module.finrank K₀ K₁₀ * Module.finrank K₁₀ E₀ = Module.finrank K₀ E₀ :=
+      (fun _ _ ↦ by
+        rw [ValuativeRel.comap_vle_iff, ValuativeRel.comap_vle_iff]
+        rfl)
+      (fun _ _ ↦ by
+        rw [ValuativeRel.comap_vle_iff, ValuativeRel.comap_vle_iff]
+        rfl)
+  have hmul_deg :
+      Module.finrank K₀ K₁₀ * Module.finrank K₁₀ E₀ = Module.finrank K₀ E₀ :=
     Module.finrank_mul_finrank K₀ K₁₀ E₀
   have hmul_f : inertiaDeg K₀ K₁₀ * inertiaDeg K₁₀ E₀ = inertiaDeg K₀ E₀ :=
     inertiaDeg_mul_inertiaDeg (K := K₀) (F := K₁₀) (L := E₀)
@@ -233,8 +240,8 @@ theorem finrank_eq_inertiaDeg_of_le_inertiaField
   rw [hdeg0, ← hmul_f] at hmul_deg
   exact Nat.eq_of_mul_eq_mul_right hpos hmul_deg
 
-/-- **Kuhlmann, Theorem 7.13** (`e(K₁ / K₀) = 1`): for every finite subextension `K₁ / K₀` with
-`Z ≤ K₀ ≤ K₁ ≤ T`, the ramification index is `1`. -/
+/-- **Kuhlmann, Theorem 7.13** (`e(K₁ / K₀) = 1`): for every finite subextension `K₁ / K₀`
+with `Z ≤ K₀ ≤ K₁ ≤ T`, the ramification index is `1`. -/
 theorem ramificationIdx_eq_one_of_le_inertiaField
     {K₀ K₁ : IntermediateField K L}
     (hZK₀ : ValuativeRel.decompositionField K (L := L) ≤ K₀)

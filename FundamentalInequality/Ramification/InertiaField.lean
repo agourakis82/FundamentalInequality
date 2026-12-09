@@ -32,8 +32,8 @@ from `ResidueSurjective.lean` and Lemma 7.12 (`isImmediate_decompositionField`) 
   `ValuativeExtension.fieldRange_residueField_inertiaField_eq_separableClosure` : `𝓀[T]` is the
   relative separable algebraic closure of `𝓀[K]` in `𝓀[L]`.
 
-The degree formula `[K₁ : K₀] = [𝓀[K₁] : 𝓀[K₀]]` for arbitrary finite `K₁/K₀` between `Z` and `T`
-is in `FundamentalInequality.Ramification.InertiaDegree`.
+The degree formula `[K₁ : K₀] = [𝓀[K₁] : 𝓀[K₀]]` for arbitrary finite `K₁ / K₀`
+between `Z` and `T` is in `FundamentalInequality.Ramification.InertiaDegree`.
 
 ## References
 
@@ -81,8 +81,9 @@ section InertiaField
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [Normal K L]
   [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L]
 
-/-- **Kuhlmann, Theorem 7.13** (`Gal(T/Z) ≃* Aut(𝓀[L]/𝓀[K])`): the Galois group of the inertia
-field `T` over the decomposition field `Z` is canonically isomorphic to `𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L]`. -/
+/-- **Kuhlmann, Theorem 7.13** (`Gal(T/Z) ≃* Aut(𝓀[L]/𝓀[K])`): the Galois group of the
+inertia field `T` over the decomposition field `Z` is canonically isomorphic to
+`𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L]`. -/
 noncomputable def inertiaFieldGalEquiv :
     (IntermediateField.extendScalars
         (ValuativeRel.decompositionField_le_inertiaField (K := K) (L := L)) ≃ₐ[
@@ -158,8 +159,9 @@ theorem isPurelyInseparable_residueField_inertiaField :
       let ρL : 𝓀[L] ≃ₐ[𝓀[T]] 𝓀[L] := ρ.liftNormal 𝓀[L]
       have h1 : ρL = 1 := htriv ρL
       apply Subtype.ext
-      calc (ρ ⟨x, hx⟩ : 𝓀[L]) = ρL x := (AlgEquiv.liftNormal_commutes ρ 𝓀[L] ⟨x, hx⟩).symm
-        _ = x := by rw [h1]; rfl
+      calc (ρ ⟨x, hx⟩ : 𝓀[L]) = ρL x :=
+            (AlgEquiv.liftNormal_commutes ρ 𝓀[L] ⟨x, hx⟩).symm
+        _ = x := by simp [h1]
     obtain ⟨c, hc⟩ := IntermediateField.mem_bot.mp
       ((InfiniteGalois.mem_bot_iff_fixed (⟨x, hx⟩ : S)).mpr hfix)
     exact IntermediateField.mem_bot.mpr ⟨c, congrArg Subtype.val hc⟩
@@ -168,7 +170,7 @@ theorem isPurelyInseparable_residueField_inertiaField :
   rw [isPurelyInseparable_iff_pow_mem 𝓀[T] q]
   intro ζ
   obtain ⟨n, y, hy⟩ := IsPurelyInseparable.pow_mem S q ζ
-  have hy_bot : y.1 ∈ (⊥ : IntermediateField 𝓀[T] 𝓀[L]) := by rw [← hS_bot]; exact y.2
+  have hy_bot : y.1 ∈ (⊥ : IntermediateField 𝓀[T] 𝓀[L]) := hS_bot ▸ y.2
   obtain ⟨c, hc⟩ := IntermediateField.mem_bot.mp hy_bot
   exact ⟨n, c, hc.trans hy⟩
 
@@ -176,7 +178,7 @@ omit [ValuativeRel K] [ValuativeExtension K L] in
 /-- Core finite-normal step of **Kuhlmann, Theorem 7.13**: for any `K₀` with `Z ≤ K₀` and any
 finite normal intermediate field `E` of `L / K₀` contained in `T`,
 `[E : K₀] = f(E/K₀)`, `e(E/K₀) = 1`, and `𝓀[E] / 𝓀[K₀]` is Galois. -/
-private theorem finite_normal_le_inertiaField_aux
+private theorem inertiaField_finite_normal_properties
     {K₀ E : IntermediateField K L} (hZK₀ : ValuativeRel.decompositionField K (L := L) ≤ K₀)
     (hK₀E : K₀ ≤ E) (hET : E ≤ ValuativeRel.inertiaField K (L := L))
     [FiniteDimensional K₀ (IntermediateField.extendScalars hK₀E)]
@@ -207,7 +209,8 @@ private theorem finite_normal_le_inertiaField_aux
     (ValuationSubring.subsingleton_lyingOver_iff_decompositionSubgroup_eq_top
       (B := B) rfl).mp
       ((ValuationSubring.subsingleton_lyingOver_iff_decompositionField_le B K₀).mpr hZK₀)
-  have hGdE₀ : (ValuativeRel.valuation E₀).valuationSubring.decompositionSubgroup K₀ = ⊤ := by
+  have hGdE₀ :
+      (ValuativeRel.valuation E₀).valuationSubring.decompositionSubgroup K₀ = ⊤ := by
     rw [hBE₀, ← ValuationSubring.map_restrictNormalHom_decompositionSubgroup B E₀, hGdL,
       Subgroup.map_top_of_surjective _ (AlgEquiv.restrictNormalHom_surjective L)]
   have hGiE₀ : (ValuativeRel.valuation E₀).valuationSubring.inertiaGroup K₀ = ⊥ := by
@@ -242,10 +245,13 @@ private theorem finite_normal_le_inertiaField_aux
   have hfin_res : FiniteDimensional 𝓀[K₀] 𝓀[E₀] :=
     Module.finite_of_finrank_pos (inertiaDeg_pos (K := K₀) (L := E₀))
   have hcard_le : Nat.card (𝓀[E₀] ≃ₐ[𝓀[K₀]] 𝓀[E₀]) ≤ inertiaDeg K₀ E₀ := by
-    change Nat.card (𝓀[E₀] ≃ₐ[𝓀[K₀]] 𝓀[E₀]) ≤ Module.finrank 𝓀[K₀] 𝓀[E₀]
-    have hinj : Function.Injective (fun f : 𝓀[E₀] ≃ₐ[𝓀[K₀]] 𝓀[E₀] ↦ f.toAlgHom) :=
+    change Nat.card (𝓀[E₀] ≃ₐ[𝓀[K₀]] 𝓀[E₀]) ≤
+      Module.finrank 𝓀[K₀] 𝓀[E₀]
+    have hinj :
+        Function.Injective (fun f : 𝓀[E₀] ≃ₐ[𝓀[K₀]] 𝓀[E₀] ↦ f.toAlgHom) :=
       fun _ _ h ↦ AlgEquiv.ext fun x ↦ AlgHom.congr_fun h x
-    exact (Nat.card_le_card_of_injective _ hinj).trans (card_algHom_le_finrank 𝓀[K₀] 𝓀[E₀] 𝓀[E₀])
+    exact (Nat.card_le_card_of_injective _ hinj).trans
+      (card_algHom_le_finrank 𝓀[K₀] 𝓀[E₀] 𝓀[E₀])
   have hfund : ramificationIdx K₀ E₀ * inertiaDeg K₀ E₀ ≤ Module.finrank K₀ E₀ :=
     ramificationIdx_mul_inertiaDeg_le_finrank (K := K₀) (L := E₀)
   have he_ge : 1 ≤ ramificationIdx K₀ E₀ := one_le_ramificationIdx (K := K₀) (L := E₀)
@@ -257,8 +263,8 @@ private theorem finite_normal_le_inertiaField_aux
   exact ⟨hf_eq, he_eq, hgal_res⟩
 
 omit [ValuativeRel K] [ValuativeExtension K L] in
-/-- **Kuhlmann, Theorem 7.13** (`[E : K₀] = f(E/K₀)` for finite normal `E/K₀` in `T`): for any `K₀`
-with `Z ≤ K₀` and any finite normal intermediate field `E` of `L/K₀` contained in `T`,
+/-- **Kuhlmann, Theorem 7.13** (`[E : K₀] = f(E/K₀)` for finite normal `E/K₀` in `T`): for any
+`K₀` with `Z ≤ K₀` and any finite normal intermediate field `E` of `L/K₀` contained in `T`,
 `Module.finrank K₀ E = inertiaDeg K₀ E`. -/
 theorem finrank_eq_inertiaDeg_of_finite_normal_le_inertiaField
     {K₀ E : IntermediateField K L} (hZK₀ : ValuativeRel.decompositionField K (L := L) ≤ K₀)
@@ -271,11 +277,11 @@ theorem finrank_eq_inertiaDeg_of_finite_normal_le_inertiaField
       valuativeExtension_extendScalars hK₀E
     Module.finrank K₀ (IntermediateField.extendScalars hK₀E) =
       inertiaDeg K₀ (IntermediateField.extendScalars hK₀E) :=
-  (finite_normal_le_inertiaField_aux hZK₀ hK₀E hET).1
+  (inertiaField_finite_normal_properties hZK₀ hK₀E hET).1
 
 omit [ValuativeRel K] [ValuativeExtension K L] in
-/-- **Kuhlmann, Theorem 7.13** (`e(E/K₀) = 1` for finite normal `E/K₀` in `T`): for any `K₀` with
-`Z ≤ K₀` and any finite normal intermediate field `E` of `L/K₀` contained in `T`,
+/-- **Kuhlmann, Theorem 7.13** (`e(E/K₀) = 1` for finite normal `E/K₀` in `T`): for any `K₀`
+with `Z ≤ K₀` and any finite normal intermediate field `E` of `L/K₀` contained in `T`,
 `ramificationIdx K₀ E = 1`. -/
 theorem ramificationIdx_eq_one_of_finite_normal_le_inertiaField
     {K₀ E : IntermediateField K L} (hZK₀ : ValuativeRel.decompositionField K (L := L) ≤ K₀)
@@ -287,7 +293,7 @@ theorem ramificationIdx_eq_one_of_finite_normal_le_inertiaField
     haveI : ValuativeExtension K₀ (IntermediateField.extendScalars hK₀E) :=
       valuativeExtension_extendScalars hK₀E
     ramificationIdx K₀ (IntermediateField.extendScalars hK₀E) = 1 :=
-  (finite_normal_le_inertiaField_aux hZK₀ hK₀E hET).2.1
+  (inertiaField_finite_normal_properties hZK₀ hK₀E hET).2.1
 
 omit [ValuativeRel K] [ValuativeExtension K L] in
 /-- **Kuhlmann, Theorem 7.13** (`𝓀[E]/𝓀[K₀]` Galois for finite normal `E/K₀` in `T`). -/
@@ -301,7 +307,7 @@ theorem isGalois_residueField_of_finite_normal_le_inertiaField
     haveI : ValuativeExtension K₀ (IntermediateField.extendScalars hK₀E) :=
       valuativeExtension_extendScalars hK₀E
     IsGalois 𝓀[K₀] 𝓀[IntermediateField.extendScalars hK₀E] :=
-  (finite_normal_le_inertiaField_aux hZK₀ hK₀E hET).2.2
+  (inertiaField_finite_normal_properties hZK₀ hK₀E hET).2.2
 
 omit [ValuativeRel K] [ValuativeExtension K L] in
 private theorem exists_finite_normal_mem_inertiaField (x : ValuativeRel.inertiaField K (L := L)) :
@@ -349,7 +355,7 @@ private theorem exists_finite_normal_mem_inertiaField (x : ValuativeRel.inertiaF
   have hET : E ≤ T := hE₀_le
   have hxE : x.1 ∈ E := IntermediateField.le_normalClosure F
     (IntermediateField.mem_adjoin_simple_self Z x.1)
-  have hE_eq : IntermediateField.extendScalars hZE = E₀ := by ext y; rfl
+  have hE_eq : IntermediateField.extendScalars hZE = E₀ := IntermediateField.ext fun _ ↦ Iff.rfl
   refine ⟨E, hZE, hET, hxE, ?_, ?_⟩
   · exact (IntermediateField.equivOfEq hE_eq).symm.toLinearEquiv.finiteDimensional
   · exact Normal.of_algEquiv (IntermediateField.equivOfEq hE_eq).symm
@@ -472,9 +478,11 @@ theorem isSeparable_residueField_inertiaField :
   let fRes : 𝓀[E₀] →+* 𝓀[T] := IsLocalRing.ResidueField.map ιO
   let eKZ : 𝓀[K] ≃+* 𝓀[Z] := RingEquiv.ofBijective (algebraMap 𝓀[K] 𝓀[Z])
     ⟨(algebraMap 𝓀[K] 𝓀[Z]).injective, hsurjKZ⟩
-  have hfRes_comm (c : 𝓀[K]) : fRes (algebraMap 𝓀[Z] 𝓀[E₀] (eKZ c)) = algebraMap 𝓀[K] 𝓀[T] c := by
+  have hfRes_comm (c : 𝓀[K]) :
+      fRes (algebraMap 𝓀[Z] 𝓀[E₀] (eKZ c)) = algebraMap 𝓀[K] 𝓀[T] c := by
     obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective c
-    change fRes (algebraMap 𝓀[Z] 𝓀[E₀] (algebraMap 𝓀[K] 𝓀[Z] (IsLocalRing.residue 𝒪[K] a))) = _
+    change fRes (algebraMap 𝓀[Z] 𝓀[E₀]
+        (algebraMap 𝓀[K] 𝓀[Z] (IsLocalRing.residue 𝒪[K] a))) = _
     rw [IsLocalRing.ResidueField.algebraMap_residue, IsLocalRing.ResidueField.algebraMap_residue,
       IsLocalRing.ResidueField.algebraMap_residue]
     exact IsLocalRing.ResidueField.map_residue ιO _
@@ -504,8 +512,8 @@ theorem isSeparable_residueField_inertiaField :
     rw [minpoly.aeval, map_zero]
   exact hpK_sep.of_dvd (minpoly.dvd 𝓀[K] _ hpK_aeval)
 
-/-- **Kuhlmann, Theorem 7.13** (`𝓀[T]` is the relative separable closure of `𝓀[K]` in `𝓀[L]`):
-the image of `𝓀[T]` in `𝓀[L]` equals `separableClosure 𝓀[K] 𝓀[L]`. -/
+/-- **Kuhlmann, Theorem 7.13** (`𝓀[T]` is the relative separable closure of `𝓀[K]` in
+`𝓀[L]`): the image of `𝓀[T]` in `𝓀[L]` equals `separableClosure 𝓀[K] 𝓀[L]`. -/
 theorem fieldRange_residueField_inertiaField_eq_separableClosure :
     letI := ValuativeRel.comap (algebraMap (ValuativeRel.inertiaField K (L := L)) L)
     haveI : ValuativeExtension K (ValuativeRel.inertiaField K (L := L)) :=
@@ -540,7 +548,8 @@ theorem fieldRange_residueField_inertiaField_eq_separableClosure :
         minpoly.dvd 𝓀[T] α hX
       have hmap : (Polynomial.X ^ (q ^ n) - Polynomial.C a : Polynomial 𝓀[T]).map
           (algebraMap 𝓀[T] 𝓀[L]) = (Polynomial.X - Polynomial.C α) ^ (q ^ n) := by
-        have : ExpChar 𝓀[L] q := expChar_of_injective_ringHom (algebraMap 𝓀[T] 𝓀[L]).injective q
+        have : ExpChar 𝓀[L] q :=
+          expChar_of_injective_ringHom (algebraMap 𝓀[T] 𝓀[L]).injective q
         rw [sub_pow_expChar_pow (p := q)]
         simp [ha]
       have hmin_dvd : (minpoly 𝓀[T] α).map (algebraMap 𝓀[T] 𝓀[L]) ∣
@@ -556,7 +565,8 @@ theorem fieldRange_residueField_inertiaField_eq_separableClosure :
           (minpoly 𝓀[T] α).natDegree := by
         rw [Polynomial.splits_iff_card_roots.mp hsplits,
           Polynomial.natDegree_map_eq_of_injective (algebraMap 𝓀[T] 𝓀[L]).injective]
-      have hroots_sub : ∀ r ∈ ((minpoly 𝓀[T] α).map (algebraMap 𝓀[T] 𝓀[L])).roots, r = α := by
+      have hroots_sub :
+          ∀ r ∈ ((minpoly 𝓀[T] α).map (algebraMap 𝓀[T] 𝓀[L])).roots, r = α := by
         intro r hr
         have hr_pow : r ∈ ((Polynomial.X - Polynomial.C α) ^ (q ^ n)).roots :=
           Multiset.mem_of_le (Polynomial.roots.le_of_dvd
@@ -566,27 +576,32 @@ theorem fieldRange_residueField_inertiaField_eq_separableClosure :
       have hle1 : ((minpoly 𝓀[T] α).map (algebraMap 𝓀[T] 𝓀[L])).roots.card ≤ 1 := by
         by_contra hgt
         push Not at hgt
-        obtain ⟨r₁, r₂, hr₁, hr₂, hne⟩ : ∃ r₁ r₂, r₁ ∈ ((minpoly 𝓀[T] α).map
-            (algebraMap 𝓀[T] 𝓀[L])).roots ∧ r₂ ∈ ((minpoly 𝓀[T] α).map
-            (algebraMap 𝓀[T] 𝓀[L])).roots ∧ r₁ ≠ r₂ := by
+        obtain ⟨r₁, r₂, hr₁, hr₂, hne⟩ :
+            ∃ r₁ r₂,
+              r₁ ∈ ((minpoly 𝓀[T] α).map (algebraMap 𝓀[T] 𝓀[L])).roots ∧
+              r₂ ∈ ((minpoly 𝓀[T] α).map (algebraMap 𝓀[T] 𝓀[L])).roots ∧
+              r₁ ≠ r₂ := by
           classical
           have hcard_fs :
               ((minpoly 𝓀[T] α).map (algebraMap 𝓀[T] 𝓀[L])).roots.toFinset.card > 1 := by
             rwa [Multiset.toFinset_card_of_nodup hnodup]
           obtain ⟨r₁, hr₁, r₂, hr₂, hne⟩ := Finset.one_lt_card.mp hcard_fs
-          exact ⟨r₁, r₂, Multiset.mem_toFinset.mp hr₁, Multiset.mem_toFinset.mp hr₂, hne⟩
+          exact ⟨r₁, r₂, Multiset.mem_toFinset.mp hr₁,
+            Multiset.mem_toFinset.mp hr₂, hne⟩
         exact hne ((hroots_sub r₁ hr₁).trans (hroots_sub r₂ hr₂).symm)
       have hpos : 0 < (minpoly 𝓀[T] α).natDegree :=
         minpoly.natDegree_pos (Algebra.IsAlgebraic.isAlgebraic (R := 𝓀[T]) α).isIntegral
       omega
     have hmon : (minpoly 𝓀[T] α).Monic :=
       minpoly.monic (Algebra.IsAlgebraic.isAlgebraic (R := 𝓀[T]) α).isIntegral
-    have hlin : minpoly 𝓀[T] α = Polynomial.X + Polynomial.C ((minpoly 𝓀[T] α).coeff 0) := by
+    have hlin :
+        minpoly 𝓀[T] α = Polynomial.X + Polynomial.C ((minpoly 𝓀[T] α).coeff 0) := by
       have hdeg_le : (minpoly 𝓀[T] α).degree ≤ 1 :=
         Polynomial.degree_le_of_natDegree_le hdeg1.le
       have heq := Polynomial.eq_X_add_C_of_degree_le_one hdeg_le
       have hlc : (minpoly 𝓀[T] α).coeff 1 = 1 := by
-        rw [← hdeg1]; exact hmon.leadingCoeff
+        rw [← hdeg1]
+        exact hmon.leadingCoeff
       simpa [hlc] using heq
     refine ⟨-(minpoly 𝓀[T] α).coeff 0, ?_⟩
     have haeval := minpoly.aeval 𝓀[T] α
