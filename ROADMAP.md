@@ -43,7 +43,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 4 | Henselian valued fields: uniqueness of extension, henselization (Kuhlmann §7.8, Ch. 9) | done (4A–4D) | XL |
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A done; 6B planned | L–XL |
-| 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | planned | XL |
+| 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B planned | XL |
 | 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | planned | XL |
 | 9 | Upstreaming to Mathlib | planned, runs alongside 2–8 | — |
 
@@ -368,7 +368,7 @@ intermediate fields of `AlgebraicClosure K / K`):
   Artin–Schreier defect family for every prime `p`, and `IsDefectlessIn`, `IsDefectless`, `d = 1`
   on `ℚ_[p](√p)` / `ℚ_[p]`, plus separable DVR tower transitivity.
 
-- **Deferred to Stage 6B (depends on Stage 7 ramification theory).**
+- **Deferred to Stage 6B (waits on Stage 7B ramification theory).**
   - Lemma 11.17 (Lemma of Ostrowski: `d(L/K, v) ∈ ℕ` is a power of the characteristic exponent of
     the residue field) and Corollaries 11.18–11.22 (including Lemmas 11.21–11.22 on the
     decomposition, inertia, and ramification fields).
@@ -387,27 +387,90 @@ intermediate fields of `AlgebraicClosure K / K`):
   `Mathlib/RingTheory/Valuation/RamificationGroup.lean`.
 - **Missing.** Any notion of defect or defectless extension or field (no match
   for `defect`, `defectless` or `henselization` in the Mathlib tree).
-- **Difficulty.** L for Stage 6A (done). Stage 6B needs the ramification theory of Stage 7
-  (decomposition, inertia, and ramification fields), so it is XL.
+- **Difficulty.** L for Stage 6A (done). Stage 6B waits on the ramification-field theory of
+  Stage 7B (Theorem 7.16 / Theorem 7.19), so it is XL.
 
-## Stage 7: ramification theory of valued fields (planned)
+## Stage 7: ramification theory of valued fields (7A done; 7B planned)
 
-- **Statement.** For a normal algebraic extension of valued fields: the
-  decomposition, inertia and ramification fields, with their value groups and
-  residue fields. For the absolute case `Kˢᵉᵖ/K`: the absolute inertia field
-  `Kⁱ` and ramification field `Kʳ`, and `Kˢᵉᵖ / Kʳ` is a `p`-extension
-  (Kuhlmann cites Theorem 7.16 for this in §13.8). `Kʳ` is used throughout
-  Stage 8.
-- **Kuhlmann.** Chapter 7: §7.1 "Basic definitions", §7.3 "The decomposition
-  field", §7.4 "The inertia field", §7.5 "The ramification field", §7.7
-  "Absolute ramification theory".
+Stage 7A is complete in full generality for arbitrary-degree (not necessarily finite),
+arbitrary-rank, arbitrary-characteristic normal algebraic valuative extensions `L/K` (separable
+or inseparable):
+
+- `FundamentalInequality/Ramification/ResidueNormal.lean`: normality of the residue field
+  extension (`ValuativeExtension.instNormalResidueField`) and conjugate lifting
+  (`exists_algEquiv_residue_eq_of_aeval_minpoly`, `exists_algEquiv_residue_eq`; Kuhlmann,
+  Lemma 6.61).
+- `FundamentalInequality/Ramification/Inertia.lean`: the reduction homomorphism
+  `ValuativeExtension.residueAutHom` (§7.1, (7.2)), the inertia group
+  `ValuationSubring.inertiaGroup` / `ValuativeRel.inertiaGroup` (mapping Mathlib's
+  `ValuationSubring.inertiaSubgroup` into `L ≃ₐ[K] L`), kernel identification
+  (`ker_residueAutHom`, `map_ker_residueAutHom`), valuation characterization
+  (`ValuationSubring.mem_inertiaGroup_iff`, `ValuativeRel.mem_inertiaGroup_iff_valuation_lt`,
+  `mem_inertiaGroup_iff_vlt`; (7.3)), `G^i ≤ G^d`, normality in `G^d`
+  (`instNormalInertiaSubgroup`, `conj_mem_inertiaGroup_of_mem_decompositionSubgroup`), Krull
+  closedness (`isClosed_inertiaGroup`; Theorem 7.2(b)), and conjugacy (`inertiaGroup_smul`;
+  Corollary 7.4).
+- `FundamentalInequality/Ramification/RamificationGroup.lean`: the ramification group
+  `ValuationSubring.ramificationGroup` / `ValuativeRel.ramificationGroup`, the multiplicative
+  pairing `ramificationPairingHom` and `ker_ramificationPairingHom` (§7.1, (7.4)–(7.6)),
+  characterization `mem_ramificationGroup_iff` / `ValuativeRel.mem_ramificationGroup_iff_vlt`
+  ((7.8)), `G^r ≤ G^i ≤ G^d`, normality in `G^d` and `G^i`
+  (`instNormalRamificationGroupSubgroupOfDecomposition`,
+  `instNormalRamificationGroupSubgroupOfInertia`), Krull closedness (`isClosed_ramificationGroup`;
+  Theorem 7.2(c)), and conjugacy (`ramificationGroup_smul`; Corollary 7.4).
+- `FundamentalInequality/Ramification/FixedFields.lean`: inertia and ramification fields
+  `ValuationSubring.inertiaField`, `ValuationSubring.ramificationField`,
+  `ValuativeRel.inertiaField`, `ValuativeRel.ramificationField` inside `separableClosure K L`
+  (§7.1, (7.10)), `Z ≤ T ≤ V` (`decompositionField_le_inertiaField`,
+  `inertiaField_le_ramificationField`), conjugacy (`inertiaField_smul`, `ramificationField_smul`;
+  Corollary 7.4), `fixingSubgroup_inertiaField` (`Gal(L/T) = G^i`) and
+  `fixingSubgroup_ramificationField` (`Gal(L/V) = G^r`) for arbitrary normal algebraic `L/K`
+  (§7.1), and Galoisness of `T/Z`, `V/Z`, `V/T` (`isGalois_inertiaField_over_decompositionField`,
+  `isGalois_ramificationField_over_decompositionField`,
+  `isGalois_ramificationField_over_inertiaField`; Lemma 7.6).
+- `FundamentalInequality/Ramification/Functorial.lean`: intermediate-field intersections and
+  compositum identities for `G^d`, `G^i`, `G^r` and `Z`, `T`, `V`
+  (`map_decompositionSubgroup_intermediateField`, `map_inertiaGroup_intermediateField`,
+  `map_ramificationGroup_intermediateField`, `decompositionField_intermediateField_restrictScalars`,
+  `inertiaField_intermediateField_restrictScalars`,
+  `ramificationField_intermediateField_restrictScalars`; Lemma 7.7), and normal-subextension
+  inclusions (`map_restrictNormalHom_inertiaGroup_le`,
+  `map_restrictNormalHom_ramificationGroup_le`, `lift_inertiaField_le_inf`,
+  `lift_ramificationField_le_inf`; Corollary 7.8).
+- `FundamentalInequality/Ramification/ResidueSurjective.lean`: surjectivity of the reduction
+  homomorphism onto `𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L]` (`ValuativeExtension.residueAutHom_surjective`) and the
+  quotient isomorphism `decompositionQuotientInertiaEquiv : G^d / G^i ≃* (𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L])`
+  (Theorem 7.13), plus exact restriction to normal subextensions
+  (`ValuationSubring.map_restrictNormalHom_inertiaGroup`, `inertiaField_inf_eq_lift`,
+  `ValuativeRel.inertiaField_inf_eq_lift`; Lemma 7.14).
+- `FundamentalInequality/Ramification/InertiaField.lean` and
+  `FundamentalInequality/Ramification/InertiaDegree.lean`: `inertiaFieldGalEquiv : (T ≃ₐ[Z] T) ≃*
+  (𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L])`, pure inseparability of `𝓀[L]/𝓀[T]`
+  (`isPurelyInseparable_residueField_inertiaField`), equality of value groups `vT = vK`
+  (`mapValueGroupWithZero_inertiaField_surjective`), identification of `𝓀[T]` with the relative
+  separable closure of `𝓀[K]` in `𝓀[L]` (`isSeparable_residueField_inertiaField`,
+  `fieldRange_residueField_inertiaField_eq_separableClosure`), and `[K₁ : K₀] = [𝓀[K₁] : 𝓀[K₀]]`
+  and `e(K₁/K₀) = 1` for finite `Z ≤ K₀ ≤ K₁ ≤ T` (`finrank_eq_inertiaDeg_of_le_inertiaField`,
+  `ramificationIdx_eq_one_of_le_inertiaField`; Theorem 7.13).
+- `Examples/Ramification.lean`: worked checks on trivial extensions, `ℚ_[p](√p) / ℚ_[p]`, the
+  Artin–Schreier defect family, and general normal algebraic extensions.
+
+- **Deferred to Stage 7B.**
+  - §7.5 The ramification field: Lemma 7.15, Theorem 7.16 (`G^r` is a pro-`p`-group and `L/V` is a
+    `p`-extension), Corollary 7.17, Lemma 7.18, Theorem 7.19 (`V/T` abelian `p'`-extension,
+    characters `G^i/G^r ↪ Hom(vV/vK, (Lv)^×)`, value groups `vV`, residue field `Vv = Tv`),
+    Lemma 7.20 (restriction of `G^r` and `V` to normal subextensions), Corollaries 7.21–7.25, and
+    Lemma 7.26.
+  - §7.7 Absolute ramification theory: absolute inertia field `K^i` and absolute ramification
+    field `K^r` inside `K^sep`, Theorem 7.27, and Lemmas 7.28–7.32 (needed by Stage 8).
+- **Kuhlmann.** Chapter 7: §7.1 "Basic definitions", §7.2 "Functorial properties", §7.3 "The
+  decomposition field" (Stage 4D), §7.4 "The inertia field" (Stage 7A), §7.5 "The ramification
+  field" (Stage 7B), §7.7 "Absolute ramification theory" (Stage 7B).
 - **Mathlib found.** `Mathlib/RingTheory/Valuation/RamificationGroup.lean`
-  defines `ValuationSubring.decompositionSubgroup` and
-  `ValuationSubring.inertiaSubgroup`, with no ramification subgroup and no
-  fixed fields. Galois correspondence: `Mathlib/FieldTheory/Galois/`.
-- **Missing.** The ramification group of a valuation, the three fixed fields,
-  and their value groups and residue fields.
-- **Difficulty.** XL.
+  (`ValuationSubring.decompositionSubgroup`, `ValuationSubring.inertiaSubgroup`);
+  `Mathlib/RingTheory/Invariant/Profinite.lean` (`Ideal.Quotient.stabilizerHom_surjective_of_profinite`);
+  `Mathlib/FieldTheory/Galois/`.
+- **Difficulty.** L for Stage 7A (done); L–XL for Stage 7B.
 
 ## Stage 8: tame and purely wild extensions, tame fields (planned; long-term target)
 

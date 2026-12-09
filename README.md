@@ -119,9 +119,23 @@ and the trivial, DVR, and complete-discrete cases; and `Tower.lean` proves trans
 (Lemma 11.6), multiplicativity of the defect in the unique-extension/henselian case (Lemma 11.4),
 and defines defectless fields `ValuativeRel.IsDefectless` with Corollary 11.8 and Lemma 11.9(a).
 `Examples/Defect.lean` verifies `d = p > 1` (`¬ IsDefectlessIn`) on the Artin–Schreier defect
-family and `d = 1` (`IsDefectlessIn`, `IsDefectless ℚ_[p]`) on `ℚ_[p](√p)`. The remaining roadmap
-covers Stage 6B (Ostrowski's Lemma 11.17 and Theorem 11.23, depending on Stage 7), higher
-ramification theory (Stage 7), and tame extensions (Stage 8).
+family and `d = 1` (`IsDefectlessIn`, `IsDefectless ℚ_[p]`) on `ℚ_[p](√p)`. Stage 7A is complete
+for arbitrary-degree, arbitrary-rank, arbitrary-characteristic normal algebraic extensions `L/K`:
+`FundamentalInequality/Ramification/ResidueNormal.lean` proves normality of the residue field
+extension (Kuhlmann, Lemma 6.61); `Inertia.lean` and `RamificationGroup.lean` formalize the
+reduction homomorphism (7.2), the inertia group `G^i` ((7.3)) and ramification group `G^r`
+((7.4)–(7.6), (7.8)), their normality, Krull-topology closedness (Theorem 7.2(b)–(c)), and
+conjugacy (Corollary 7.4); `FixedFields.lean` and `Functorial.lean` define the inertia and
+ramification fields `T` and `V` ((7.10)) and prove Lemma 7.6, `Gal(L/T) = G^i`, `Gal(L/V) = G^r`,
+Lemma 7.7, and Corollary 7.8; `ResidueSurjective.lean`, `InertiaField.lean`, and
+`InertiaDegree.lean` prove surjectivity of (7.2), `G^d/G^i ≃* Aut(𝓀[L]/𝓀[K])`,
+`Gal(T/Z) ≃* Aut(𝓀[L]/𝓀[K])`, Lemma 7.14, and Theorem 7.13 (`vT = vK`, `𝓀[T]` = relative
+separable closure of `𝓀[K]` in `𝓀[L]`, `𝓀[L]/𝓀[T]` purely inseparable, and `[K₁ : K₀] =
+[𝓀[K₁] : 𝓀[K₀]]`, `e(K₁/K₀) = 1` for finite `Z ≤ K₀ ≤ K₁ ≤ T`); and `Examples/Ramification.lean`
+checks the API on trivial extensions, `ℚ_[p](√p)`, the Artin–Schreier defect family, and general
+normal algebraic extensions. The remaining roadmap covers Stage 7B (the ramification field `V` and
+absolute ramification theory `K^i`, `K^r`: Lemma 7.15–§7.7), Stage 6B (Ostrowski's Lemma 11.17
+and Theorem 11.23, waiting on Stage 7B), and tame extensions (Stage 8).
 For local fields the new equality overlaps with
 `TauCeti.ramificationIndex_mul_inertiaDegree`; Tau Ceti is neither imported nor
 restated. The planned work beyond this scope is in [`ROADMAP.md`](ROADMAP.md).
