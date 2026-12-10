@@ -15,7 +15,8 @@ of Kuhlmann's Lemma 7.9 and Lemma 7.10, in both valuation-subring and `Valuative
 
 * **Lemma 7.9(e)**: when the decomposition field `Z` is finite over `K`, the number of extensions
   of the valuation from `K` to `L` equals `[Z : K]`.
-* **Lemma 7.9(f)** (strengthened): any `K`-algebra homomorphism `φ : Z →ₐ[K] L` pulling `ι • B`
+* **Lemma 7.9(f)** (strengthened): any `K`-algebra homomorphism `φ : Z →ₐ[K] L`
+  pulling `ι • B`
   back to `B|_Z` coincides with `ι` on `Z`.
 * **Lemma 7.10**: for a normal intermediate field `E` of `L/K`, restriction maps the decomposition
   subgroup of `L/K` onto that of `E/K`, and `Z ⊓ E` is the decomposition field of `E/K`.
@@ -82,7 +83,8 @@ theorem natCard_lyingOver_eq_finrank_decompositionField {A : ValuationSubring K}
       IntermediateField.mem_fixingSubgroup_iff]
     constructor
     · intro h x hx
-      have h1 := AlgEquiv.restrictNormal_commutes σ N ⟨x, IntermediateField.le_normalClosure Z hx⟩
+      have h1 :=
+        AlgEquiv.restrictNormal_commutes σ N ⟨x, IntermediateField.le_normalClosure Z hx⟩
       change ((AlgEquiv.restrictNormalHom N σ) ⟨x, _⟩ : L) = σ x at h1
       rw [← h1, h ⟨x, IntermediateField.le_normalClosure Z hx⟩ hx]
     · intro h y hy
@@ -90,13 +92,15 @@ theorem natCard_lyingOver_eq_finrank_decompositionField {A : ValuationSubring K}
       have h1 := AlgEquiv.restrictNormal_commutes σ N y
       change ((AlgEquiv.restrictNormalHom N σ) y : L) = σ y.1 at h1
       exact h1.trans (h y.1 hy)
-  rw [← hcomap_fix, Subgroup.index_comap_of_surjective _ (AlgEquiv.restrictNormalHom_surjective L)]
+  rw [← hcomap_fix,
+    Subgroup.index_comap_of_surjective _ (AlgEquiv.restrictNormalHom_surjective L)]
   have hZN_card : ZN.fixingSubgroup.index = Module.finrank K ZN := by
     have hmul := Subgroup.card_mul_index ZN.fixingSubgroup
     have hgalN : Nat.card (N ≃ₐ[K] N) = Module.finrank K N := IsGalois.card_aut_eq_finrank K N
     have hgalZN : Nat.card ZN.fixingSubgroup = Module.finrank ZN N := by
       rw [Nat.card_congr ZN.fixingSubgroupEquiv.toEquiv, IsGalois.card_aut_eq_finrank ZN N]
-    rw [hgalZN, hgalN, ← Module.finrank_mul_finrank K ZN N, mul_comm (Module.finrank K ZN)] at hmul
+    rw [hgalZN, hgalN, ← Module.finrank_mul_finrank K ZN N,
+      mul_comm (Module.finrank K ZN)] at hmul
     exact Nat.eq_of_mul_eq_mul_left Module.finrank_pos hmul
   rw [hZN_card, hZN_equiv.toLinearEquiv.finrank_eq]
 
@@ -182,7 +186,8 @@ theorem decompositionField_inf_eq_lift (B : ValuationSubring L) (E : Intermediat
   ext x
   constructor
   · intro hx
-    have hxfix : x ∈ IntermediateField.fixedField (B.decompositionSubgroup K) ⊓ E := ⟨hx.1.1, hx.2⟩
+    have hxfix :
+        x ∈ IntermediateField.fixedField (B.decompositionSubgroup K) ⊓ E := ⟨hx.1.1, hx.2⟩
     rw [hinf] at hxfix
     exact (IntermediateField.mem_lift (⟨x, hx.2⟩ : E)).mpr
       ⟨(IntermediateField.mem_lift (⟨x, hx.2⟩ : E)).mp hxfix,

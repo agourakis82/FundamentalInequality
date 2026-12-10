@@ -110,16 +110,21 @@ def decompositionField (K : Type*) {L : Type*} [Field K] [Field L] [Algebra K L]
     (B : ValuationSubring L) : IntermediateField K L :=
   IntermediateField.fixedField (B.decompositionSubgroup K) ⊓ separableClosure K L
 
+/-- An element of `L` lies in the decomposition field of `B` if and only if it is separable
+over `K` and fixed by the decomposition subgroup. -/
 theorem mem_decompositionField_iff {B : ValuationSubring L} {x : L} :
     x ∈ B.decompositionField K ↔
       (∀ σ ∈ B.decompositionSubgroup K, σ x = x) ∧ IsSeparable K x := by
   simp only [decompositionField, IntermediateField.mem_inf, IntermediateField.mem_fixedField_iff,
     mem_separableClosure_iff]
 
+/-- The decomposition field of `B` is contained in the fixed field of its decomposition
+subgroup. -/
 theorem decompositionField_le_fixedField (B : ValuationSubring L) :
     B.decompositionField K ≤ IntermediateField.fixedField (B.decompositionSubgroup K) :=
   inf_le_left
 
+/-- The decomposition field of `B` is contained in the separable closure of `K` in `L`. -/
 theorem decompositionField_le_separableClosure (B : ValuationSubring L) :
     B.decompositionField K ≤ separableClosure K L :=
   inf_le_right
@@ -138,7 +143,8 @@ theorem decompositionField_eq_fixedField [Algebra.IsSeparable K L] (B : Valuatio
 /-- Conjugacy of decomposition subgroups
 ([F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], Corollary 7.4). -/
 theorem mem_decompositionSubgroup_smul_iff (ι σ : L ≃ₐ[K] L) (B : ValuationSubring L) :
-    σ ∈ (ι • B).decompositionSubgroup K ↔ ι⁻¹ * σ * ι ∈ B.decompositionSubgroup K := by
+    σ ∈ (ι • B).decompositionSubgroup K ↔
+      ι⁻¹ * σ * ι ∈ B.decompositionSubgroup K := by
   simp only [decompositionSubgroup, MulAction.mem_stabilizer_iff]
   constructor
   · intro h
@@ -217,8 +223,10 @@ private theorem mem_decompositionSubgroup_iff_restrictNormal_separableClosure
   let BS := B.comap (algebraMap S L)
   simp only [decompositionSubgroup, MulAction.mem_stabilizer_iff]
   refine ⟨fun h ↦ by rw [← comap_smul_restrictNormalHom S σ B, h], fun h ↦ ?_⟩
-  have hmem : σ • B ∈ BS.lyingOver L := by rw [mem_lyingOver, comap_smul_restrictNormalHom S σ B, h]
-  exact congrArg Subtype.val (Subsingleton.elim (⟨σ • B, hmem⟩ : BS.lyingOver L) ⟨B, rfl⟩)
+  have hmem : σ • B ∈ BS.lyingOver L := by
+    rw [mem_lyingOver, comap_smul_restrictNormalHom S σ B, h]
+  exact congrArg Subtype.val
+    (Subsingleton.elim (⟨σ • B, hmem⟩ : BS.lyingOver L) ⟨B, rfl⟩)
 
 private theorem decompositionField_eq_lift_separableClosure (B : ValuationSubring L) :
     B.decompositionField K =
@@ -261,7 +269,8 @@ theorem fixingSubgroup_decompositionField (B : ValuationSubring L) :
     (B.decompositionField K).fixingSubgroup = B.decompositionSubgroup K := by
   let S := separableClosure K L
   let BS := B.comap (algebraMap S L)
-  let H : ClosedSubgroup Gal(S/K) := ⟨BS.decompositionSubgroup K, isClosed_decompositionSubgroup BS⟩
+  let H : ClosedSubgroup Gal(S/K) :=
+    ⟨BS.decompositionSubgroup K, isClosed_decompositionSubgroup BS⟩
   have hgal : (IntermediateField.fixedField (BS.decompositionSubgroup K)).fixingSubgroup =
       BS.decompositionSubgroup K := InfiniteGalois.fixingSubgroup_fixedField H
   ext σ
@@ -360,7 +369,8 @@ theorem subsingleton_lyingOver_iff_decompositionField_le (B : ValuationSubring L
       rw [mem_lyingOver]
       ext y
       exact SetLike.ext_iff.mp C.2 ⟨y.1, hle y.2⟩
-    have heq : (⟨C₁.1, hZ C₁⟩ : (B.comap (algebraMap (B.decompositionField K) L)).lyingOver L) =
+    have heq :
+        (⟨C₁.1, hZ C₁⟩ : (B.comap (algebraMap (B.decompositionField K) L)).lyingOver L) =
         ⟨C₂.1, hZ C₂⟩ := Subsingleton.elim _ _
     exact Subtype.mk.inj heq
 
@@ -417,6 +427,8 @@ noncomputable abbrev decompositionField (K : Type*) {L : Type*} [Field K] [Field
     [ValuativeRel L] : IntermediateField K L :=
   (valuation L).valuationSubring.decompositionField K
 
+/-- When `L` is separable over `K`, the decomposition field equals the fixed field of the
+valuation subring's decomposition subgroup. -/
 theorem decompositionField_eq_fixedField [ValuativeRel L] [Algebra.IsSeparable K L] :
     decompositionField K (L := L) =
       IntermediateField.fixedField ((valuation L).valuationSubring.decompositionSubgroup K) :=

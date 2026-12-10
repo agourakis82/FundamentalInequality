@@ -29,7 +29,8 @@ following Kuhlmann (§7.8, `(K, v)^h := (K̃|K, v)^d`). We also provide a canoni
 * `ValuativeRel.henselizationValuativeRel` : the pulled-back valuative relation on
   `ValuativeRel.henselization w`.
 * `ValuativeRel.henselizationEquivOfSmul` : the canonical valuation-preserving `K`-isomorphism
-  `henselization w ≃ₐ[K] henselization (ι • w)` induced by `ι : AlgebraicClosure K ≃ₐ[K] _`.
+  `henselization w ≃ₐ[K] henselization (ι • w)` induced by
+  `ι : AlgebraicClosure K ≃ₐ[K] _`.
 * `ValuativeRel.Henselization` : a canonical henselization of `(K, v)` with typeclass instances.
 
 ## Main results
@@ -127,7 +128,8 @@ theorem henselization_isHenselian (w : extensions K (AlgebraicClosure K)) :
     (AlgebraicClosure (henselization w))).subsingleton_congr.mpr hsub_alg
 
 /-- **Kuhlmann, Lemma 7.35** (field conjugacy): for
-`ι : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K`, the henselization for `ι • w` is the image of
+`ι : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K`, the henselization for `ι • w`
+is the image of
 `henselization w` under `ι`. -/
 theorem henselization_smul (w : extensions K (AlgebraicClosure K))
     (ι : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K) :
@@ -135,12 +137,14 @@ theorem henselization_smul (w : extensions K (AlgebraicClosure K))
   have hB : (letI := (ι • w).1; (valuation (AlgebraicClosure K)).valuationSubring) =
       ι • (letI := w.1; (valuation (AlgebraicClosure K)).valuationSubring) := by
     simpa [valuationSubringEquiv_apply] using valuationSubringEquiv_smul ι w.1
-  change (letI := (ι • w).1; (valuation (AlgebraicClosure K)).valuationSubring).decompositionField K
+  change
+    (letI := (ι • w).1; (valuation (AlgebraicClosure K)).valuationSubring).decompositionField K
     = ((letI := w.1; (valuation (AlgebraicClosure K)).valuationSubring).decompositionField K).map
         ι.toAlgHom
   rw [hB, ValuationSubring.decompositionField_smul]
 
-/-- **Kuhlmann, Lemma 7.35**: the restriction of `ι : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K`
+/-- **Kuhlmann, Lemma 7.35**: the restriction of
+`ι : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K`
 gives a `K`-algebra equivalence `henselization w ≃ₐ[K] henselization (ι • w)`. -/
 noncomputable def henselizationEquivOfSmul (w : extensions K (AlgebraicClosure K))
     (ι : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K) :
@@ -156,6 +160,7 @@ noncomputable def henselizationEquivOfSmul (w : extensions K (AlgebraicClosure K
   map_add' _ _ := Subtype.ext (map_add ι _ _)
   commutes' k := Subtype.ext (ι.commutes k)
 
+/-- The coercion of `henselizationEquivOfSmul w ι x` to `AlgebraicClosure K` equals `ι x.1`. -/
 @[simp]
 theorem coe_henselizationEquivOfSmul (w : extensions K (AlgebraicClosure K))
     (ι : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K) (x : henselization w) :
@@ -174,7 +179,8 @@ theorem henselizationEquivOfSmul_comap (w : extensions K (AlgebraicClosure K))
   simp
 
 /-- **Kuhlmann, Lemma 7.35** (uniqueness): `henselizationEquivOfSmul w ι` is the unique
-valuation-preserving `K`-algebra homomorphism `henselization w →ₐ[K] henselization (ι • w)`. -/
+valuation-preserving `K`-algebra homomorphism
+`henselization w →ₐ[K] henselization (ι • w)`. -/
 theorem algHom_henselization_eq_of_comap_eq (w : extensions K (AlgebraicClosure K))
     (ι : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K)
     (φ : henselization w →ₐ[K] henselization (ι • w))
@@ -209,7 +215,8 @@ theorem henselization_le_of_isHenselian (w : extensions K (AlgebraicClosure K))
 
 /-- **Kuhlmann, Lemma 7.36** (unique embedding): if `E : IntermediateField K (AlgebraicClosure K)`
 is henselian for the restriction of `w`, then for any `w₀ : extensions K (AlgebraicClosure K)`
-there is a unique valuation-preserving `K`-algebra homomorphism `φ : henselization w₀ →ₐ[K] E`,
+there is a unique valuation-preserving `K`-algebra homomorphism
+`φ : henselization w₀ →ₐ[K] E`,
 and its image in `AlgebraicClosure K` is `henselization w`. -/
 theorem existsUnique_algHom_of_isHenselian_intermediateField
     (w₀ w : extensions K (AlgebraicClosure K))
@@ -221,7 +228,8 @@ theorem existsUnique_algHom_of_isHenselian_intermediateField
       @ValuativeRel.comap _ E _ _
         (@ValuativeRel.comap _ (AlgebraicClosure K) _ _ w.1 (algebraMap E (AlgebraicClosure K)))
         φ.toRingHom = henselizationValuativeRel w₀ := by
-  obtain ⟨ι, hι⟩ := MulAction.exists_smul_eq (AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K) w₀ w
+  obtain ⟨ι, hι⟩ :=
+    MulAction.exists_smul_eq (AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K) w₀ w
   have hle : henselization w ≤ E := henselization_le_of_isHenselian w E hE
   let emb : henselization w₀ →ₐ[K] E :=
     (IntermediateField.inclusion hle).comp
@@ -238,7 +246,8 @@ theorem existsUnique_algHom_of_isHenselian_intermediateField
       @comap_vle_iff _ (AlgebraicClosure K) _ _ w.1,
       @comap_vle_iff _ (AlgebraicClosure K) _ _ w₀.1]
     change w.1.vle (emb x : AlgebraicClosure K) (emb y : AlgebraicClosure K) ↔ w₀.1.vle x.1 y.1
-    rw [hemb_val, hemb_val, ← hι, coe_smul_extensions, smul_eq_comap, @comap_vle_iff _ _ _ _ w₀.1]
+    rw [hemb_val, hemb_val, ← hι, coe_smul_extensions, smul_eq_comap,
+      @comap_vle_iff _ _ _ _ w₀.1]
     simp
   refine ⟨emb, hemb_comap, fun φ hφ ↦ ?_⟩
   let ψ : henselization w₀ →ₐ[K] AlgebraicClosure K := E.val.comp φ
@@ -339,6 +348,7 @@ instance : IsHenselian (Henselization K) :=
 noncomputable def equivDefault : Henselization K ≃ₐ[K] henselization (defaultExtension K) :=
   AlgEquiv.refl
 
+/-- `equivDefault` preserves the valuative relation on `Henselization K`. -/
 theorem equivDefault_comap :
     @ValuativeRel.comap _ _ _ _ (henselizationValuativeRel (defaultExtension K))
       (equivDefault K).toRingHom = (inferInstance : ValuativeRel (Henselization K)) :=

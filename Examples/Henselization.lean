@@ -25,7 +25,8 @@ and `Immediate`):
 -/
 
 -- Kuhlmann, Corollary 7.37: `ℚ_[p]` is henselian, so its henselization inside
--- `AlgebraicClosure ℚ_[p]` is `⊥`, `ℚ_[p]` is its own henselization, and `Henselization ℚ_[p]`
+-- `AlgebraicClosure ℚ_[p]` is `⊥`, `ℚ_[p]` is its own henselization,
+-- and `Henselization ℚ_[p]`
 -- is uniquely valued-isomorphic to `ℚ_[p]`.
 example (p : ℕ) [Fact p.Prime] (w : ValuativeRel.extensions ℚ_[p] (AlgebraicClosure ℚ_[p])) :
     ValuativeRel.henselization w = ⊥ :=

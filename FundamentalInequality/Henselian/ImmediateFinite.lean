@@ -62,7 +62,8 @@ private theorem algebraMap_trace_eq_sum_algHom {K Z L : Type*} [Field K] [Field 
     exact _root_.trace_eq_sum_embeddings Kbar (x := c)
   rw [htrace]
   have hbij : Function.Bijective (fun emb : Z →ₐ[K] L ↦ i.comp emb) := by
-    refine ⟨fun e₁ e₂ h ↦ AlgHom.ext fun x ↦ hi_inj (AlgHom.congr_fun h x), fun σ ↦ ?_⟩
+    refine ⟨fun e₁ e₂ h ↦ AlgHom.ext fun x ↦ hi_inj (AlgHom.congr_fun h x),
+      fun σ ↦ ?_⟩
     let τ : L →ₐ[K] Kbar := (σ.liftNormal Kbar).comp i
     have hτ_range : ∀ x : L, ∃ y : L, i y = τ x := fun x ↦ by
       have hx : IsIntegral K x := (Algebra.IsAlgebraic.isAlgebraic x).isIntegral
@@ -150,7 +151,8 @@ private theorem finite_lyingOver_of_finiteDimensional {K Z L : Type*} [Field K] 
     [FiniteDimensional K L] [Normal K L] (A : ValuationSubring K) :
     Finite (A.lyingOver Z) := by
   obtain ⟨⟨B₀, hB₀⟩⟩ := (inferInstance : Nonempty (A.lyingOver L))
-  have hsurjL : Function.Surjective (fun σ : L ≃ₐ[K] L ↦ σ • (⟨B₀, hB₀⟩ : A.lyingOver L)) :=
+  have hsurjL :
+      Function.Surjective (fun σ : L ≃ₐ[K] L ↦ σ • (⟨B₀, hB₀⟩ : A.lyingOver L)) :=
     fun B ↦ MulAction.exists_smul_eq (L ≃ₐ[K] L) ⟨B₀, hB₀⟩ B
   have : Finite (A.lyingOver L) := Finite.of_surjective _ hsurjL
   refine Finite.of_surjective
@@ -247,7 +249,8 @@ theorem isImmediate_decompositionField_of_finiteDimensional {K L : Type*} [Field
       have hnon := hc_unit.2
       rw [ValuationSubring.mem_nonunits_iff_or, not_or, not_not] at hnon
       have hinv : valuation Z c.1⁻¹ ≤ 1 := hnon.2
-      rw [map_inv₀, inv_le_one₀ (zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hnon.1))] at hinv
+      rw [map_inv₀, inv_le_one₀
+        (zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hnon.1))] at hinv
       exact le_antisymm hle hinv
     have hc0 : c.1 ≠ 0 := fun h ↦ by simp [h] at hc_valZ
     have hc_other (B' : A.lyingOver Z) (hB' : B' ≠ bZ) : c.1 ∈ B'.1.nonunits := by

@@ -100,7 +100,8 @@ theorem exists_residue_eq_of_lyingOver {A : ValuationSubring K} {ι : Type*} [Fi
       (isMaximal_idealOfLyingOver (B j)) fun heq ↦ hij (hB (idealOfLyingOver_injective A heq))
   obtain ⟨r, hr⟩ := Ideal.exists_forall_sub_mem_ideal hcop a
   refine ⟨r, fun i ↦ ?_⟩
-  rw [← ha i, ← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff, ← coe_mem_nonunits_iff]
+  rw [← ha i, ← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff,
+    ← coe_mem_nonunits_iff]
   exact (mem_idealOfLyingOver_iff (B i)).mp (hr i)
 
 end Approximation
@@ -203,13 +204,15 @@ private theorem valuation_esymm_eq_prod {L : Type*} [Field L] [ValuativeRel L]
   rw [Valuation.map_add_eq_of_lt_left (valuation L) hsum_lt, map_prod]
 
 /-- **Kuhlmann, Lemma 5.6(d)**: if a monic polynomial `p ∈ K[X]` splits in `L` with simple roots
-and has a nonzero root `x₀ ∈ L` whose valuation differs from the valuation of every other root of
+and has a nonzero root `x₀ ∈ L` whose valuation differs from the valuation of
+every other root of
 `p`, then `valuation L x₀` lies in the image of `K`. -/
 theorem exists_valuation_algebraMap_eq_of_unique_val_root {K L : Type*} [Field K] [Field L]
     [Algebra K L] [ValuativeRel L] {p : K[X]} (hp : p.Monic)
     (hsplit : (p.map (algebraMap K L)).Splits) (hnodup : (p.map (algebraMap K L)).roots.Nodup)
     {x₀ : L} (hx₀ : x₀ ∈ (p.map (algebraMap K L)).roots) (hx₀_ne : x₀ ≠ 0)
-    (huniq : ∀ r ∈ (p.map (algebraMap K L)).roots, r ≠ x₀ → valuation L r ≠ valuation L x₀) :
+    (huniq : ∀ r ∈ (p.map (algebraMap K L)).roots, r ≠ x₀ →
+      valuation L r ≠ valuation L x₀) :
     ∃ k : K, valuation L (algebraMap K L k) = valuation L x₀ := by
   classical
   let pL : L[X] := p.map (algebraMap K L)

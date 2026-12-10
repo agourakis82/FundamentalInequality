@@ -56,7 +56,8 @@ private theorem isUnit_integer_iff_one_vle {K : Type*} [Field K] [ValuativeRel K
       have h1 := ValuativeRel.mul_vle_mul_left h (x : K)⁻¹
       rwa [one_mul, mul_inv_cancel₀ hx0] at h1
     exact isUnit_iff_exists_inv.mpr
-      ⟨⟨(x : K)⁻¹, (mem_integer_iff_vle_one _).mpr hinv⟩, Subtype.ext (mul_inv_cancel₀ hx0)⟩
+      ⟨⟨(x : K)⁻¹, (mem_integer_iff_vle_one _).mpr hinv⟩,
+        Subtype.ext (mul_inv_cancel₀ hx0)⟩
 
 private theorem mem_maximalIdeal_integer_iff_vlt_one {K : Type*} [Field K] [ValuativeRel K]
     (x : 𝒪[K]) : x ∈ IsLocalRing.maximalIdeal 𝒪[K] ↔ (x : K) <ᵥ 1 := by
@@ -114,7 +115,8 @@ theorem IsHenselian.of_ringEquiv {K : Type u} {L : Type v} [Field K] [Field L]
       exact eval_map_apply i.toRingHom a₀
     rw [h1]
     exact hderiv.map i.toRingHom
-  obtain ⟨b, hb_root, hb_sub⟩ := HenselianLocalRing.is_henselian g (hf.map _) (i a₀) hga₀ hgderiv
+  obtain ⟨b, hb_root, hb_sub⟩ :=
+    HenselianLocalRing.is_henselian g (hf.map _) (i a₀) hga₀ hgderiv
   refine ⟨i.symm b, ?_, ?_⟩
   · rw [Polynomial.IsRoot.def] at hb_root ⊢
     apply i.injective

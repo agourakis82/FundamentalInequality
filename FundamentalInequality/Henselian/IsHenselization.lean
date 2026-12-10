@@ -23,7 +23,8 @@ We prove:
   henselian valuative extension `F` of `K` (in any universe), there is a unique
   valuation-preserving `K`-algebra homomorphism `IsHenselization.lift : H →ₐ[K] F`.
 * **Uniqueness up to unique isomorphism**: any two henselizations `H₁, H₂` of `K` are linked by
-  a unique valuation-preserving `K`-algebra equivalence `IsHenselization.equiv : H₁ ≃ₐ[K] H₂`.
+  a unique valuation-preserving `K`-algebra equivalence
+  `IsHenselization.equiv : H₁ ≃ₐ[K] H₂`.
 * **Converse**: any henselian valuative extension satisfying the universal property is a
   henselization (`IsHenselization.of_universal`).
 * **Corollary 7.37**: `IsHenselization K K ↔ IsHenselian K`.
@@ -150,7 +151,8 @@ theorem isHenselization_iff_exists_algEquiv_henselization {K : Type u} {H : Type
           wH := by
   constructor
   · intro _
-    exact ⟨defaultExtension K, IsHenselization.exists_algEquiv_henselization (defaultExtension K)⟩
+    exact ⟨defaultExtension K,
+      IsHenselization.exists_algEquiv_henselization (defaultExtension K)⟩
   · rintro ⟨w, e, he⟩
     let := henselizationValuativeRel w
     have hmodel := henselization_isHenselization w
@@ -209,8 +211,10 @@ theorem IsHenselization.existsUnique_algHom {K : Type u} {H : Type v} {F : Type 
     rw [← @comap_comap H (henselization w₀) F _ _ _ wF ψ.toRingHom e.toRingHom, hψ_comap, he]
   · have hcomap : ValuativeRel.comap (φ.comp e.symm.toAlgHom).toRingHom =
         henselizationValuativeRel w₀ := by
-      change @ValuativeRel.comap (henselization w₀) F _ _ wF (φ.toRingHom.comp e.symm.toRingHom) = _
-      rw [← @comap_comap (henselization w₀) H F _ _ _ wF φ.toRingHom e.symm.toRingHom, hφ, ← he,
+      change @ValuativeRel.comap (henselization w₀) F _ _ wF
+        (φ.toRingHom.comp e.symm.toRingHom) = _
+      rw [← @comap_comap (henselization w₀) H F _ _ _ wF φ.toRingHom
+        e.symm.toRingHom, hφ, ← he,
         @comap_comap (henselization w₀) H (henselization w₀) _ _ _
           (henselizationValuativeRel w₀) e.toRingHom e.symm.toRingHom]
       have hid : e.toRingHom.comp e.symm.toRingHom = RingHom.id _ := by ext x; simp
@@ -278,13 +282,17 @@ noncomputable def IsHenselization.equiv {K : Type u} {H₁ : Type v} {H₂ : Typ
         rw [← comap_comap, lift_comap, lift_comap]
       exact (algHom_eq_lift _ hcomp).trans (algHom_eq_lift (AlgHom.id K H₁) comap_id).symm)
 
+/-- `IsHenselization.equiv` preserves the valuative relation on the source henselization. -/
 theorem IsHenselization.equiv_comap {K : Type u} {H₁ : Type v} {H₂ : Type w}
     [Field K] [Field H₁] [Field H₂] [Algebra K H₁] [Algebra K H₂]
     [ValuativeRel K] [w₁ : ValuativeRel H₁] [ValuativeRel H₂]
     [IsHenselization K H₁] [IsHenselization K H₂] :
-    ValuativeRel.comap (IsHenselization.equiv (K := K) (H₁ := H₁) (H₂ := H₂)).toRingHom = w₁ :=
+    ValuativeRel.comap
+      (IsHenselization.equiv (K := K) (H₁ := H₁) (H₂ := H₂)).toRingHom = w₁ :=
   IsHenselization.lift_comap (K := K) (H := H₁) (F := H₂)
 
+/-- Any valuation-preserving `K`-algebra equivalence of henselizations equals
+`IsHenselization.equiv`. -/
 theorem IsHenselization.algEquiv_eq_equiv {K : Type u} {H₁ : Type v} {H₂ : Type w}
     [Field K] [Field H₁] [Field H₂] [Algebra K H₁] [Algebra K H₂]
     [ValuativeRel K] [w₁ : ValuativeRel H₁] [ValuativeRel H₂]
@@ -331,7 +339,8 @@ theorem IsHenselization.of_universal {K : Type u} {H : Type v}
   let ψ : M →ₐ[K] H := ψ₀.comp eM.toAlgHom
   have hψ_comap : ValuativeRel.comap ψ.toRingHom = wM := by
     change @ValuativeRel.comap M H _ _ wH (ψ₀.toRingHom.comp eM.toRingHom) = wM
-    rw [← @comap_comap M (henselization w₀) H _ _ _ wH ψ₀.toRingHom eM.toRingHom, hψ₀_comap]
+    rw [← @comap_comap M (henselization w₀) H _ _ _ wH ψ₀.toRingHom
+      eM.toRingHom, hψ₀_comap]
   have hψφ : ψ.comp φ = AlgHom.id K H := by
     let eH : H ≃ₐ[K] ULift.{u} H :=
       { toFun := ULift.up
@@ -370,22 +379,26 @@ theorem IsHenselization.of_universal {K : Type u} {H : Type v}
         henselizationValuativeRel w₀ := by
       change @ValuativeRel.comap _ (henselization w₀) _ _ (henselizationValuativeRel w₀)
         (eM.toRingHom.comp (φ.toRingHom.comp ψ₀.toRingHom)) = _
-      rw [← @comap_comap _ M (henselization w₀) _ _ _ (henselizationValuativeRel w₀) eM.toRingHom _]
+      rw [← @comap_comap _ M (henselization w₀) _ _ _
+        (henselizationValuativeRel w₀) eM.toRingHom _]
       change @ValuativeRel.comap _ M _ _ wM (φ.toRingHom.comp ψ₀.toRingHom) = _
       rw [← @comap_comap _ H M _ _ _ wM φ.toRingHom ψ₀.toRingHom, hφ_comap, hψ₀_comap]
     have heq := (existsUnique_algHom_of_henselization (F := henselization w₀) w₀).choose_spec.2
     have h1 := heq (eM.toAlgHom.comp (φ.comp ψ₀)) hcomp0
-    have h2 := heq (AlgHom.id K (henselization w₀)) (@comap_id _ _ (henselizationValuativeRel w₀))
+    have h2 := heq (AlgHom.id K (henselization w₀))
+      (@comap_id _ _ (henselizationValuativeRel w₀))
     apply AlgHom.ext
     intro x
     exact eM.injective (by
-      simpa [ψ] using congrArg (fun f : henselization w₀ →ₐ[K] henselization w₀ ↦ f (eM x))
+      simpa [ψ] using congrArg
+        (fun f : henselization w₀ →ₐ[K] henselization w₀ ↦ f (eM x))
         (h1.trans h2.symm))
   rw [isHenselization_iff_exists_algEquiv_henselization]
   refine ⟨w₀, (AlgEquiv.ofAlgHom φ ψ hφψ hψφ).trans eM, ?_⟩
   change @ValuativeRel.comap H (henselization w₀) _ _ (henselizationValuativeRel w₀)
     (eM.toRingHom.comp φ.toRingHom) = wH
-  rw [← @comap_comap H M (henselization w₀) _ _ _ (henselizationValuativeRel w₀) eM.toRingHom _]
+  rw [← @comap_comap H M (henselization w₀) _ _ _
+    (henselizationValuativeRel w₀) eM.toRingHom _]
   exact hφ_comap
 
 /-- **Kuhlmann, Corollary 7.37** (`IsHenselization` form): `K` is its own henselization if and
@@ -394,6 +407,7 @@ theorem isHenselization_self_iff_isHenselian (K : Type u) [Field K] [ValuativeRe
     IsHenselization K K ↔ IsHenselian K := by
   refine ⟨fun h ↦ h.isHenselian, fun _ ↦ ?_⟩
   have : ValuativeExtension K K := ⟨fun _ _ ↦ Iff.rfl⟩
-  exact ⟨inferInstance, inferInstance, fun E _ ↦ eq_top_iff.mpr fun x _ ↦ E.algebraMap_mem x⟩
+  exact ⟨inferInstance, inferInstance,
+    fun E _ ↦ eq_top_iff.mpr fun x _ ↦ E.algebraMap_mem x⟩
 
 end ValuativeRel

@@ -118,7 +118,8 @@ theorem isImmediate_decompositionField {K L : Type*} [Field K] [Field L]
     have hinf : Z ⊓ E = IntermediateField.lift Z₁ := decompositionField_inf_eq_lift E
     have hxZ₁ : (⟨x.1, hxE⟩ : E) ∈ Z₁ :=
       (IntermediateField.mem_lift ⟨x.1, hxE⟩).mp (hinf ▸ ⟨x.2, hxE⟩)
-    obtain ⟨γ, hγ⟩ := (isImmediate_decompositionField_of_finiteDimensional (K := K) (L := E)).1
+    obtain ⟨γ, hγ⟩ :=
+      (isImmediate_decompositionField_of_finiteDimensional (K := K) (L := E)).1
       (valuation Z₁ ⟨⟨x.1, hxE⟩, hxZ₁⟩)
     refine ⟨γ, ?_⟩
     obtain ⟨k, rfl⟩ := valuation_surjective (K := K) γ
@@ -126,7 +127,8 @@ theorem isImmediate_decompositionField {K L : Type*} [Field K] [Field L]
     change valuation Z₁ (algebraMap K Z₁ k) = valuation Z₁ ⟨⟨x.1, hxE⟩, hxZ₁⟩ at hγ
     apply (ValuativeExtension.mapValueGroupWithZero_strictMono (A := Z) (B := L)).injective
     have h1 := congrArg
-      (ValuativeExtension.mapValueGroupWithZero E L ∘ ValuativeExtension.mapValueGroupWithZero Z₁ E)
+      (ValuativeExtension.mapValueGroupWithZero E L ∘
+        ValuativeExtension.mapValueGroupWithZero Z₁ E)
       hγ
     simp only [Function.comp_apply,
       ValuativeExtension.mapValueGroupWithZero_valuation (A := Z₁) (B := E),
@@ -135,7 +137,8 @@ theorem isImmediate_decompositionField {K L : Type*} [Field K] [Field L]
       ValuativeExtension.mapValueGroupWithZero_valuation (A := Z) (B := L),
       ValuativeExtension.mapValueGroupWithZero_valuation (A := Z) (B := L),
       ← IsScalarTower.algebraMap_apply K Z L]
-    simpa [← IsScalarTower.algebraMap_apply K Z₁ E, ← IsScalarTower.algebraMap_apply K E L] using h1
+    simpa [← IsScalarTower.algebraMap_apply K Z₁ E,
+      ← IsScalarTower.algebraMap_apply K E L] using h1
   · intro ζ
     obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective ζ
     let E : IntermediateField K L :=
@@ -167,7 +170,8 @@ theorem isImmediate_decompositionField {K L : Type*} [Field K] [Field L]
       rw [comap_vle_iff, comap_vle_iff]
       have hx_le := vle_one_of_mem_integer x
       rwa [comap_vle_iff] at hx_le
-    obtain ⟨η, hη⟩ := (isImmediate_decompositionField_of_finiteDimensional (K := K) (L := E)).2
+    obtain ⟨η, hη⟩ :=
+      (isImmediate_decompositionField_of_finiteDimensional (K := K) (L := E)).2
       (IsLocalRing.residue 𝒪[Z₁] ⟨x₁, hx₁_int⟩)
     obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective η
     refine ⟨IsLocalRing.residue 𝒪[K] a, ?_⟩
@@ -175,7 +179,8 @@ theorem isImmediate_decompositionField {K L : Type*} [Field K] [Field L]
         IsLocalRing.residue 𝒪[Z₁] ⟨x₁, hx₁_int⟩ := by
       simpa [IsLocalRing.ResidueField.map_residue] using hη
     have hdiff₁ : algebraMap K Z₁ a.1 - x₁ <ᵥ 1 :=
-      (residue_eq_iff_sub_vlt_one (algebraMap 𝒪[K] 𝒪[Z₁] a) ⟨x₁, hx₁_int⟩).mp hres₁
+      (residue_eq_iff_sub_vlt_one
+        (algebraMap 𝒪[K] 𝒪[Z₁] a) ⟨x₁, hx₁_int⟩).mp hres₁
     have hdiffL : algebraMap K L a.1 - x.1.1 <ᵥ 1 := by
       rw [← not_vle] at hdiff₁ ⊢
       intro hle
@@ -189,7 +194,8 @@ theorem isImmediate_decompositionField {K L : Type*} [Field K] [Field L]
       apply hdiffL
       rw [comap_vle_iff] at hle
       simpa [map_sub, ← IsScalarTower.algebraMap_apply K Z L] using hle
-    change IsLocalRing.ResidueField.map (algebraMap 𝒪[K] 𝒪[Z]) (IsLocalRing.residue 𝒪[K] a) = _
+    change IsLocalRing.ResidueField.map (algebraMap 𝒪[K] 𝒪[Z])
+      (IsLocalRing.residue 𝒪[K] a) = _
     rw [IsLocalRing.ResidueField.map_residue]
     exact (residue_eq_iff_sub_vlt_one (algebraMap 𝒪[K] 𝒪[Z] a) x).mpr hdiffZ
 
@@ -222,7 +228,8 @@ theorem IsHenselization.isImmediate {K : Type u} {H : Type v} [Field K] [Field H
   have himm := henselization_isImmediate w₀
   have hvle (x y : H) : e x ≤ᵥ e y ↔ x ≤ᵥ y := by
     change e.toRingHom x ≤ᵥ e.toRingHom y ↔ x ≤ᵥ y
-    rw [← @comap_vle_iff H (henselization w₀) _ _ (henselizationValuativeRel w₀) e.toRingHom, he]
+    rw [← @comap_vle_iff H (henselization w₀) _ _
+      (henselizationValuativeRel w₀) e.toRingHom, he]
   constructor
   · intro α
     obtain ⟨x, rfl⟩ := valuation_surjective (K := H) α
@@ -230,7 +237,8 @@ theorem IsHenselization.isImmediate {K : Type u} {H : Type v} [Field K] [Field H
     obtain ⟨k, rfl⟩ := valuation_surjective (K := K) γ
     refine ⟨valuation K k, ?_⟩
     rw [ValuativeExtension.mapValueGroupWithZero_valuation (A := K) (B := H)]
-    rw [ValuativeExtension.mapValueGroupWithZero_valuation (A := K) (B := henselization w₀)] at hγ
+    rw [ValuativeExtension.mapValueGroupWithZero_valuation
+      (A := K) (B := henselization w₀)] at hγ
     have hle1 : e (algebraMap K H k) ≤ᵥ e x := by
       rw [e.commutes, (valuation (henselization w₀)).vle_iff_le, hγ]
     have hle2 : e x ≤ᵥ e (algebraMap K H k) := by
@@ -242,7 +250,8 @@ theorem IsHenselization.isImmediate {K : Type u} {H : Type v} [Field K] [Field H
     have hex_int : e x.1 ∈ 𝒪[henselization w₀] := mem_integer_of_vle_one <| by
       rw [← map_one e, hvle]
       exact vle_one_of_mem_integer x
-    obtain ⟨η, hη⟩ := himm.2 (IsLocalRing.residue 𝒪[henselization w₀] ⟨e x.1, hex_int⟩)
+    obtain ⟨η, hη⟩ := himm.2
+      (IsLocalRing.residue 𝒪[henselization w₀] ⟨e x.1, hex_int⟩)
     obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective η
     refine ⟨IsLocalRing.residue 𝒪[K] a, ?_⟩
     have hres_h : IsLocalRing.residue 𝒪[henselization w₀]
@@ -258,7 +267,8 @@ theorem IsHenselization.isImmediate {K : Type u} {H : Type v} [Field K] [Field H
       apply hdiff_h
       rw [← e.commutes a.1, ← map_sub, ← map_one e, hvle]
       exact hle
-    change IsLocalRing.ResidueField.map (algebraMap 𝒪[K] 𝒪[H]) (IsLocalRing.residue 𝒪[K] a) = _
+    change IsLocalRing.ResidueField.map (algebraMap 𝒪[K] 𝒪[H])
+      (IsLocalRing.residue 𝒪[K] a) = _
     rw [IsLocalRing.ResidueField.map_residue]
     exact (residue_eq_iff_sub_vlt_one (algebraMap 𝒪[K] 𝒪[H] a) x).mpr hdiff_H
 
