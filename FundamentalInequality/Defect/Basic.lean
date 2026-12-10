@@ -17,7 +17,8 @@ For an intermediate field `L` of `AlgebraicClosure K / K` and an extension
 
 `d(L/K, v) := [L^{h(v)} : K^{h(v)}] / (e(L/K, v) * f(L/K, v))`
 
-as a rational number (`ValuativeRel.defect L v : ℚ`), following Kuhlmann (§11.1, equation (11.1)).
+as a rational number (`ValuativeRel.defect L v : ℚ`), following Kuhlmann
+(§11.1, equation (11.1)).
 The defect is intentionally `ℚ`-valued here: proving that it is a positive integer and a power of
 the characteristic exponent of the residue field is Kuhlmann's Lemma 11.17 (the Lemma of
 Ostrowski), which depends on the ramification theory of Stage 7 (decomposition, inertia, and
@@ -91,7 +92,8 @@ deferred to Stage 6B. -/
 noncomputable def defect (L : IntermediateField K K̃) (v : extensions K L) : ℚ :=
   (localDegree L v : ℚ) / (extensionRamificationIdx v * extensionInertiaDeg v)
 
-/-- The defect `defect L v` is independent of the chosen extension `u : extensions K K̃` restricting
+/-- The defect `defect L v` is independent of the chosen
+extension `u : extensions K K̃` restricting
 to `v` on `L` (Kuhlmann, §11.1, equation (11.1)). -/
 theorem defect_eq_of_comap_eq (L : IntermediateField K K̃) (v : extensions K L)
     (u : extensions K K̃)
@@ -125,7 +127,8 @@ theorem one_le_defect (L : IntermediateField K K̃) [FiniteDimensional K L] (v :
   rw [defect, one_le_div (extensionRamificationIdx_mul_extensionInertiaDeg_pos_rat L v)]
   exact_mod_cast extensionRamificationIdx_mul_extensionInertiaDeg_le_localDegree L v
 
-/-- In `ℚ`, the local degree factors as `[L^{h(v)} : K^{h(v)}] = d(L/K, v) * e(L/K, v) * f(L/K, v)`
+/-- In `ℚ`, the local degree factors as
+`[L^{h(v)} : K^{h(v)}] = d(L/K, v) * e(L/K, v) * f(L/K, v)`
 (Kuhlmann, §11.1, equation (11.1)). -/
 theorem localDegree_eq_defect_mul (L : IntermediateField K K̃) [FiniteDimensional K L]
     (v : extensions K L) :
@@ -222,7 +225,8 @@ private theorem intermediateField_map_eq_self_of_normal (L : IntermediateField K
     rw [← hcomm]
     exact (ι.restrictNormal L ⟨y, hy⟩).2
   · intro hx
-    refine ⟨(ι.symm.restrictNormal L ⟨x, hx⟩ : K̃), (ι.symm.restrictNormal L ⟨x, hx⟩).2, ?_⟩
+    refine ⟨(ι.symm.restrictNormal L ⟨x, hx⟩ : K̃),
+      (ι.symm.restrictNormal L ⟨x, hx⟩).2, ?_⟩
     have hcomm := AlgEquiv.restrictNormal_commutes ι.symm L ⟨x, hx⟩
     change (ι.symm.restrictNormal L ⟨x, hx⟩ : K̃) = ι.symm x at hcomm
     change ι (ι.symm.restrictNormal L ⟨x, hx⟩ : K̃) = x
@@ -251,7 +255,8 @@ theorem localDegree_eq_finrank_sup_of_normal (L : IntermediateField K K̃) [Norm
             (le_sup_right : henselization u ≤ L ⊔ henselization u)) := rfl
     _ = Module.finrank (henselization (ι⁻¹ • w₀))
           (IntermediateField.extendScalars
-            (le_sup_right : henselization (ι⁻¹ • w₀) ≤ L ⊔ henselization (ι⁻¹ • w₀))) := by
+            (le_sup_right : henselization (ι⁻¹ • w₀) ≤
+              L ⊔ henselization (ι⁻¹ • w₀))) := by
         rw [hu_eq]
     _ = Module.finrank (henselization w₀)
           (IntermediateField.extendScalars
@@ -268,7 +273,8 @@ theorem localDegree_eq_of_normal (L : IntermediateField K K̃) [Normal K L]
     (v₁ v₂ : extensions K L) :
     localDegree L v₁ = localDegree L v₂ := by
   let w₀ := defaultExtension K
-  rw [localDegree_eq_finrank_sup_of_normal L v₁ w₀, localDegree_eq_finrank_sup_of_normal L v₂ w₀]
+  rw [localDegree_eq_finrank_sup_of_normal L v₁ w₀,
+    localDegree_eq_finrank_sup_of_normal L v₂ w₀]
 
 /-- **Kuhlmann, Lemma 11.3** (constancy of defects): in a normal intermediate field `L` of `K̃/K`,
 all extensions of the valuation from `K` to `L` have the same defect. -/

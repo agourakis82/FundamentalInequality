@@ -8,7 +8,8 @@ module
 public import FundamentalInequality.Defect.Defectless
 
 /-!
-# Transitivity in towers, multiplicativity of defect, and defectless fields (Kuhlmann, §11.1–11.2)
+# Transitivity in towers, multiplicativity of defect, and defectless fields
+(Kuhlmann, §11.1–11.2)
 
 For a tower of finite field extensions `K → E → L` (`[IsScalarTower K E L]`), this file fibers
 `ValuativeRel.extensions K L` over `ValuativeRel.extensions K E`, combines Stage 1 tower
@@ -31,7 +32,8 @@ defectless fields `ValuativeRel.IsDefectless` together with Corollary 11.8 and L
 * `ValuativeRel.restrictExtension_surjective` : surjectivity of restriction on `extensions`.
 * `ValuativeRel.sum_extensionRamificationIdx_mul_extensionInertiaDeg_tower`,
   `ValuativeRel.finsum_extensionRamificationIdx_mul_extensionInertiaDeg_tower` :
-  tower factorization of Ostrowski's sum `∑ u, e(u) * f(u) = ∑ w, (e(w) * f(w)) * ∑ u_w, e * f`.
+  tower factorization of Ostrowski's sum
+  `∑ u, e(u) * f(u) = ∑ w, (e(w) * f(w)) * ∑ u_w, e * f`.
 * `ValuativeRel.isDefectlessIn_tower_iff`, `ValuativeRel.IsDefectlessIn.of_tower`,
   `ValuativeRel.IsDefectlessIn.tower_top`, `ValuativeRel.IsDefectlessIn.trans` :
   **Kuhlmann, Lemma 11.6** (transitivity of `IsDefectlessIn` in towers).
@@ -78,6 +80,7 @@ noncomputable def restrictExtension (u : extensions K L) : extensions K E :=
       ← IsScalarTower.algebraMap_apply K E L]
     exact ValuativeExtension.vle_iff_vle a b⟩
 
+/-- `restrictExtension K E L u` is the comap of `u` along `algebraMap E L`. -/
 @[simp]
 theorem coe_restrictExtension (u : extensions K L) :
     (restrictExtension K E L u : ValuativeRel E) =
@@ -166,7 +169,8 @@ theorem extensionInertiaDeg_extensionsEquivSigma_symm
   exact (ValuativeExtension.inertiaDeg_mul_inertiaDeg (K := K) (F := E) (L := L)).symm
 
 /-- Tower factorization of Ostrowski's sum (`Fintype` form; Kuhlmann, proof of Lemma 11.6):
-`∑ u, e(L/K, u) * f(L/K, u) = ∑ w, (e(E/K, w) * f(E/K, w)) * ∑ u_w, e(L/E, u_w) * f(L/E, u_w)`. -/
+`∑ u, e(L/K, u) * f(L/K, u) =
+∑ w, (e(E/K, w) * f(E/K, w)) * ∑ u_w, e(L/E, u_w) * f(L/E, u_w)`. -/
 theorem sum_extensionRamificationIdx_mul_extensionInertiaDeg_tower
     [FiniteDimensional K L] [Fintype (extensions K L)] [Fintype (extensions K E)]
     [∀ w : extensions K E, Fintype (letI := w.1; extensions E L)] :
@@ -227,7 +231,8 @@ theorem isDefectlessIn_tower_iff [FiniteDimensional K L] :
   rw [sum_extensionRamificationIdx_mul_extensionInertiaDeg_tower K E L,
     ← Module.finrank_mul_finrank K E L]
   set S : extensions K E → ℕ :=
-    fun w ↦ letI := w.1; ∑ u : extensions E L, extensionRamificationIdx u * extensionInertiaDeg u
+    fun w ↦ letI := w.1;
+      ∑ u : extensions E L, extensionRamificationIdx u * extensionInertiaDeg u
   have hS_le : ∀ w : extensions K E, S w ≤ Module.finrank E L := fun w ↦ by
     let := w.1
     exact sum_extensionRamificationIdx_mul_extensionInertiaDeg_le_finrank E L

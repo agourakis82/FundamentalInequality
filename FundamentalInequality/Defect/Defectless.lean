@@ -24,7 +24,8 @@ following Kuhlmann (§11.2, “defectless in `L`”), in full universe generalit
 ## Main definitions
 
 * `ValuativeRel.IsDefectlessIn` : fundamental equality
-  `(∑ᶠ w : extensions K L, extensionRamificationIdx w * extensionInertiaDeg w) = Module.finrank K L`
+  `(∑ᶠ w : extensions K L, extensionRamificationIdx w * extensionInertiaDeg w)`
+  `= Module.finrank K L`
   (Kuhlmann, §11.2).
 
 ## Main results
@@ -36,7 +37,8 @@ following Kuhlmann (§11.2, “defectless in `L`”), in full universe generalit
 * `ValuativeRel.isDefectlessIn_iff_defect_eq_one_of_normal`,
   `ValuativeRel.isDefectlessIn_iff_defect_eq_one_of_subsingleton`,
   `ValuativeRel.isDefectlessIn_iff_defect_eq_one_of_isHenselian` :
-  **Kuhlmann, Corollary 11.13** (normal or unique extension: `IsDefectlessIn K L ↔ d(L/K, v) = 1`).
+  **Kuhlmann, Corollary 11.13** (normal or unique extension:
+  `IsDefectlessIn K L ↔ d(L/K, v) = 1`).
 * `ValuativeRel.isDefectlessIn_iff_ramificationIdx_mul_inertiaDeg_eq_finrank_of_subsingleton`,
   `ValuativeRel.isDefectlessIn_iff_ramificationIdx_mul_inertiaDeg_mul_natCard_eq_finrank_of_normal`:
   Type-general specializations for unique extensions and normal extensions.

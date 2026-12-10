@@ -90,7 +90,8 @@ example (p : ℕ) [Fact p.Prime]
     exact hgt.ne'
   exact ⟨hd, hgt, hnot⟩
 
--- `ℚ_[p](√p) / ℚ_[p]` is defectless, `ℚ_[p]` is a defectless field, and every embedded copy of
+-- `ℚ_[p](√p) / ℚ_[p]` is defectless, `ℚ_[p]` is a defectless field,
+-- and every embedded copy of
 -- `ℚ_[p](√p)` inside `AlgebraicClosure ℚ_[p]` has defect `d = 1`.
 example (p : ℕ) [Fact p.Prime]
     (φ : PadicSqrtP.RootExtension p →ₐ[PadicSqrtP.Base p]
