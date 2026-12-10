@@ -41,7 +41,8 @@ arbitrary characteristic), this file proves:
 ## References
 
 * [F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], §6.6 (Corollary 6.56) and §7.9 (“The
-  fundamental inequality”), Corollary 7.48, Theorem 7.49, Corollary 7.50, equations (7.24)–(7.28).
+  fundamental inequality”), Corollary 7.48, Theorem 7.49, Corollary 7.50,
+  equations (7.24)–(7.28).
 -/
 
 @[expose] public section
@@ -122,7 +123,8 @@ theorem localDegree_eq_of_comap_eq (L : IntermediateField K K̃) (v : extensions
   calc localDegree L v
       = Module.finrank (henselization (q.out⁻¹ • w₀))
           (IntermediateField.extendScalars
-            (le_sup_right : henselization (q.out⁻¹ • w₀) ≤ L ⊔ henselization (q.out⁻¹ • w₀))) := rfl
+            (le_sup_right : henselization (q.out⁻¹ • w₀) ≤
+              L ⊔ henselization (q.out⁻¹ • w₀))) := rfl
     _ = Module.finrank (henselization w₀)
           (IntermediateField.extendScalars
             (le_sup_right : henselization w₀ ≤ L.map q.out.toAlgHom ⊔ henselization w₀)) :=
@@ -133,7 +135,8 @@ theorem localDegree_eq_of_comap_eq (L : IntermediateField K K̃) (v : extensions
         finrank_compositum_eq_of_doubleCoset_mk_eq (henselization w₀) L hmk
     _ = Module.finrank (henselization (ι⁻¹ • w₀))
           (IntermediateField.extendScalars
-            (le_sup_right : henselization (ι⁻¹ • w₀) ≤ L ⊔ henselization (ι⁻¹ • w₀))) :=
+            (le_sup_right : henselization (ι⁻¹ • w₀) ≤
+              L ⊔ henselization (ι⁻¹ • w₀))) :=
         (finrank_henselization_sup_eq w₀ L ι).symm
     _ = Module.finrank (henselization u)
           (IntermediateField.extendScalars
@@ -159,7 +162,8 @@ theorem sum_localDegree_eq_finrank (L : IntermediateField K K̃) [FiniteDimensio
   have hcomap :
       @ValuativeRel.comap L K̃ _ _ (q.out⁻¹ • w₀).1 (algebraMap L K̃) = (e q).1 := by
     rw [h1, coe_comapExtension]
-    have hsmul : (q.out⁻¹ • w₀).1 = @ValuativeRel.comap K̃ K̃ _ _ w₀.1 q.out.toRingHom := by
+    have hsmul : (q.out⁻¹ • w₀).1 =
+      @ValuativeRel.comap K̃ K̃ _ _ w₀.1 q.out.toRingHom := by
       rw [coe_smul_extensions, smul_eq_comap]
       rfl
     rw [hsmul]
@@ -168,7 +172,8 @@ theorem sum_localDegree_eq_finrank (L : IntermediateField K K̃) [FiniteDimensio
     finrank_henselization_sup_eq w₀ L q.out]
 
 omit [ValuativeRel K] in
-/-- The compositum `L ⊔ K'` of a finite intermediate field `L` with an arbitrary intermediate field
+/-- The compositum `L ⊔ K'` of a finite intermediate field `L` with an arbitrary
+intermediate field
 `K'` is finite-dimensional over `K'`. -/
 private theorem finiteDimensional_extendScalars_sup (K' L : IntermediateField K K̃)
     [FiniteDimensional K L] :
@@ -254,7 +259,8 @@ theorem extensionRamificationIdx_mul_extensionInertiaDeg_le_localDegree
           ← IsScalarTower.algebraMap_apply L ZL K̃, ValuativeExtension.vle_iff_vle]⟩
     let eZL : ZL ≃ₐ[L] Lh :=
       { toFun := fun x ↦ ⟨x.1, by change x.1 ∈ L ⊔ Kh; rw [← hZL_eq]; exact x.2⟩
-        invFun := fun y ↦ ⟨y.1, by change y.1 ∈ ZL.restrictScalars K; rw [hZL_eq]; exact y.2⟩
+        invFun := fun y ↦ ⟨y.1, by
+          change y.1 ∈ ZL.restrictScalars K; rw [hZL_eq]; exact y.2⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl
         map_mul' := fun _ _ ↦ rfl
@@ -263,7 +269,8 @@ theorem extensionRamificationIdx_mul_extensionInertiaDeg_le_localDegree
     have heZL_comap : @ValuativeRel.comap ZL Lh _ _ wLh eZL.toRingHom =
         @ValuativeRel.comap ZL K̃ _ _ u.1 (algebraMap ZL K̃) := by
       ext x y
-      rw [@comap_vle_iff ZL Lh _ _ wLh, @comap_vle_iff Lh K̃ _ _ u.1, @comap_vle_iff ZL K̃ _ _ u.1]
+      rw [@comap_vle_iff ZL Lh _ _ wLh, @comap_vle_iff Lh K̃ _ _ u.1,
+        @comap_vle_iff ZL K̃ _ _ u.1]
       rfl
     have he1 : ValuativeExtension.ramificationIdx L Lh = 1 := by
       rw [← ValuativeExtension.ramificationIdx_eq_of_algEquiv eZL heZL_comap]

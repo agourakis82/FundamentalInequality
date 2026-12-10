@@ -22,7 +22,8 @@ inseparable) finite `L/K`, and proves Lemma 7.47 (§7.9):
 * `ValuativeRel.doubleCosetEquivExtensions` : **Kuhlmann, Lemma 7.47** — for a valuation extension
   `w` on `K̃` with henselization `K^h = henselization w`, the map `ι ↦ (w ∘ ι)|_L` yields a
   bijection `Gal(K̃/K^h) \ Gal(K̃/K) / Gal(K̃/L) ≃ extensions K L`.
-* `ValuativeRel.finrank_henselization_sup_eq` : **Kuhlmann, Lemma 7.47** — `ι` identifies the local
+* `ValuativeRel.finrank_henselization_sup_eq` : **Kuhlmann, Lemma 7.47** —
+  `ι` identifies the local
   henselization extension `L ⊔ ι⁻¹ K^h / ι⁻¹ K^h` with `ι L ⊔ K^h / K^h`.
 
 ## References
@@ -158,7 +159,8 @@ private theorem finrank_compositum_eq_mul_of_isSeparable (K' L : IntermediateFie
         have hy' : y ∈ ιKs ⊔ K' := hS_carrier ▸ hy
         exact sup_le_sup_right hιKs_le K' hy'
       exact hle hx
-    · refine sup_le (fun x hx ↦ (IntermediateField.adjoin E (S : Set K̃)).algebraMap_mem ⟨x, hx⟩)
+    · refine sup_le (fun x hx ↦ (IntermediateField.adjoin E (S : Set K̃)).algebraMap_mem
+      ⟨x, hx⟩)
         (fun x hx ↦ IntermediateField.subset_adjoin E (S : Set K̃)
           (IntermediateField.subset_adjoin ιKs (K' : Set K̃) hx))
   have hfin_eq :
@@ -168,7 +170,8 @@ private theorem finrank_compositum_eq_mul_of_isSeparable (K' L : IntermediateFie
             (show S ≤ (IntermediateField.adjoin E (S : Set K̃)).restrictScalars ιKs from
               IntermediateField.subset_adjoin E (S : Set K̃))) := by
     refine Algebra.finrank_eq_of_equiv_equiv
-      { toFun := fun x ↦ ⟨x.1, by change x.1 ∈ S.restrictScalars K; rw [hS_carrier]; exact x.2⟩
+      { toFun := fun x ↦ ⟨x.1, by
+          change x.1 ∈ S.restrictScalars K; rw [hS_carrier]; exact x.2⟩
         invFun := fun x ↦ ⟨x.1, by change x.1 ∈ ιKs ⊔ K'; rw [← hS_carrier]; exact x.2⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl
@@ -250,7 +253,8 @@ theorem sum_finrank_compositum_eq_of_isSeparable_right (K' L : IntermediateField
         exact finrank_compositum_eq_mul_of_isSeparable K' L q.out
     _ = (∑ q : QL,
           Module.finrank K'
-            (IntermediateField.extendScalars (le_sup_right : K' ≤ Ks.map q.out.toAlgHom ⊔ K'))) *
+            (IntermediateField.extendScalars
+              (le_sup_right : K' ≤ Ks.map q.out.toAlgHom ⊔ K'))) *
           Module.finrank (separableClosure K L) L := (Finset.sum_mul _ _ _).symm
     _ = Module.finrank K Ks * Module.finrank (separableClosure K L) L := by rw [hsum_L]
     _ = Module.finrank K (separableClosure K L) * Module.finrank (separableClosure K L) L := by
@@ -265,8 +269,9 @@ variable {K : Type u} [Field K] [ValuativeRel K]
 
 local notation "K̃" => AlgebraicClosure K
 
-/-- Given a valuation extension `w` on `K̃` and `ι : K̃ ≃ₐ[K] K̃`, the restriction of `w ∘ ι`
-(i.e. `ι⁻¹ • w`) to an intermediate field `L` of `K̃/K` is an extension of the valuation on `K`. -/
+/-- Given a valuation extension `w` on `K̃` and `ι : K̃ ≃ₐ[K] K̃`, the restriction of
+`w ∘ ι` (i.e. `ι⁻¹ • w`) to an intermediate field `L` of `K̃/K` is an extension of
+the valuation on `K`. -/
 noncomputable def comapExtension (w : extensions K K̃) (L : IntermediateField K K̃)
     (ι : K̃ ≃ₐ[K] K̃) : extensions K L :=
   ⟨@ValuativeRel.comap L K̃ _ _ w.1 (ι.toRingHom.comp (algebraMap L K̃)), by
@@ -279,13 +284,16 @@ noncomputable def comapExtension (w : extensions K K̃) (L : IntermediateField K
     rw [ι.commutes, ι.commutes]
     exact ValuativeExtension.vle_iff_vle x y⟩
 
+/-- `comapExtension w L ι` is the comap of `w` along `ι` restricted to `L`. -/
 @[simp]
-theorem coe_comapExtension (w : extensions K K̃) (L : IntermediateField K K̃) (ι : K̃ ≃ₐ[K] K̃) :
+theorem coe_comapExtension (w : extensions K K̃) (L : IntermediateField K K̃)
+    (ι : K̃ ≃ₐ[K] K̃) :
     (comapExtension w L ι : ValuativeRel L) =
       @ValuativeRel.comap L K̃ _ _ w.1 (ι.toRingHom.comp (algebraMap L K̃)) :=
   rfl
 
-/-- Two automorphisms `ι₁, ι₂ ∈ Gal(K̃/K)` induce the same extension `w ∘ ι` on `L` if and only if
+/-- Two automorphisms `ι₁, ι₂ ∈ Gal(K̃/K)` induce the same extension `w ∘ ι`
+on `L` if and only if
 they lie in the same double coset of `Gal(K̃ / K^h) \ Gal(K̃ / K) / Gal(K̃ / L)`
 (Kuhlmann, Lemma 7.47). -/
 theorem comapExtension_eq_iff_doubleCoset_mk_eq (w : extensions K K̃) (L : IntermediateField K K̃)
@@ -317,10 +325,12 @@ theorem comapExtension_eq_iff_doubleCoset_mk_eq (w : extensions K K̃) (L : Inte
         rw [heq]
       rw [@comap_vle_iff K̃ K̃ _ _ w.1]
       exact (hv.trans (@comap_vle_iff L K̃ _ _ w.1 _ x y)).symm
-    obtain ⟨τ₀, hτ₀⟩ := @exists_comap_eq_of_mem_extensions L K̃ _ _ _ _ vL u₁ u₂ hu₁ hu₂
+    obtain ⟨τ₀, hτ₀⟩ :=
+      @exists_comap_eq_of_mem_extensions L K̃ _ _ _ _ vL u₁ u₂ hu₁ hu₂
     let τ : K̃ ≃ₐ[K] K̃ := (L.fixingSubgroupEquiv.symm τ₀).1
     have hτ_mem : τ ∈ L.fixingSubgroup := (L.fixingSubgroupEquiv.symm τ₀).2
-    have hτ_apply (x : K̃) : τ x = τ₀ x := congrFun (L.coe_fixingSubgroupEquiv_symm_apply τ₀) x
+    have hτ_apply (x : K̃) : τ x = τ₀ x :=
+      congrFun (L.coe_fixingSubgroupEquiv_symm_apply τ₀) x
     let σ : K̃ ≃ₐ[K] K̃ := ι₂ * τ⁻¹ * ι₁⁻¹
     have hσ_mem : σ ∈ (henselization w).fixingSubgroup := by
       rw [hfix]
@@ -338,7 +348,8 @@ theorem comapExtension_eq_iff_doubleCoset_mk_eq (w : extensions K K̃) (L : Inte
       have hτc : ι₁ (τ c) = a := (ι₁ * τ).apply_symm_apply a
       have hτd : ι₁ (τ d) = b := (ι₁ * τ).apply_symm_apply b
       rw [hσc, hσd]
-      have hrel : (@ValuativeRel.comap K̃ K̃ _ _ u₁ (τ₀ : K̃ →+* K̃)).vle c d ↔ u₂.vle c d := by
+      have hrel : (@ValuativeRel.comap K̃ K̃ _ _ u₁ (τ₀ : K̃ →+* K̃)).vle c d ↔
+        u₂.vle c d := by
         rw [hτ₀]
       have hrel' : w.1.vle (ι₁ (τ₀ c)) (ι₁ (τ₀ d)) ↔ w.1.vle (ι₂ c) (ι₂ d) := by
         have h1 : (@ValuativeRel.comap K̃ K̃ _ _ u₁ (τ₀ : K̃ →+* K̃)).vle c d ↔
@@ -404,6 +415,7 @@ noncomputable def doubleCosetEquivExtensions (w : extensions K K̃) (L : Interme
     have : ValuativeExtension L K̃ := u.2
     exact ValuativeExtension.vle_iff_vle x y
 
+/-- `doubleCosetEquivExtensions` sends the double coset of `ι` to `comapExtension w L ι`. -/
 @[simp]
 theorem doubleCosetEquivExtensions_mk (w : extensions K K̃) (L : IntermediateField K K̃)
     (ι : K̃ ≃ₐ[K] K̃) :
@@ -413,7 +425,8 @@ theorem doubleCosetEquivExtensions_mk (w : extensions K K̃) (L : IntermediateFi
   rfl
 
 /-- **Kuhlmann, Lemma 7.47** (local degree identification): for any `ι ∈ Gal(K̃/K)`, setting
-`u = ι⁻¹ • w`, `ι` restricts to a `K`-isomorphism identifying `K^{h(u)} = henselization u` with
+`u = ι⁻¹ • w`, `ι` restricts to a `K`-isomorphism identifying
+`K^{h(u)} = henselization u` with
 `K^h = henselization w` and `L^{h(u)} = L ⊔ K^{h(u)}` with `ι L ⊔ K^h`, so
 `[L ⊔ K^{h(u)} : K^{h(u)}] = [ι L ⊔ K^h : K^h]`. -/
 theorem finrank_henselization_sup_eq (w : extensions K K̃) (L : IntermediateField K K̃)

@@ -126,7 +126,8 @@ private theorem exists_mulEquiv_valueGroupWithZero_units (F : Type*) [Field F] [
       rw [Units.val_zpow_eq_zpow_val, Units.val_mk0, ← hx, zpow_neg, zpow_natCast]
       have hval_u := (isUnit_valuationSubring_iff_val_eq_one u.1).mp u.isUnit
       have hx_eq : x⁻¹ = (u.1 : F) * (ϖ : F) ^ n := by simpa using congrArg Subtype.val hu
-      have hval_inv : (ValuativeRel.valuation F x)⁻¹ = (ValuativeRel.valuation F (ϖ : F)) ^ n := by
+      have hval_inv : (ValuativeRel.valuation F x)⁻¹ =
+        (ValuativeRel.valuation F (ϖ : F)) ^ n := by
         rw [← map_inv₀, hx_eq, map_mul, map_pow, hval_u, one_mul]
       rw [← hval_inv, inv_inv]
   refine ⟨MulEquiv.ofBijective φ ⟨hφ_inj, hφ_surj⟩, ?_⟩
@@ -313,7 +314,8 @@ theorem sum_extensionRamificationIdx_mul_extensionInertiaDeg_eq_finrank
       (ValuationSubring.algebraMap_mem_nonunits_iff B.2).mpr
         (ValuationSubring.coe_mem_nonunits_iff.mpr hπK.not_isUnit)
     have hm : (⟨algebraMap K L (πK : K), (B : ValuationSubring L).nonunits_subset hmem⟩ :
-        (valuation L).valuationSubring) ∈ IsLocalRing.maximalIdeal (valuation L).valuationSubring :=
+        (valuation L).valuationSubring) ∈
+          IsLocalRing.maximalIdeal (valuation L).valuationSubring :=
       ValuationSubring.coe_mem_nonunits_iff.mp hmem
     have h0_sub : (⟨algebraMap K L (πK : K), (B : ValuationSubring L).nonunits_subset hmem⟩ :
         (valuation L).valuationSubring) = 0 := Ideal.mem_bot.mp (hbot ▸ hm)

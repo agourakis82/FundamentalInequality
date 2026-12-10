@@ -72,7 +72,8 @@ theorem isLocalization_atPrime_idealOfLyingOver [Algebra.IsAlgebraic K L]
     obtain ⟨r, s, hr, hs, hsB, hxs⟩ := exists_isIntegral_mul_eq B.2 x.2
     have hrR : r ∈ integralClosure A L := (mem_integralClosure_iff A L).mpr hr
     have hsR : s ∈ integralClosure A L := (mem_integralClosure_iff A L).mpr hs
-    have hsP : (⟨s, hsR⟩ : integralClosure A L) ∈ (idealOfLyingOver B).primeCompl := fun hmem ↦
+    have hsP : (⟨s, hsR⟩ : integralClosure A L) ∈
+      (idealOfLyingOver B).primeCompl := fun hmem ↦
       hsB ((mem_idealOfLyingOver_iff B).mp hmem)
     exact ⟨(⟨r, hrR⟩, ⟨⟨s, hsR⟩, hsP⟩), Subtype.ext hxs⟩
   · intro a b hab
@@ -145,7 +146,8 @@ noncomputable def lyingOverEquivPrimesOver [Algebra.IsAlgebraic K L] (A : Valuat
       rw [mem_idealOfLyingOver_iff]
       have hrB : (r : L) ∈ B := mem_of_isIntegral (mem_lyingOver.mp hB_over_A).ge
         ((mem_integralClosure_iff _ _).mp r.2)
-      rw [show (r : L) = ((⟨(r : L), hrB⟩ : B) : L) from rfl, ValuationSubring.coe_mem_nonunits_iff]
+      rw [show (r : L) = ((⟨(r : L), hrB⟩ : B) : L) from rfl,
+        ValuationSubring.coe_mem_nonunits_iff]
       intro hu
       have hr_mRq : algebraMap R Rq r ∈ IsLocalRing.maximalIdeal Rq := by
         rw [← Localization.AtPrime.map_eq_maximalIdeal]
@@ -157,6 +159,7 @@ noncomputable def lyingOverEquivPrimesOver [Algebra.IsAlgebraic K L] (A : Valuat
       exact hr_mRq (hBlocal.map_nonunit _ hunit_B)
     exact (hq_max.eq_of_le (isMaximal_idealOfLyingOver ⟨B, hB_over_A⟩).ne_top hq_le).symm
 
+/-- Applying `lyingOverEquivPrimesOver` returns `idealOfLyingOver`. -/
 @[simp]
 theorem coe_lyingOverEquivPrimesOver_apply [Algebra.IsAlgebraic K L] (A : ValuationSubring K)
     (B : A.lyingOver L) :

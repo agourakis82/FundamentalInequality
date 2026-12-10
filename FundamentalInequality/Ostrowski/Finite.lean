@@ -64,6 +64,7 @@ def restrictLyingOver (A : ValuationSubring K) (C : A.lyingOver N) : A.lyingOver
     rw [mem_lyingOver, comap_comap, ← IsScalarTower.algebraMap_eq K L N]
     exact C.2⟩
 
+/-- `restrictLyingOver A C` is the comap of `C` along `algebraMap L N`. -/
 @[simp]
 theorem coe_restrictLyingOver (A : ValuationSubring K) (C : A.lyingOver N) :
     (restrictLyingOver (L := L) A C : ValuationSubring L) = C.1.comap (algebraMap L N) :=
@@ -103,7 +104,8 @@ instance instFiniteLyingOver [FiniteDimensional K L] (A : ValuationSubring K) :
   let N : IntermediateField K (AlgebraicClosure K) :=
     IntermediateField.normalClosure K L (AlgebraicClosure K)
   let φ : L →ₐ[K] AlgebraicClosure K := IsAlgClosed.lift
-  let ψ : L →ₐ[K] N := φ.codRestrict N.toSubalgebra fun x ↦ φ.fieldRange_le_normalClosure ⟨x, rfl⟩
+  let ψ : L →ₐ[K] N :=
+    φ.codRestrict N.toSubalgebra fun x ↦ φ.fieldRange_le_normalClosure ⟨x, rfl⟩
   let : Algebra L N := ψ.toRingHom.toAlgebra
   have : IsScalarTower K L N := .of_algebraMap_eq fun k ↦ by
     change algebraMap K N k = ψ (algebraMap K L k)
@@ -120,7 +122,8 @@ section Transport
 
 variable {K L L' : Type*} [Field K] [Field L] [Field L'] [Algebra K L] [Algebra K L']
 
-/-- A `K`-algebra equivalence `e : L ≃ₐ[K] L'` induces a bijection `A.lyingOver L ≃ A.lyingOver L'`
+/-- A `K`-algebra equivalence `e : L ≃ₐ[K] L'` induces a bijection
+`A.lyingOver L ≃ A.lyingOver L'`
 by pullback along `e.symm`. -/
 def lyingOverEquivOfAlgEquiv (A : ValuationSubring K) (e : L ≃ₐ[K] L') :
     A.lyingOver L ≃ A.lyingOver L' where
@@ -151,12 +154,14 @@ def lyingOverEquivOfAlgEquiv (A : ValuationSubring K) (e : L ≃ₐ[K] L') :
     ext x
     simp
 
+/-- Applying `lyingOverEquivOfAlgEquiv` comaps the valuation subring along `e.symm`. -/
 @[simp]
 theorem coe_lyingOverEquivOfAlgEquiv_apply (A : ValuationSubring K) (e : L ≃ₐ[K] L')
     (B : A.lyingOver L) :
     (lyingOverEquivOfAlgEquiv A e B : ValuationSubring L') = B.1.comap e.symm.toRingHom :=
   rfl
 
+/-- The inverse of `lyingOverEquivOfAlgEquiv` comaps the valuation subring along `e`. -/
 @[simp]
 theorem coe_lyingOverEquivOfAlgEquiv_symm_apply (A : ValuationSubring K) (e : L ≃ₐ[K] L')
     (B' : A.lyingOver L') :
@@ -221,12 +226,14 @@ noncomputable def extensionsEquivOfAlgEquiv (e : L ≃ₐ[K] L') :
     rw [hid]
     exact @comap_id L' _ w'.1
 
+/-- Applying `extensionsEquivOfAlgEquiv` comaps the valuative relation along `e.symm`. -/
 @[simp]
 theorem coe_extensionsEquivOfAlgEquiv_apply (e : L ≃ₐ[K] L') (w : extensions K L) :
     (extensionsEquivOfAlgEquiv e w : ValuativeRel L') =
       @ValuativeRel.comap L' L _ _ w.1 e.symm.toRingHom :=
   rfl
 
+/-- The inverse of `extensionsEquivOfAlgEquiv` comaps the valuative relation along `e`. -/
 @[simp]
 theorem coe_extensionsEquivOfAlgEquiv_symm_apply (e : L ≃ₐ[K] L') (w' : extensions K L') :
     ((extensionsEquivOfAlgEquiv e).symm w' : ValuativeRel L) =

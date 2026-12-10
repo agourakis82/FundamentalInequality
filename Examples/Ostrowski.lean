@@ -17,11 +17,13 @@ Worked checks exercising Stage 5 (`FundamentalInequality.Ostrowski.Finite`, `Inv
 `DoubleCoset`, `LocalDegree`, `Sum`, `IdealBridge`, and `Equality`):
 
 * Finiteness of `extensions K L`, `Nat.card (extensions K L) ≤ [L : K]`, Ostrowski's fundamental
-  inequality `∑ w, e(w) * f(w) ≤ [L : K]` (Kuhlmann, Theorem 7.49), and the normal-extension bound
+  inequality `∑ w, e(w) * f(w) ≤ [L : K]` (Kuhlmann, Theorem 7.49),
+  and the normal-extension bound
   `e * f * g ≤ [L : K]` (Corollary 7.50) for arbitrary-rank valuations.
 * Strict inequality in Ostrowski's sum on the Artin–Schreier defect family for every prime `p`:
   `∑ᶠ w, e(w) * f(w) = 1 < p = [L : K]`, reusing `Examples/ArtinSchreierDefect`.
-* Equality in Ostrowski's sum for `ℚ_[p](√p) / ℚ_[p]` (reusing `Examples/PadicSqrtP`) and for any
+* Equality in Ostrowski's sum for `ℚ_[p](√p) / ℚ_[p]` (reusing `Examples/PadicSqrtP`)
+  and for any
   finite separable extension over a field whose valuation ring is a DVR (such as `ℚ_[p]`).
 -/
 
@@ -46,7 +48,8 @@ example (K L : Type*) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] 
   ValuativeRel.ramificationIdx_mul_inertiaDeg_mul_natCard_le_finrank K L
 
 -- Strict inequality in Ostrowski's sum (defect extension): for every prime `p`, the
--- Artin–Schreier defect extension `Extension p / Hull p` has `∑ᶠ w, e(w) * f(w) = 1 < p = [L : K]`.
+-- Artin–Schreier defect extension `Extension p / Hull p` has
+-- `∑ᶠ w, e(w) * f(w) = 1 < p = [L : K]`.
 example (p : ℕ) [Fact p.Prime] :
     (∑ᶠ w : ValuativeRel.extensions (ArtinSchreierDefect.Hull p)
         (ArtinSchreierDefect.General.Extension p),

@@ -120,7 +120,8 @@ variable {K K' L M : Type*} [Field K] [Field K'] [Field L] [Field M]
   [ValuativeExtension K K'] [ValuativeExtension K' M] [ValuativeExtension K M]
   [ValuativeExtension K L] [ValuativeExtension L M]
 
-/-- In a diamond of valuative extensions `K → K' → M` and `K → L → M` where `K'/K` and `M/L` are
+/-- In a diamond of valuative extensions `K → K' → M` and `K → L → M`
+where `K'/K` and `M/L` are
 both immediate, `e(M/K') = e(L/K)`. -/
 theorem ramificationIdx_eq_of_isImmediate
     (hK' : IsImmediate K K') (hLM : IsImmediate L M) :
@@ -135,7 +136,8 @@ theorem ramificationIdx_eq_of_isImmediate
     _ = ramificationIdx K L * ramificationIdx L M := (ramificationIdx_mul_ramificationIdx).symm
     _ = ramificationIdx K L := by rw [heLM, mul_one]
 
-/-- In a diamond of valuative extensions `K → K' → M` and `K → L → M` where `K'/K` and `M/L` are
+/-- In a diamond of valuative extensions `K → K' → M` and `K → L → M`
+where `K'/K` and `M/L` are
 both immediate, `f(M/K') = f(L/K)`. -/
 theorem inertiaDeg_eq_of_isImmediate
     (hK' : IsImmediate K K') (hLM : IsImmediate L M) :
@@ -173,6 +175,7 @@ noncomputable def extensionInertiaDeg (w : extensions K L) : ℕ :=
   haveI : ValuativeExtension K L := w.2
   ValuativeExtension.inertiaDeg K L
 
+/-- Unfolding `extensionRamificationIdx` on a bundled extension recovers `ramificationIdx`. -/
 @[simp]
 theorem extensionRamificationIdx_mk (w : ValuativeRel L)
     (hw : letI := w; ValuativeExtension K L) :
@@ -180,6 +183,7 @@ theorem extensionRamificationIdx_mk (w : ValuativeRel L)
       (letI := w; haveI : ValuativeExtension K L := hw; ValuativeExtension.ramificationIdx K L) :=
   rfl
 
+/-- Unfolding `extensionInertiaDeg` on a bundled extension recovers `inertiaDeg`. -/
 @[simp]
 theorem extensionInertiaDeg_mk (w : ValuativeRel L)
     (hw : letI := w; ValuativeExtension K L) :
@@ -187,23 +191,27 @@ theorem extensionInertiaDeg_mk (w : ValuativeRel L)
       (letI := w; haveI : ValuativeExtension K L := hw; ValuativeExtension.inertiaDeg K L) :=
   rfl
 
+/-- The ramification index of a finite valuative extension is positive. -/
 theorem extensionRamificationIdx_pos [FiniteDimensional K L] (w : extensions K L) :
     0 < extensionRamificationIdx w := by
   let := w.1
   have : ValuativeExtension K L := w.2
   exact Nat.pos_of_ne_zero (ValuativeExtension.ramificationIdx_ne_zero (K := K) (L := L))
 
+/-- The inertia degree of a finite valuative extension is positive. -/
 theorem extensionInertiaDeg_pos [FiniteDimensional K L] (w : extensions K L) :
     0 < extensionInertiaDeg w := by
   let := w.1
   have : ValuativeExtension K L := w.2
   exact ValuativeExtension.inertiaDeg_pos (K := K) (L := L)
 
+/-- The product of the ramification index and the inertia degree is at least one. -/
 theorem one_le_extensionRamificationIdx_mul_extensionInertiaDeg [FiniteDimensional K L]
     (w : extensions K L) :
     1 ≤ extensionRamificationIdx w * extensionInertiaDeg w :=
   Nat.mul_pos (extensionRamificationIdx_pos w) (extensionInertiaDeg_pos w)
 
+/-- The product of the ramification index and the inertia degree is at most the field degree. -/
 theorem extensionRamificationIdx_mul_extensionInertiaDeg_le_finrank [FiniteDimensional K L]
     (w : extensions K L) :
     extensionRamificationIdx w * extensionInertiaDeg w ≤ Module.finrank K L := by

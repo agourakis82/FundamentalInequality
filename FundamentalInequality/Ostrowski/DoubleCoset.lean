@@ -14,16 +14,19 @@ public import Mathlib.GroupTheory.DoubleCoset
 # Double cosets and compositum degrees (Kuhlmann, Lemma 7.46)
 
 This file formalizes Kuhlmann's Lemma 7.46 (§7.9), which relates the degree `[L : K]` of a finite
-extension `L/K` to the degrees `[ι L ⊔ K' : K']` over an algebraic extension `K'/K`, indexed by the
+extension `L/K` to the degrees `[ι L ⊔ K' : K']` over an algebraic extension `K'/K`,
+indexed by the
 double cosets `Gal(K̃/K') \ Gal(K̃/K) / Gal(K̃/L)` inside `K̃ = AlgebraicClosure K`.
 
 ## Main results
 
 * `ValuativeRel.doubleCoset_mk_eq_iff_exists_fixing`,
   `ValuativeRel.doubleCoset_mk_eq_iff_exists_algEquiv` : **Kuhlmann, Lemma 7.46(a)** — two
-  automorphisms `ι₁, ι₂ ∈ Gal(K̃/K)` lie in the same double coset if and only if `ι₂ ∘ ι₁⁻¹` on
+  automorphisms `ι₁, ι₂ ∈ Gal(K̃/K)` lie in the same double coset if and only if
+  `ι₂ ∘ ι₁⁻¹` on
   `ι₁ L` extends to a `K'`-algebra isomorphism `ι₁ L ⊔ K' ≃ₐ[K'] ι₂ L ⊔ K'`.
-* `ValuativeRel.finrank_compositum_eq_of_doubleCoset_mk_eq` : the degree `[ι L ⊔ K' : K']` depends
+* `ValuativeRel.finrank_compositum_eq_of_doubleCoset_mk_eq` : the degree
+  `[ι L ⊔ K' : K']` depends
   only on the double coset of `ι`.
 * `ValuativeRel.fixingSubgroup_lift_separableClosure` : `Gal(K̃ / K_s) = Gal(K̃ / L)`.
 * `ValuativeRel.sum_finrank_compositum_of_isSeparable` : **Kuhlmann, Lemma 7.46(b)/(c)** for
@@ -53,8 +56,9 @@ variable {K : Type u} [Field K]
 
 local notation "K̃" => AlgebraicClosure K
 
-/-- **Kuhlmann, Lemma 7.46(a)** (group-action form): `ι₁, ι₂ ∈ Gal(K̃/K)` represent the same double
-coset in `Gal(K̃/K') \ Gal(K̃/K) / Gal(K̃/L)` if and only if there is `σ ∈ Gal(K̃/K')` agreeing with
+/-- **Kuhlmann, Lemma 7.46(a)** (group-action form): `ι₁, ι₂ ∈ Gal(K̃/K)` represent the
+same double coset in `Gal(K̃/K') \ Gal(K̃/K) / Gal(K̃/L)` if and only if there is
+`σ ∈ Gal(K̃/K')` agreeing with
 `ι₂ ∘ ι₁⁻¹` on `ι₁ L`, i.e., `ι₂ x = σ (ι₁ x)` for all `x ∈ L`. -/
 theorem doubleCoset_mk_eq_iff_exists_fixing (K' L : IntermediateField K K̃)
     (ι₁ ι₂ : K̃ ≃ₐ[K] K̃) :
@@ -68,19 +72,22 @@ theorem doubleCoset_mk_eq_iff_exists_fixing (K' L : IntermediateField K K̃)
     have hτx : τ x = x := (L.mem_fixingSubgroup_iff τ).mp hτ x hx
     simp [AlgEquiv.mul_apply, hτx]
   · rintro ⟨σ, hσ, h⟩
-    refine ⟨σ, hσ, ι₁⁻¹ * σ⁻¹ * ι₂, (L.mem_fixingSubgroup_iff _).mpr fun x hx ↦ ?_, ?_⟩
+    refine ⟨σ, hσ, ι₁⁻¹ * σ⁻¹ * ι₂,
+      (L.mem_fixingSubgroup_iff _).mpr fun x hx ↦ ?_, ?_⟩
     · simp only [AlgEquiv.mul_apply, AlgEquiv.aut_inv]
       rw [h x hx, AlgEquiv.symm_apply_apply, AlgEquiv.symm_apply_apply]
     · simp [mul_assoc]
 
-/-- **Kuhlmann, Lemma 7.46(a)** (isomorphism form): `ι₁, ι₂ ∈ Gal(K̃/K)` represent the same double
-coset in `Gal(K̃/K') \ Gal(K̃/K) / Gal(K̃/L)` if and only if `ι₂ ∘ ι₁⁻¹ : ι₁ L → ι₂ L` extends to a
+/-- **Kuhlmann, Lemma 7.46(a)** (isomorphism form): `ι₁, ι₂ ∈ Gal(K̃/K)` represent the
+same double coset in `Gal(K̃/K') \ Gal(K̃/K) / Gal(K̃/L)` if and only if
+`ι₂ ∘ ι₁⁻¹ : ι₁ L → ι₂ L` extends to a
 `K'`-algebra equivalence `ι₁ L ⊔ K' ≃ₐ[K'] ι₂ L ⊔ K'`. -/
 theorem doubleCoset_mk_eq_iff_exists_algEquiv (K' L : IntermediateField K K̃)
     (ι₁ ι₂ : K̃ ≃ₐ[K] K̃) :
     DoubleCoset.mk K'.fixingSubgroup L.fixingSubgroup ι₁ =
         DoubleCoset.mk K'.fixingSubgroup L.fixingSubgroup ι₂ ↔
-      ∃ φ : IntermediateField.extendScalars (le_sup_right : K' ≤ L.map ι₁.toAlgHom ⊔ K') ≃ₐ[K']
+      ∃ φ : IntermediateField.extendScalars (le_sup_right : K' ≤ L.map ι₁.toAlgHom ⊔ K')
+          ≃ₐ[K']
           IntermediateField.extendScalars (le_sup_right : K' ≤ L.map ι₂.toAlgHom ⊔ K'),
         ∀ x : L,
           (φ ⟨ι₁ x.1, (le_sup_left : L.map ι₁.toAlgHom ≤ L.map ι₁.toAlgHom ⊔ K')
@@ -105,7 +112,8 @@ theorem doubleCoset_mk_eq_iff_exists_algEquiv (K' L : IntermediateField K K̃)
           rwa [(K'.mem_fixingSubgroup_iff σ).mp hσ x hx]
         · intro hy
           exact ⟨y, hy, (K'.mem_fixingSubgroup_iff σ).mp hσ y hy⟩
-    let φ : IntermediateField.extendScalars (le_sup_right : K' ≤ L.map ι₁.toAlgHom ⊔ K') ≃ₐ[K']
+    let φ : IntermediateField.extendScalars (le_sup_right : K' ≤ L.map ι₁.toAlgHom ⊔ K')
+        ≃ₐ[K']
         IntermediateField.extendScalars (le_sup_right : K' ≤ L.map ι₂.toAlgHom ⊔ K') :=
       { toFun := fun z ↦ ⟨σ z.1, by
           change σ z.1 ∈ L.map ι₂.toAlgHom ⊔ K'
@@ -129,7 +137,8 @@ theorem doubleCoset_mk_eq_iff_exists_algEquiv (K' L : IntermediateField K K̃)
       AlgEquiv.ofBijective (ψ.liftNormal K̃) (Normal.toIsAlgebraic.algHom_bijective _)
     let σ : K̃ ≃ₐ[K] K̃ := (K'.fixingSubgroupEquiv.symm σ').1
     have hσ_mem : σ ∈ K'.fixingSubgroup := (K'.fixingSubgroupEquiv.symm σ').2
-    have hσ_apply (y : K̃) : σ y = σ' y := congrFun (K'.coe_fixingSubgroupEquiv_symm_apply σ') y
+    have hσ_apply (y : K̃) : σ y = σ' y :=
+      congrFun (K'.coe_fixingSubgroupEquiv_symm_apply σ') y
     refine ⟨σ, hσ_mem, fun x hx ↦ ?_⟩
     rw [hσ_apply]
     have hcomm := AlgHom.liftNormal_commutes ψ K̃
@@ -150,7 +159,8 @@ theorem finrank_compositum_eq_of_doubleCoset_mk_eq (K' L : IntermediateField K K
   obtain ⟨φ, -⟩ := (doubleCoset_mk_eq_iff_exists_algEquiv K' L ι₁ ι₂).mp h
   exact φ.toLinearEquiv.finrank_eq
 
-/-- The fixing subgroup in `Gal(K̃/K)` of the separable closure of `K` in `L` equals `Gal(K̃/L)`. -/
+/-- The fixing subgroup in `Gal(K̃/K)` of the separable closure of `K` in `L` equals
+`Gal(K̃/L)`. -/
 theorem fixingSubgroup_lift_separableClosure (L : IntermediateField K K̃) :
     (IntermediateField.lift (separableClosure K L)).fixingSubgroup = L.fixingSubgroup := by
   let Ks := IntermediateField.lift (separableClosure K L)
@@ -177,7 +187,8 @@ theorem fixingSubgroup_lift_separableClosure (L : IntermediateField K K̃) :
     rw [IntermediateField.mem_fixingSubgroup_iff] at hτ ⊢
     exact fun x hx ↦ hτ x (IntermediateField.lift_le _ hx)
 
-/-- If `y ∈ E` is a root of `minpoly F x` in a normal extension `E/F`, then some `σ : E ≃ₐ[F] E`
+/-- If `y ∈ E` is a root of `minpoly F x` in a normal extension `E/F`, then some
+`σ : E ≃ₐ[F] E`
 maps `x` to `y`. -/
 private theorem exists_algEquiv_apply_eq_of_aeval_minpoly {F E : Type*} [Field F] [Field E]
     [Algebra F E] [Normal F E] {x y : E} (hy : Polynomial.aeval y (minpoly F x) = 0) :
@@ -208,13 +219,15 @@ private theorem exists_algEquiv_apply_eq_of_aeval_minpoly {F E : Type*} [Field F
   let σ : E ≃ₐ[F] E :=
     AlgEquiv.ofBijective (ψ.liftNormal E) (Normal.toIsAlgebraic.algHom_bijective _)
   refine ⟨σ, ?_⟩
-  have hcomm : ψ.liftNormal E (pb₁.gen : E) = ψ pb₁.gen := AlgHom.liftNormal_commutes ψ E pb₁.gen
+  have hcomm : ψ.liftNormal E (pb₁.gen : E) = ψ pb₁.gen :=
+    AlgHom.liftNormal_commutes ψ E pb₁.gen
   have hgen_val : (pb₁.gen : E) = x := by
     simp [pb₁, IntermediateField.adjoin.powerBasis_gen]
   rw [hgen_val] at hcomm
   exact hcomm.trans he_gen
 
-/-- If `y ∈ K̃` is a root of `minpoly K' x`, then some `σ ∈ K'.fixingSubgroup` maps `x` to `y`. -/
+/-- If `y ∈ K̃` is a root of `minpoly K' x`, then some `σ ∈ K'.fixingSubgroup` maps `x`
+to `y`. -/
 private theorem exists_fixing_apply_eq_of_aeval_minpoly (K' : IntermediateField K K̃)
     {x y : K̃} (hy : Polynomial.aeval y (minpoly K' x) = 0) :
     ∃ σ ∈ K'.fixingSubgroup, σ x = y := by
@@ -245,9 +258,11 @@ theorem sum_finrank_compositum_of_isSeparable (K' E : IntermediateField K K̃)
     ∃ _ : Finite (DoubleCoset.Quotient
         (K'.fixingSubgroup : Set (K̃ ≃ₐ[K] K̃)) (E.fixingSubgroup : Set (K̃ ≃ₐ[K] K̃))),
       ∀ [Fintype (DoubleCoset.Quotient
-        (K'.fixingSubgroup : Set (K̃ ≃ₐ[K] K̃)) (E.fixingSubgroup : Set (K̃ ≃ₐ[K] K̃)))],
+        (K'.fixingSubgroup : Set (K̃ ≃ₐ[K] K̃))
+          (E.fixingSubgroup : Set (K̃ ≃ₐ[K] K̃)))],
         ∑ q : DoubleCoset.Quotient
-            (K'.fixingSubgroup : Set (K̃ ≃ₐ[K] K̃)) (E.fixingSubgroup : Set (K̃ ≃ₐ[K] K̃)),
+            (K'.fixingSubgroup : Set (K̃ ≃ₐ[K] K̃))
+              (E.fixingSubgroup : Set (K̃ ≃ₐ[K] K̃)),
           Module.finrank K'
             (IntermediateField.extendScalars
               (le_sup_right : K' ≤ E.map q.out.toAlgHom ⊔ K')) =
@@ -261,7 +276,8 @@ theorem sum_finrank_compositum_of_isSeparable (K' E : IntermediateField K K̃)
       rintro _ rfl
       exact b.2
     · intro x hx
-      have hx' : (⟨x, hx⟩ : E) ∈ IntermediateField.adjoin K ({b} : Set E) := hb.symm ▸ trivial
+      have hx' : (⟨x, hx⟩ : E) ∈ IntermediateField.adjoin K ({b} : Set E) :=
+        hb.symm ▸ trivial
       have hmap : IntermediateField.adjoin K ({b₀} : Set K̃) =
           (IntermediateField.adjoin K ({b} : Set E)).map E.val := by
         rw [IntermediateField.adjoin_map, Set.image_singleton]
@@ -429,7 +445,8 @@ double coset space `Gal(K̃/K') \ Gal(K̃/K) / Gal(K̃/L)` is finite (Kuhlmann, 
 instance instFiniteDoubleCosetFixingSubgroup (K' L : IntermediateField K K̃)
     [FiniteDimensional K L] :
     Finite (DoubleCoset.Quotient
-      (K'.fixingSubgroup : Set (K̃ ≃ₐ[K] K̃)) (L.fixingSubgroup : Set (K̃ ≃ₐ[K] K̃))) := by
+      (K'.fixingSubgroup : Set (K̃ ≃ₐ[K] K̃))
+        (L.fixingSubgroup : Set (K̃ ≃ₐ[K] K̃))) := by
   let Ks := IntermediateField.lift (separableClosure K L)
   have hKs_le : Ks ≤ L := IntermediateField.lift_le _
   have : FiniteDimensional K Ks :=
