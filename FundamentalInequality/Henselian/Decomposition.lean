@@ -11,7 +11,8 @@ public import FundamentalInequality.Conjugacy
 # Decomposition-group criterion for uniqueness of valuation extensions
 
 For a normal algebraic field extension `L/K` (of arbitrary degree), the Galois group
-`L ≃ₐ[K] L` acts transitively on the valuation subrings of `L` lying over a valuation subring `A`
+`L ≃ₐ[K] L` acts transitively on the valuation subrings of `L` lying over a
+valuation subring `A`
 of `K`, and equivalently on `ValuativeRel.extensions K L` (Kuhlmann, Theorem 6.52). Since the
 stabilizer of an extension is its decomposition subgroup `G^d(L/K, v)` (Kuhlmann, §7.1, (7.1) and
 Remark 7.1), the extension is unique if and only if the decomposition subgroup of some (equivalently
@@ -165,7 +166,8 @@ if every extension is invariant under all `K`-automorphisms of `L`
 Remark 7.1). -/
 theorem subsingleton_extensions_iff_forall_mem_comap_eq :
     Subsingleton (extensions K L) ↔
-      ∀ w ∈ extensions K L, ∀ σ : L ≃ₐ[K] L, @ValuativeRel.comap L L _ _ w (σ : L →+* L) = w := by
+      ∀ w ∈ extensions K L, ∀ σ : L ≃ₐ[K] L,
+        @ValuativeRel.comap L L _ _ w (σ : L →+* L) = w := by
   rw [subsingleton_extensions_iff_forall_decompositionSubgroup_eq_top]
   refine forall₂_congr fun w _ ↦ ?_
   let := w

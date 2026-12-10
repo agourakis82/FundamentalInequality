@@ -31,7 +31,8 @@ admits a unique extension to every algebraic field extension of `K`, while
 * `IsHenselian K → HasUniqueExtensions K` (Kuhlmann, Theorem 9.1, Nagata's argument): for a finite
   Galois extension `L/K` with two distinct valuation subrings lying over `A`, Chinese Remainder on
   `integralClosure A L` and multiplication over the decomposition subgroup produce an integral
-  element `b ∉ K` whose minimal polynomial over `A` reduces to `(X - 1) * X^k` modulo `B₁`, yielding
+  element `b ∉ K` whose minimal polynomial over `A` reduces to `(X - 1) * X^k`
+  modulo `B₁`, yielding
   a root in `A` by Hensel's Lemma and contradicting irreducibility.
 
 ## Main definitions
@@ -100,7 +101,8 @@ theorem subsingleton_lyingOver_of_algHom {K L E : Type*} [Field K] [Field L] [Fi
   have hmem₂ : C₂ ∈ A.lyingOver E := by
     rw [mem_lyingOver, ← φ.comp_algebraMap, ← comap_comap, hC₂]
     exact B₂.2
-  have hC : C₁ = C₂ := congrArg Subtype.val (Subsingleton.elim (⟨C₁, hmem₁⟩ : A.lyingOver E)
+  have hC : C₁ = C₂ :=
+    congrArg Subtype.val (Subsingleton.elim (⟨C₁, hmem₁⟩ : A.lyingOver E)
     ⟨C₂, hmem₂⟩)
   rw [← hC₁, ← hC₂, hC]
 
@@ -340,7 +342,8 @@ private theorem henselianLocalRing_of_ringEquiv {R S : Type*} [CommRing R] [Comm
         exact eval_map_apply (f := e.symm.toRingHom) (p := f.derivative) (x := a₀)
       rw [h1]
       exact hderiv.map e.symm.toRingHom
-    obtain ⟨b, hb_root, hb_sub⟩ := HenselianLocalRing.is_henselian g hg (e.symm a₀) hga₀ hgderiv
+    obtain ⟨b, hb_root, hb_sub⟩ :=
+      HenselianLocalRing.is_henselian g hg (e.symm a₀) hga₀ hgderiv
     refine ⟨e b, ?_, ?_⟩
     · rw [Polynomial.IsRoot.def] at hb_root ⊢
       have h1 : e.symm (f.eval (e b)) = 0 := by
@@ -442,7 +445,8 @@ theorem ValuationSubring.henselianLocalRing_of_subsingleton_lyingOver_algebraicC
         ((fun r ↦ algebraMap K Kbar a₀.1 - r) ∘ Subtype.val)).prod = _
       rw [← Multiset.map_map, Multiset.attach_map_val]
     have hfa₀B : fB.eval (iAB a₀) ∈ IsLocalRing.maximalIdeal B := by
-      have : fB.eval (iAB a₀) = iAB (f.eval a₀) := eval_map_apply (f := iAB) (p := f) (x := a₀)
+      have : fB.eval (iAB a₀) = iAB (f.eval a₀) :=
+        eval_map_apply (f := iAB) (p := f) (x := a₀)
       rw [this, hiAB_max]
       exact ha₀
     rw [heval_prod] at hfa₀B
@@ -504,7 +508,8 @@ theorem ValuationSubring.henselianLocalRing_of_subsingleton_lyingOver_algebraicC
         rw [this]
         exact (IsLocalRing.maximalIdeal B).sub_mem hsub_max hσ_sub_max
       have heqB : rB = σrB :=
-        IsLocalRing.eq_of_eval_eq_zero_of_not_isUnit_sub hr_root_B hσ_root_B hnot_unit hr_deriv_unit
+        IsLocalRing.eq_of_eval_eq_zero_of_not_isUnit_sub hr_root_B hσ_root_B
+          hnot_unit hr_deriv_unit
       exact (congrArg Subtype.val heqB).symm
     have hr_sep : IsSeparable K r := by
       refine isSeparable_of_aeval_derivative_ne_zero (f := fK) (hf.map _).ne_zero ?_ ?_
@@ -631,7 +636,8 @@ theorem ValuationSubring.subsingleton_lyingOver_of_henselianLocalRing
     have hm_ne : idealOfLyingOver B₁ ≠ idealOfLyingOver B :=
       fun heq ↦ hBne (idealOfLyingOver_injective A heq).symm
     exact (isMaximal_idealOfLyingOver B₁).coprime_of_ne (isMaximal_idealOfLyingOver B) hm_ne
-  have h1mem : (1 : R) ∈ idealOfLyingOver B₁ ⊔ S.inf idealOfLyingOver := hcop ▸ Submodule.mem_top
+  have h1mem : (1 : R) ∈ idealOfLyingOver B₁ ⊔ S.inf idealOfLyingOver :=
+    hcop ▸ Submodule.mem_top
   obtain ⟨x, hx, y, hy, hxy⟩ := Submodule.mem_sup.mp h1mem
   let a : L := y.1
   have ha_int : IsIntegral A a := (mem_integralClosure_iff _ _).mp y.2
@@ -672,7 +678,8 @@ theorem ValuationSubring.subsingleton_lyingOver_of_henselianLocalRing
     rw [← sub_eq_zero, ← map_one (IsLocalRing.residue B₁.1), ← map_sub,
       IsLocalRing.residue_eq_zero_iff, ← coe_mem_nonunits_iff]
     have hσB₁ : (σ : L ≃ₐ[K] L) • B₁.1 = B₁.1 := MulAction.mem_stabilizer_iff.mp σ.2
-    have hcoe : (((⟨(σ : L ≃ₐ[K] L) a, hmemB₁ (hσa_int σ)⟩ : B₁.1) - 1 : B₁.1) : L) =
+    have hcoe :
+        (((⟨(σ : L ≃ₐ[K] L) a, hmemB₁ (hσa_int σ)⟩ : B₁.1) - 1 : B₁.1) : L) =
         -((σ : L ≃ₐ[K] L) (1 - a)) := by
       simp [map_sub]
     rw [hcoe]
@@ -682,8 +689,10 @@ theorem ValuationSubring.subsingleton_lyingOver_of_henselianLocalRing
   have hres_τb (τ : L ≃ₐ[K] L) (hτ : τ ∉ D) :
       IsLocalRing.residue B₁.1
         ⟨τ b, hmemB₁ (hb_int.map ((τ : L →ₐ[K] L).restrictScalars A))⟩ = 0 := by
-    have hτb_prod : (⟨τ b, hmemB₁ (hb_int.map ((τ : L →ₐ[K] L).restrictScalars A))⟩ : B₁.1) =
-        ∏ σ : D, (⟨(τ * (σ : L ≃ₐ[K] L)) a, hmemB₁ (hσa_int (τ * σ))⟩ : B₁.1) := by
+    have hτb_prod :
+        (⟨τ b, hmemB₁ (hb_int.map ((τ : L →ₐ[K] L).restrictScalars A))⟩ : B₁.1) =
+          ∏ σ : D,
+            (⟨(τ * (σ : L ≃ₐ[K] L)) a, hmemB₁ (hσa_int (τ * σ))⟩ : B₁.1) := by
       apply Subtype.ext
       change τ b = B₁.1.subtype _
       rw [map_prod]
@@ -732,7 +741,8 @@ theorem ValuationSubring.subsingleton_lyingOver_of_henselianLocalRing
     obtain ⟨τ, rfl⟩ := hroot_conj r hr
     exact hmemB₁ (hb_int.map ((τ : L →ₐ[K] L).restrictScalars A))
   have hfB_prod :
-      f.map iAB = (fL.roots.attach.map fun r ↦ X - C (⟨r.1, hroot_mem r.1 r.2⟩ : B₁.1)).prod := by
+      f.map iAB =
+        (fL.roots.attach.map fun r ↦ X - C (⟨r.1, hroot_mem r.1 r.2⟩ : B₁.1)).prod := by
     apply Polynomial.map_injective B₁.1.subtype Subtype.val_injective
     rw [hfB_mapL, Polynomial.map_multiset_prod, Multiset.map_map]
     conv_lhs => rw [hfL_splits.eq_prod_roots_of_monic hfL_monic]
@@ -760,7 +770,8 @@ theorem ValuationSubring.subsingleton_lyingOver_of_henselianLocalRing
             if r.1 = b then X - 1 else X := by
         rw [Polynomial.map_sub, map_X, map_C]
         split_ifs with hrb
-        · have : (⟨r.1, hroot_mem r.1 r.2⟩ : B₁.1) = ⟨b, hmemB₁ hb_int⟩ := Subtype.ext hrb
+        · have : (⟨r.1, hroot_mem r.1 r.2⟩ : B₁.1) = ⟨b, hmemB₁ hb_int⟩ :=
+            Subtype.ext hrb
           rw [this, hres_b, map_one]
         · obtain ⟨τ, hτr⟩ := hroot_conj r.1 r.2
           have hτnotD : τ ∉ D := fun hτD ↦ hrb (hτr ▸ hb_fixed ⟨τ, hτD⟩)
@@ -833,7 +844,8 @@ theorem ValuationSubring.subsingleton_lyingOver_of_henselianLocalRing
   have h01 : (1 : IsLocalRing.ResidueField B₁.1) = 0 := by
     rw [← hres_b]
     have hsub : (⟨b, hmemB₁ hb_int⟩ : B₁.1) =
-        ⟨τ b, hmemB₁ (hb_int.map ((τ : L →ₐ[K] L).restrictScalars A))⟩ := Subtype.ext hτb_eq.symm
+        ⟨τ b, hmemB₁ (hb_int.map ((τ : L →ₐ[K] L).restrictScalars A))⟩ :=
+          Subtype.ext hτb_eq.symm
     rw [hsub]
     exact hres_τb τ hτnotD
   exact one_ne_zero h01
