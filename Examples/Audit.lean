@@ -44,7 +44,11 @@ public import FundamentalInequality.Ramification.Absolute
 public import FundamentalInequality.Ramification.AbsoluteProps
 public import FundamentalInequality.Ramification.AbsoluteImmediate
 public import FundamentalInequality.Ramification.AbsoluteIntersectionHelpers
+public import FundamentalInequality.Ramification.AbsoluteIntersectionInertiaBasic
 public import FundamentalInequality.Ramification.AbsoluteIntersectionInertia
+public import FundamentalInequality.Ramification.AbsoluteIntersectionRamificationResidue
+public import FundamentalInequality.Ramification.AbsoluteIntersectionRamificationDegree
+public import FundamentalInequality.Ramification.AbsoluteIntersectionRamificationPGroup
 public import FundamentalInequality.Ramification.AbsoluteIntersectionRamification
 public import FundamentalInequality.Henselian.DecompositionField
 public import FundamentalInequality.Henselian.DecompositionFieldProps
@@ -914,17 +918,27 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms ValuativeRel.finrank_sup_eq_finrank_inf_of_isGalois
 #print axioms ValuativeRel.decompositionField_eq_bot_of_isHenselian
 
--- Stage 7B: Ramification/AbsoluteIntersectionInertia (Lemma 7.32(a))
+-- Stage 7B: Ramification/AbsoluteIntersectionInertiaBasic (Lemma 7.32(a))
 #print axioms ValuativeExtension.mapValueGroupWithZero_inf_absoluteInertiaField_surjective
 #print axioms ValuativeExtension.isSeparable_residueField_inf_absoluteInertiaField
-#print axioms ValuativeExtension.isPurelyInseparable_residueField_over_inf_absoluteInertiaField_of_finiteDimensional
+
+-- Stage 7B: Ramification/AbsoluteIntersectionInertia (Lemma 7.32(a))
+open ValuativeExtension in
+#print axioms isPurelyInseparable_residueField_over_inf_absoluteInertiaField_of_finiteDimensional
 #print axioms ValuativeExtension.isPurelyInseparable_residueField_over_inf_absoluteInertiaField
-#print axioms ValuativeExtension.fieldRange_residueField_inf_absoluteInertiaField_eq_separableClosure
+open ValuativeExtension in
+#print axioms fieldRange_residueField_inf_absoluteInertiaField_eq_separableClosure
 #print axioms ValuativeExtension.finrank_inf_absoluteInertiaField_eq_finSepDegree
 
--- Stage 7B: Ramification/AbsoluteIntersectionRamification (Lemma 7.32(b))
+-- Stage 7B: Ramification/AbsoluteIntersectionRamificationResidue (Lemma 7.32(b))
 #print axioms ValuativeExtension.residueField_inf_absoluteRamificationField_surjective
 #print axioms ValuativeExtension.residueFieldInfAbsoluteInertiaEquivRamification
-#print axioms ValuativeExtension.isPGroup_valueGroupQuotient_over_inf_absoluteRamificationField_of_finiteDimensional
-#print axioms ValuativeExtension.valueGroupSubgroup_inf_absoluteRamificationField_eq_pPrimeDivisibleClosure
+
+-- Stage 7B: Ramification/AbsoluteIntersectionRamificationPGroup (Lemma 7.32(b))
+open ValuativeExtension in
+#print axioms isPGroup_valueGroupQuotient_over_inf_absoluteRamificationField_of_finiteDimensional
+
+-- Stage 7B: Ramification/AbsoluteIntersectionRamification (Lemma 7.32(b))
+open ValuativeExtension in
+#print axioms valueGroupSubgroup_inf_absoluteRamificationField_eq_pPrimeDivisibleClosure
 #print axioms ValuativeExtension.finrank_inf_absoluteRamificationField_over_inertia_eq

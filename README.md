@@ -153,9 +153,9 @@ Lemma 7.26; and `Examples/RamificationField.lean` instantiates every landed §7.
 field. Stage 7B §7.7 (absolute ramification theory) is complete: `Absolute.lean` defines the
 absolute inertia and ramification fields `K^i`, `K^r` of a henselian field and proves Theorem 7.27,
 `AbsoluteProps.lean` proves Lemmas 7.28, 7.29 and 7.31, `AbsoluteImmediate.lean` proves Lemma 7.30,
-and `AbsoluteIntersectionHelpers.lean`, `AbsoluteIntersectionInertia.lean`, and
-`AbsoluteIntersectionRamification.lean` prove Lemma 7.32(a)–(b) (in full arbitrary algebraic
-generality, plus the finite degree formulas); `Examples/RamificationField.lean` also instantiates
+and `AbsoluteIntersectionHelpers.lean`, `AbsoluteIntersectionInertia{Basic,}.lean`, and
+`AbsoluteIntersectionRamification{Residue,Degree,PGroup,}.lean` prove Lemma 7.32(a)–(b) (in full
+arbitrary algebraic generality, plus the finite degree formulas); `Examples/RamificationField.lean` also instantiates
 every §7.7 result. The remaining roadmap covers Stage 6B and tame extensions (Stage 8).
 For local fields the new equality overlaps with
 `TauCeti.ramificationIndex_mul_inertiaDegree`; Tau Ceti is neither imported nor

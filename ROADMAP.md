@@ -528,8 +528,10 @@ stated):
     **Lemma 7.31** (`(L/K)^i = L ∩ K^i`, `(L/K)^r = L ∩ K^r` for normal `L`).
   - `AbsoluteImmediate.lean`: **Lemma 7.30** (`L^i = L.K^i`, `L^r = L.K^r` for immediate
     extensions of henselian fields).
-  - `AbsoluteIntersectionHelpers.lean`, `AbsoluteIntersectionInertia.lean`, and
-    `AbsoluteIntersectionRamification.lean`: **Lemma 7.32(a)–(b)** for arbitrary algebraic `L/K`
+  - `AbsoluteIntersectionHelpers.lean`, `AbsoluteIntersectionInertiaBasic.lean`,
+    `AbsoluteIntersectionInertia.lean`, `AbsoluteIntersectionRamificationResidue.lean`,
+    `AbsoluteIntersectionRamificationDegree.lean`, `AbsoluteIntersectionRamificationPGroup.lean`,
+    and `AbsoluteIntersectionRamification.lean`: **Lemma 7.32(a)–(b)** for arbitrary algebraic `L/K`
     (`mapValueGroupWithZero_inf_absoluteInertiaField_surjective`,
     `isSeparable_residueField_inf_absoluteInertiaField`,
     `isPurelyInseparable_residueField_over_inf_absoluteInertiaField`,
