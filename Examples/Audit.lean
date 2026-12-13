@@ -87,6 +87,7 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 @[expose] public section
 
 #print axioms ValuativeExtension.ramificationIdx_mul_inertiaDeg_le_finrank
+#print axioms ValuativeExtension.isMulTorsion_valueGroupQuotient
 #print axioms ValuativeExtension.fundamental_inequality
 #print axioms ValuativeExtension.ramificationIdx_mul_ramificationIdx
 #print axioms ValuativeExtension.inertiaDeg_mul_inertiaDeg
