@@ -268,8 +268,8 @@ private theorem defect_eq_finrank_div_of_subsingleton_of_algEquiv {X : Type u} {
 
 /-- Helper for **Kuhlmann, Lemma 11.21** in literal `defect` form: for a finite normal intermediate
 field `L` of `K̃ / K`, `v : extensions K L`, and an intermediate field `X` of `L / K` with
-`Z ≤ X ≤ V` and `X / Z` normal, the defect `defect L v` equals `defect L_X v_X` for any embedding
-`e : L ≃ₐ[X] L_X` into `AlgebraicClosure X`. -/
+`Z ≤ X ≤ V` and `X / Z` normal, `defect L v = defect L_X v_X` for any `e : L ≃ₐ[X] L_X` into
+`AlgebraicClosure X`. -/
 private theorem defect_eq_defect_of_decompositionField_le_of_le_ramificationField
     (L : IntermediateField K K̃) [FiniteDimensional K L] [Normal K L] (v : extensions K L)
     (X : IntermediateField K L)
