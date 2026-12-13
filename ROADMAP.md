@@ -414,6 +414,26 @@ intermediate fields of `AlgebraicClosure K / K`):
     `galEquivResidueGal_of_charZero_of_isHenselian` for normal algebraic `L/K` with `vL = vK`,
     `absoluteGalEquivResidueGal_of_charZero_of_divisible_of_isHenselian`, stated with
     `AlgebraicClosure` automorphisms, which equal the absolute Galois groups in characteristic 0).
+- **Stage 6D (landed, partial):**
+  - `FundamentalInequality/Defect/DefectTowerGeneral.lean` (**Kuhlmann, Lemma 11.4**, general
+    case, and **Corollary 11.14**): `ValuativeRel.localDegree_tower`, `localDegree_pos_tower_iff`,
+    `defect_tower` (`d(L|K) = d(L|E) * d(E|K)` for `K ≤ E ≤ L ≤ K̃`, no unique-extension or
+    henselian hypothesis; `L` over `E` is moved into `AlgebraicClosure E` by an explicit
+    `E`-algebra equivalence), `defect_eq_one_tower_iff`, `defect_eq_one_of_le`, and
+    `exists_algEquiv_intermediateField_extensions` (such a transport always exists).
+  - `FundamentalInequality/Defect/HenselizationFinite.lean` (the part of **Lemma 24.37** used
+    in Lemma 11.11): `ValuativeRel.exists_finiteDimensional_le_and_le_sup`,
+    `exists_finiteDimensional_normal_le_and_le_sup`,
+    `exists_finiteDimensional_normal_le_and_le_sup_henselization`,
+    `exists_finiteDimensional_normal_le_sup_henselization`,
+    `exists_finiteDimensional_le_sup_henselization` (every finite `E'|K^h` inside `K̃` lies in
+    `E.K^h` for a finite, optionally normal, `E|K`).
+- **Remaining after Stage 6D (gaps):**
+  - Lemma 11.11 / Theorem 11.12 (`IsDefectless K ↔ IsDefectless K^h`), converse of Lemma 11.9(a),
+    Lemma 11.9(b): drafted (unfinished file with 5 errors on branch `stage6d-wip-11-11`), not
+    landed; the agy run stopped on the Gemini 5-hour quota.
+  - Lemma 11.5 (vector-space defect): out of scope.
+  - 6B deviations: h-finite Lemma 11.17, infinite Cor 11.18, approximation part of Cor 11.19.
 - **Remaining after Stage 6C (gaps):**
   - General Lemma 11.4: an agy attempt was stopped unfinished; it still needs transport of
     `henselization` across `AlgebraicClosure E ≃ₐ[E] AlgebraicClosure K`.
