@@ -5,6 +5,7 @@ Authors: Alessandro Linzi
 -/
 module
 
+import FundamentalInequality.Defect.ResidueCharZero
 import FundamentalInequality.Ramification.AbsoluteImmediate
 import FundamentalInequality.Ramification.AbsoluteIntersectionRamification
 import FundamentalInequality.Ramification.Characters
@@ -297,3 +298,51 @@ example (K : Type*) [Field K] [ValuativeRel K] [ValuativeRel.IsHenselian K]
           (inf_le_inf_left L
             (ValuativeRel.absoluteInertiaField_le_absoluteRamificationField K))) = e₀ :=
   ValuativeExtension.finrank_inf_absoluteRamificationField_over_inertia_eq L he hcop
+
+-- Stage 6B (Kuhlmann, Lemma 11.17): Lemma of Ostrowski (henselian Type-level and general defect
+-- forms, plus integrality of the defect).
+example (K L : Type*) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
+    [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L] [ValuativeRel.IsHenselian K] :
+    ∃ n : ℕ, Module.finrank K L =
+      ringExpChar 𝓀[K] ^ n * ValuativeExtension.ramificationIdx K L *
+        ValuativeExtension.inertiaDeg K L :=
+  ValuativeExtension.exists_finrank_eq_pow_mul_of_isHenselian
+
+example (K : Type*) [Field K] [ValuativeRel K]
+    (L : IntermediateField K (AlgebraicClosure K)) [FiniteDimensional K L]
+    (v : ValuativeRel.extensions K L) :
+    (∃ n : ℕ, ValuativeRel.defect L v = (ringExpChar 𝓀[K] : ℚ) ^ n) ∧
+      (∃ d : ℕ, ValuativeRel.defect L v = d) :=
+  ⟨ValuativeRel.exists_defect_eq_pow L v, ValuativeRel.exists_defect_eq_natCast L v⟩
+
+-- Stage 6B (Kuhlmann, Corollaries 11.18–11.20).
+example (K L : Type*) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [Normal K L]
+    [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L] :
+    ∃ n : ℕ, Module.finrank K L =
+      ringExpChar 𝓀[K] ^ n * ValuativeExtension.ramificationIdx K L *
+        ValuativeExtension.inertiaDeg K L * Nat.card (ValuativeRel.extensions K L) :=
+  ValuativeExtension.exists_finrank_eq_pow_mul_natCard_of_normal
+
+example (K L : Type*) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
+    [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L] [ValuativeRel.IsHenselian K]
+    (himm : ValuativeExtension.IsImmediate K L) :
+    ∃ n : ℕ, Module.finrank K L = ringExpChar 𝓀[K] ^ n :=
+  ValuativeExtension.exists_finrank_eq_pow_of_isImmediate_of_isHenselian himm
+
+example (K L : Type*) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [Normal K L]
+    [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L]
+    (hp : (Module.finrank K L).Prime) (hni : ¬ ValuativeExtension.IsImmediate K L) :
+    ValuativeRel.IsDefectlessIn K L ∧ Subsingleton (ValuativeRel.extensions K L) :=
+  ValuativeRel.isDefectlessIn_and_subsingleton_of_prime_finrank_of_not_isImmediate_of_normal hp hni
+
+-- Stage 6B (Kuhlmann, Theorem 11.23): residue characteristic zero implies defectless.
+example (K : Type*) [Field K] [ValuativeRel K] [CharZero 𝓀[K]] :
+    ValuativeRel.IsDefectless K :=
+  ValuativeRel.IsDefectless.of_charZero_residueField K
+
+example (K L : Type*) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
+    [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L] [ValuativeRel.IsHenselian K]
+    [CharZero 𝓀[K]] :
+    ValuativeExtension.ramificationIdx K L * ValuativeExtension.inertiaDeg K L =
+      Module.finrank K L :=
+  ValuativeExtension.ramificationIdx_mul_inertiaDeg_eq_finrank_of_charZero_of_isHenselian

@@ -20,6 +20,9 @@ public import FundamentalInequality.Ostrowski.Equality
 public import FundamentalInequality.Defect.Basic
 public import FundamentalInequality.Defect.Defectless
 public import FundamentalInequality.Defect.Tower
+public import FundamentalInequality.Defect.OstrowskiLemma
+public import FundamentalInequality.Defect.OstrowskiLemmaGeneral
+public import FundamentalInequality.Defect.ResidueCharZero
 public import FundamentalInequality.Ramification.ResidueNormal
 public import FundamentalInequality.Ramification.Inertia
 public import FundamentalInequality.Ramification.RamificationGroup
@@ -942,3 +945,24 @@ open ValuativeExtension in
 open ValuativeExtension in
 #print axioms valueGroupSubgroup_inf_absoluteRamificationField_eq_pPrimeDivisibleClosure
 #print axioms ValuativeExtension.finrank_inf_absoluteRamificationField_over_inertia_eq
+
+-- Stage 6B: Defect/OstrowskiLemma (Lemma 11.17, henselian core)
+#print axioms ValuativeExtension.ringExpChar_residueField_eq
+#print axioms ValuativeExtension.exists_finrank_eq_pow_mul_of_isHenselian_of_normal
+#print axioms ValuativeExtension.exists_finrank_eq_pow_mul_of_isHenselian
+
+-- Stage 6B: Defect/OstrowskiLemmaGeneral (Lemma 11.17 defect form, Corollaries 11.18–11.20)
+#print axioms ValuativeRel.exists_localDegree_eq_pow_mul
+#print axioms ValuativeRel.exists_defect_eq_pow
+#print axioms ValuativeRel.exists_defect_eq_natCast
+#print axioms ValuativeExtension.exists_finrank_eq_pow_mul_natCard_of_normal
+#print axioms ValuativeExtension.exists_finrank_eq_pow_of_isImmediate_of_isHenselian
+#print axioms ValuativeRel.isDefectlessIn_of_prime_finrank_of_not_isImmediate_of_isHenselian
+#print axioms ValuativeRel.isDefectlessIn_and_subsingleton_of_prime_finrank_of_not_isImmediate_of_normal
+
+-- Stage 6B: Defect/ResidueCharZero (Theorem 11.23)
+#print axioms ValuativeRel.defect_eq_one_of_charZero_residueField
+#print axioms ValuativeRel.IsDefectless.of_charZero_residueField
+#print axioms ValuativeRel.isDefectlessIn_of_charZero_residueField
+#print axioms ValuativeExtension.ramificationIdx_mul_inertiaDeg_eq_finrank_of_charZero_of_isHenselian
+#print axioms ValuativeExtension.ramificationIdx_mul_inertiaDeg_mul_natCard_eq_finrank_of_charZero_of_normal

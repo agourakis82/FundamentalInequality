@@ -42,7 +42,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 3 | Defectless equality `e f = [L:K]` over complete discretely valued fields | done (equality) | L |
 | 4 | Henselian valued fields: uniqueness of extension, henselization (Kuhlmann §7.8, Ch. 9) | done (4A–4D) | XL |
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
-| 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A done; 6B planned | L–XL |
+| 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A done; 6B core done (11.17–11.20, 11.23) | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
 | 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | planned | XL |
 | 9 | Upstreaming to Mathlib | planned, runs alongside 2–8 | — |
@@ -326,7 +326,7 @@ ideal-theoretic API for the DVR equality case:
   Theorem 7.49 and remain optional; arbitrary-rank weak approximation (the alternative route
   without henselizations) is likewise not needed. Stage 6 (defect) is next.
 
-## Stage 6: the defect (6A done; 6B planned)
+## Stage 6: the defect (6A done; 6B core done)
 
 Stage 6A is complete for valuations of arbitrary rank, in all characteristics, and in full universe
 generality (`IsDefectlessIn` and `IsDefectless` for `K : Type u`, `L : Type v`; `defect` for
@@ -368,12 +368,33 @@ intermediate fields of `AlgebraicClosure K / K`):
   Artin–Schreier defect family for every prime `p`, and `IsDefectlessIn`, `IsDefectless`, `d = 1`
   on `ℚ_[p](√p)` / `ℚ_[p]`, plus separable DVR tower transitivity.
 
-- **Deferred to Stage 6B (now unblocked w.r.t. the ramification field by Stage 7B §7.5).**
-  - Lemma 11.17 (Lemma of Ostrowski: `d(L/K, v) ∈ ℕ` is a power of the characteristic exponent of
-    the residue field) and Corollaries 11.18–11.22 (including Lemmas 11.21–11.22 on the
-    decomposition, inertia, and ramification fields).
-  - Theorem 11.23 (every valued field of residue characteristic `0` is defectless) and
-    Corollaries 11.24–11.25.
+- **Stage 6B (landed):**
+  - `FundamentalInequality/Defect/OstrowskiLemma.lean`: `ValuativeExtension.ringExpChar_residueField_eq`,
+    `ValuativeExtension.exists_finrank_eq_pow_mul_of_isHenselian_of_normal`, and
+    `ValuativeExtension.exists_finrank_eq_pow_mul_of_isHenselian` (**Kuhlmann, Lemma 11.17**,
+    henselian Type-level core: `[L : K] = p ^ n * e(L/K) * f(L/K)` in full universe generality,
+    proved via the ramification field `V` in the normal case and normal closure in general).
+  - `FundamentalInequality/Defect/OstrowskiLemmaGeneral.lean`:
+    `ValuativeRel.exists_localDegree_eq_pow_mul`, `ValuativeRel.exists_defect_eq_pow`
+    (**Kuhlmann, Lemma 11.17**, defect form: `d(L/K, v) = p ^ n` for finite
+    `L : IntermediateField K (AlgebraicClosure K)` over any valued field `K`, replacing Kuhlmann's
+    h-finite hypothesis by finite `L/K`), `ValuativeRel.exists_defect_eq_natCast`,
+    `ValuativeExtension.exists_finrank_eq_pow_mul_natCard_of_normal` (**Corollary 11.18**, finite
+    normal case), `ValuativeExtension.exists_finrank_eq_pow_of_isImmediate_of_isHenselian`
+    (**Corollary 11.19**, finite case), and
+    `ValuativeRel.isDefectlessIn_of_prime_finrank_of_not_isImmediate_of_isHenselian` /
+    `ValuativeRel.isDefectlessIn_and_subsingleton_of_prime_finrank_of_not_isImmediate_of_normal`
+    (**Corollary 11.20**).
+  - `FundamentalInequality/Defect/ResidueCharZero.lean`:
+    `ValuativeRel.defect_eq_one_of_charZero_residueField`,
+    `ValuativeRel.IsDefectless.of_charZero_residueField` (**Kuhlmann, Theorem 11.23**: every
+    valued field of residue characteristic zero is defectless),
+    `ValuativeRel.isDefectlessIn_of_charZero_residueField`,
+    `ValuativeExtension.ramificationIdx_mul_inertiaDeg_eq_finrank_of_charZero_of_isHenselian`, and
+    `ValuativeExtension.ramificationIdx_mul_inertiaDeg_mul_natCard_eq_finrank_of_charZero_of_normal`.
+- **Remaining Stage 6B items (deferred):**
+  - Lemmas 11.21–11.22 (`d(L/K) = d(L/Z) = d(L/T) = d(L/V)` and h-defectlessness inside the
+    ramification field), h-finite generalization of Lemma 11.17, and Corollaries 11.24–11.25.
   - General (non-unique-extension) Lemma 11.4 (requires transporting `henselization` across
     `AlgebraicClosure E ≃ₐ[E] AlgebraicClosure K`), Lemma 11.5 (vector-space defect), and
     Lemma 11.11 / Theorem 11.12 (`K` is defectless iff `K^h` is defectless, plus converse of
