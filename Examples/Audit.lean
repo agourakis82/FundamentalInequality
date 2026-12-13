@@ -26,6 +26,8 @@ public import FundamentalInequality.Defect.ResidueCharZero
 public import FundamentalInequality.Defect.RamificationDefect
 public import FundamentalInequality.Defect.RamificationDefectless
 public import FundamentalInequality.Defect.ResidueCharZeroClosed
+public import FundamentalInequality.Defect.DefectTowerGeneral
+public import FundamentalInequality.Defect.HenselizationFinite
 public import FundamentalInequality.Ramification.ResidueNormal
 public import FundamentalInequality.Ramification.Inertia
 public import FundamentalInequality.Ramification.RamificationGroup
@@ -988,3 +990,16 @@ open ValuativeExtension in
 #print axioms ValuativeExtension.inertiaGroup_eq_bot_of_charZero_of_isHenselian_of_surjective
 #print axioms ValuativeExtension.galEquivResidueGal_of_charZero_of_isHenselian
 #print axioms ValuativeExtension.absoluteGalEquivResidueGal_of_charZero_of_divisible_of_isHenselian
+
+-- Stage 6D (Kuhlmann Lemma 11.4 general, Cor 11.14, Lemma 24.37 piece)
+#print axioms ValuativeRel.localDegree_tower
+#print axioms ValuativeRel.localDegree_pos_tower_iff
+#print axioms ValuativeRel.defect_tower
+#print axioms ValuativeRel.defect_eq_one_tower_iff
+#print axioms ValuativeRel.exists_algEquiv_intermediateField_extensions
+#print axioms ValuativeRel.defect_eq_one_of_le
+#print axioms ValuativeRel.exists_finiteDimensional_le_and_le_sup
+#print axioms ValuativeRel.exists_finiteDimensional_normal_le_and_le_sup
+#print axioms ValuativeRel.exists_finiteDimensional_normal_le_and_le_sup_henselization
+#print axioms ValuativeRel.exists_finiteDimensional_normal_le_sup_henselization
+#print axioms ValuativeRel.exists_finiteDimensional_le_sup_henselization
