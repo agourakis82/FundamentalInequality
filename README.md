@@ -156,7 +156,14 @@ absolute inertia and ramification fields `K^i`, `K^r` of a henselian field and p
 and `AbsoluteIntersectionHelpers.lean`, `AbsoluteIntersectionInertia{Basic,}.lean`, and
 `AbsoluteIntersectionRamification{Residue,Degree,PGroup,}.lean` prove Lemma 7.32(a)–(b) (in full
 arbitrary algebraic generality, plus the finite degree formulas); `Examples/RamificationField.lean` also instantiates
-every §7.7 result. The remaining roadmap covers Stage 6B and tame extensions (Stage 8).
+every §7.7 result. Stage 6B core (Kuhlmann §11.3–11.4) is landed:
+`FundamentalInequality/Defect/OstrowskiLemma.lean` proves the henselian Type-level Lemma of
+Ostrowski (`[L : K] = p ^ n * e * f`, Kuhlmann Lemma 11.17) in full universe generality;
+`OstrowskiLemmaGeneral.lean` proves the general defect form (`d(L/K, v) = p ^ n ∈ ℕ`, Lemma 11.17
+for finite extensions) and Corollaries 11.18–11.20; and `ResidueCharZero.lean` proves Theorem 11.23
+(every valued field of residue characteristic zero is defectless). The remaining roadmap covers the
+remaining Stage 6B items (Lemmas 11.21–11.22, Corollaries 11.24–11.25, Theorem 11.12) and tame
+extensions (Stage 8).
 For local fields the new equality overlaps with
 `TauCeti.ramificationIndex_mul_inertiaDegree`; Tau Ceti is neither imported nor
 restated. The planned work beyond this scope is in [`ROADMAP.md`](ROADMAP.md).
