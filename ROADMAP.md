@@ -392,6 +392,37 @@ intermediate fields of `AlgebraicClosure K / K`):
     `ValuativeRel.isDefectlessIn_of_charZero_residueField`,
     `ValuativeExtension.ramificationIdx_mul_inertiaDeg_eq_finrank_of_charZero_of_isHenselian`, and
     `ValuativeExtension.ramificationIdx_mul_inertiaDeg_mul_natCard_eq_finrank_of_charZero_of_normal`.
+- **Stage 6C (landed, rest of chapter 11, partial):**
+  - `FundamentalInequality/Defect/RamificationDefect.lean` (**Kuhlmann, Lemma 11.21**):
+    Type-level `ValuativeExtension.finrank_div_eq_decompositionField`,
+    `finrank_div_eq_inertiaField`, `finrank_div_eq_ramificationField` (the ratio
+    `[L : X] / (e * f)` is the same for `X = K, Z, T, V`), and the literal defect forms
+    `ValuativeRel.defect_eq_defect_decompositionField`, `defect_eq_defect_inertiaField`,
+    `defect_eq_defect_ramificationField` for finite normal `L ≤ K̃`.
+  - `FundamentalInequality/Defect/RamificationDefectless.lean` (**Kuhlmann, Lemma 11.22**):
+    `ValuativeExtension.isDefectlessIn_of_decompositionField_le_of_le_ramificationField`,
+    `finrank_eq_mul_of_decompositionField_le_of_le_ramificationField` (Type form, assumes
+    `Z ≤ K₀`, i.e. works above the decomposition field instead of passing to `K₀^h`), and
+    `ValuativeRel.defect_eq_one_of_le_ramificationField` (defect form, `K₀ = K`, finite
+    `L ≤ (K̃|K)^r`). The general `K ⊆ K₀ ⊆ K₁ ⊆ (Ω|K)^r` defect form is not yet stated.
+  - `FundamentalInequality/Defect/ResidueCharZeroClosed.lean`: **Corollary 11.24**
+    (`ValuativeRel.isAlgClosed_of_charZero_residueField_of_divisible_of_isHenselian`,
+    `isAlgClosed_of_isHenselization_of_charZero_residueField_of_divisible`,
+    `isAlgClosed_henselization_of_charZero_residueField_of_divisible`), helper
+    `ValuativeExtension.mapValueGroupWithZero_surjective_of_divisible_of_{finite,algebraic}`,
+    and **Lemma 11.25** (`ValuativeExtension.inertiaGroup_eq_bot_of_charZero_of_isHenselian_of_surjective`,
+    `galEquivResidueGal_of_charZero_of_isHenselian` for normal algebraic `L/K` with `vL = vK`,
+    `absoluteGalEquivResidueGal_of_charZero_of_divisible_of_isHenselian`, stated with
+    `AlgebraicClosure` automorphisms, which equal the absolute Galois groups in characteristic 0).
+- **Remaining after Stage 6C (gaps):**
+  - General Lemma 11.4: an agy attempt was stopped unfinished; it still needs transport of
+    `henselization` across `AlgebraicClosure E ≃ₐ[E] AlgebraicClosure K`.
+  - Lemma 11.5 (vector-space defect): out of scope; Kuhlmann calls the proof difficult
+    ([GRE–MAT–POP1]).
+  - Lemma 11.11 / Theorem 11.12, converse of Lemma 11.9(a), Lemma 11.9(b): not attempted
+    (needs Lemma 24.37 and the general Lemma 11.4).
+  - 6B deviations still open: h-finite Lemma 11.17, infinite Cor 11.18, approximation part of
+    Cor 11.19.
 - **Remaining Stage 6B items (deferred):**
   - Lemmas 11.21–11.22 (`d(L/K) = d(L/Z) = d(L/T) = d(L/V)` and h-defectlessness inside the
     ramification field), h-finite generalization of Lemma 11.17, and Corollaries 11.24–11.25.
