@@ -44,7 +44,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12 and h-finite 11.17; 11.5 and 11.19 approximation types open | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
-| 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | planned | XL |
+| 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | 8A partial (13.1–13.3; 13.5 one way) | XL |
 | 9 | Upstreaming to Mathlib | steps 1–3 prepared in-repo; bump assessed | — |
 
 ## Stage 1: the fundamental inequality (done)
@@ -656,29 +656,55 @@ stated):
   `Mathlib/FieldTheory/Galois/`.
 - **Difficulty.** L for Stage 7A (done); XL for Stage 7B (§7.5 done; §7.7 M–L).
 
-## Stage 8: tame and purely wild extensions, tame fields (planned; long-term target)
+## Stage 8: tame and purely wild extensions, tame fields (8A partial: §13.1–13.3, one direction of Lemma 13.5)
 
-- **Definitions** (Kuhlmann §13.1 "Tame and purely wild extensions"). Let `p`
-  be the characteristic exponent of the residue field. An algebraic extension
-  `L/K` of henselian fields is *tame* if every finite subextension `E/K`
-  satisfies
-  - (TE1) `e(E/K)` is prime to `p`, i.e. `p ∤ (vE : vK)`;
-  - (TE2) the residue field extension is separable;
-  - (TE3) `E/K` is defectless.
+Stage 8A lands the definitions and the structure theorems that sit on the absolute ramification
+field. Tame fields (§13.9 and later) are not started.
 
-  An extension of a henselian field is *purely wild* if (PW1) `vL / vK` is a
-  `p`-group and (PW2) the residue field extension is purely inseparable.
-  Kuhlmann remarks (Remark 13.1) that "tame" here is stronger than "tamely
-  ramified" in Endler's book: it also requires (TE3).
-- **Main structure results**, as Kuhlmann states them:
-  - Theorem 13.2: for henselian `K`, the absolute ramification field `Kʳ` is
-    the maximal tame extension of `K`; the compositum of two tame extensions is
-    tame.
-  - Theorem 13.3: the absolute inertia field is the maximal tame unramified
-    extension.
-  - Lemma 13.4: for a tame `F/K` and a finite `L/K`, `d(L/K) = d(L.F/F)`.
-  - Lemma 13.5: an algebraic `L/K` is purely wild if and only if it is
-    linearly disjoint from `Kʳ/K`, if and only if `L ∩ Kʳ = K`.
+- `FundamentalInequality/Tame/Defs.lean` (**Kuhlmann, §13.1**): `ValuativeRel.IsTame` via
+  (TE1)–(TE3) on finite subextensions, `ValuativeRel.IsPurelyWild` via (PW1)–(PW2), and
+  `ValuativeRel.IsUnramified` (`vL = vK`). Subextensions of tame extensions are tame; the trivial
+  extension is tame, unramified, and purely wild; in residue characteristic zero every algebraic
+  extension is tame (using Theorem 11.23). The characteristic exponent is `ringExpChar 𝓀[K]`,
+  the residue characteristic exponent (the book's wording "of `K`" is read this way, matching
+  Lemma 7.29).
+- `FundamentalInequality/Tame/Maximal.lean` (**Kuhlmann, Theorem 13.2**):
+  `isTame_absoluteRamificationField`, `le_absoluteRamificationField_of_isTame`,
+  `isTame_iff_le_absoluteRamificationField`, and `IsTame.sup` (composita of tame extensions are
+  tame). `K^r` is the unique maximal tame extension.
+- `FundamentalInequality/Tame/Unramified.lean` (**Kuhlmann, Theorem 13.3**):
+  `isUnramified_absoluteInertiaField`, `isTame_absoluteInertiaField`,
+  `le_absoluteInertiaField_of_isTame_of_isUnramified`,
+  `isTame_and_isUnramified_iff_le_absoluteInertiaField`, and `IsUnramified.sup_of_isTame`.
+  `K^i` is the maximal tame unramified extension, and the compositum of two tame unramified
+  extensions is again tame and unramified.
+- `FundamentalInequality/Tame/PurelyWild.lean` (**Kuhlmann, Lemma 13.5**, one direction):
+  `inf_absoluteRamificationField_eq_bot_of_isPurelyWild` (purely wild ⇒ `L ∩ K^r = K`) and
+  `inf_absoluteRamificationField_eq_bot_of_linearDisjoint` (linear disjointness from `K^r` ⇒
+  the same intersection).
+
+**Deviations from the book.**
+
+- **Lemma 13.4 is not formalized.** The equality `d(L/K) = d(L.F/F)` for tame `F` and finite `L`
+  is Kuhlmann's Lemma 11.78 (shift the defect through a subextension of the ramification field).
+  Its proof uses the normal hull, linear disjointness from `K^r`, and the identifications
+  `v(E.L) = vE + vL` and `EL = E.L` of residue fields. That argument is larger than the
+  absolute-ramification API already in the repository. The further sentence that a tame algebraic
+  extension is a defectless field if and only if the base is (Theorem 11.79 in the same section
+  of the book; the chapter-13 extract attaches a similar sentence to Lemma 13.4) is the same gap.
+- **Lemma 13.5, converse.** Purely wild ⇒ `L ∩ K^r = K` is proved. The converse
+  (`L ∩ K^r = K` ⇒ purely wild) and the equivalence with linear disjointness from `K^r` in the
+  direction "trivial intersection ⇒ linearly disjoint" are not proved. Linear disjointness does
+  imply the trivial intersection, with no finiteness hypothesis
+  (`IntermediateField.LinearDisjoint.inf_eq_bot`).
+- **(TE1) / (PW1) use the residue characteristic exponent** `ringExpChar 𝓀[K]`, as in
+  Lemma 7.29, not the characteristic exponent of the field `K` itself.
+
+## Stage 8 remainder: tame fields (planned)
+
+Still open inside §13.1–13.5: Lemma 13.4 and the converse of Lemma 13.5 (see the deviations
+above). The tame-field theory is not started.
+
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
   wild* if `K̃/K` is purely wild.
