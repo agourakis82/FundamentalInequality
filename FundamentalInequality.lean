@@ -12,6 +12,7 @@ public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.FieldTheory.Tower
 public import Mathlib.GroupTheory.Index
 public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.Torsion
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.Dimension.Finite
@@ -57,6 +58,7 @@ Both numerical invariants are `ℕ`, with the same convention as `Module.finrank
   The middle factor of `ramificationIdx_mul_ramificationIdx` is `ramificationIdx K F`, the index
   computed in `ValueGroupWithZero F` and transported along `mapValueGroupWithZero F L`.
 * `inertiaDeg_pos`, `ramificationIdx_ne_zero` : finiteness for a finite extension.
+* `isMulTorsion_valueGroupQuotient` : the value-group quotient is a torsion group.
 * `exists_max_val_mul` : the valuation form of valuation independence.
 * `valuation_independence` : the same products are `K`-linearly independent.
 * `ramificationIdx_mul_inertiaDeg_le_finrank`, also available as
@@ -85,7 +87,7 @@ along `mapValueGroupWithZero F L`.
 
 * [F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], book in preparation,
   <https://www.fvkuhlmann.de/Fvkbook.htm>, Chapter 6, §6.3, Lemmas 6.12, 6.13 and 6.16,
-  and Chapter 6, Definition 6.1 for immediate extensions.
+  and the definition of an immediate extension opening Chapter 6, §6.1.
 * [N. Bourbaki, *Commutative Algebra*][bourbaki1989b], Chapter VI.
 
 ## Tags
@@ -166,7 +168,7 @@ abbrev valueGroupQuotient (K L : Type*) [Field K] [Field L] [ValuativeRel K] [Va
   (ValueGroupWithZero L)ˣ ⧸ (Units.map (mapValueGroupWithZero K L).toMonoidHom).range
 
 /-- A valuative extension is immediate when neither the value group nor the residue
-field grows. This is Kuhlmann's Definition 6.1. -/
+field grows. This is the definition opening Kuhlmann, §6.1. -/
 def IsImmediate (K L : Type*) [Field K] [Field L] [ValuativeRel K] [ValuativeRel L]
     [Algebra K L] [ValuativeExtension K L] : Prop :=
   Function.Surjective (mapValueGroupWithZero K L) ∧
@@ -283,7 +285,8 @@ theorem inertiaDeg_eq_one_iff :
   rw [inertiaDeg, Algebra.finrank_eq_one_iff_bijective_algebraMap]
   exact ⟨And.right, fun h ↦ ⟨RingHom.injective _, h⟩⟩
 
-/-- An extension is immediate if and only if `e(L/K) = f(L/K) = 1`. -/
+/-- An extension is immediate if and only if `e(L/K) = f(L/K) = 1`.
+This is the note following Kuhlmann, Lemma 6.13. -/
 theorem isImmediate_iff_ramificationIdx_eq_one_and_inertiaDeg_eq_one :
     IsImmediate K L ↔ ramificationIdx K L = 1 ∧ inertiaDeg K L = 1 := by
   rw [IsImmediate, ramificationIdx_eq_one_iff, inertiaDeg_eq_one_iff]
@@ -787,6 +790,13 @@ theorem finite_valueGroup_quotient [FiniteDimensional K L] :
   have : n ≤ Module.finrank K L := by
     simpa [Fintype.card_coe, ht] using hli.fintype_card_le_finrank
   exact Nat.not_succ_le_self _ this
+
+/-- The value-group quotient of a finite extension is a torsion group
+(Kuhlmann, Lemma 6.13). -/
+theorem isMulTorsion_valueGroupQuotient [FiniteDimensional K L] :
+    IsMulTorsion (valueGroupQuotient K L) :=
+  @isMulTorsion_of_finite (valueGroupQuotient K L) _
+    (finite_valueGroup_quotient (K := K) (L := L))
 
 /-- The ramification index of a finite extension is nonzero (Kuhlmann, Lemma 6.13). -/
 theorem ramificationIdx_ne_zero [FiniteDimensional K L] : ramificationIdx K L ≠ 0 := by

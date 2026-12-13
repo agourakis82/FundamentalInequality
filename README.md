@@ -139,8 +139,9 @@ extensions `L/K` (with §7.7 absolute ramification theory partly landed, see bel
 `ProPGroup.lean` and `ValueGroupPGroup.lean` define pro-`p` / pro-`p'` groups and `p'`-divisible
 closures and prove Kuhlmann's Lemma 7.15; `RamificationFieldP.lean` proves Theorem 7.16 (`G^r` is
 pro-`p`, `vL/vV` is a `p`-group, `𝓀[L]/𝓀[V]` is purely inseparable, `[L : V] = p^n` when finite,
-and `G^r = ⊥`, `V = ⊤` in residue characteristic `0`); `RamificationTower.lean` proves Corollary
-7.17; `RamificationPairing.lean` and `RamificationSylow.lean` prove Lemma 7.18 (`G^r` is the
+and `G^r = ⊥`, `V = ⊤` in residue characteristic `0`); `RamificationTower.lean`
+re-exports Corollary 7.17 from `RamificationTowerPGroup.lean`, `RamificationTowerStep.lean`,
+and `RamificationTowerArtinSchreier.lean`; `RamificationPairing.lean` and `RamificationSylow.lean` prove Lemma 7.18 (`G^r` is the
 unique `p`-Sylow subgroup of `G^i` in the finite case and contains every closed pro-`p` subgroup
 of `G^i`); `TameCore.lean` and `TameQuotient.lean` prove Theorem 7.19 (`V/T` is an abelian pro-`p'`
 Galois extension, `𝓀[V] = 𝓀[T]`, `vV` is the `p'`-divisible closure of `vK` in `vL`, and
@@ -176,7 +177,12 @@ restated. The planned work beyond this scope is in [`ROADMAP.md`](ROADMAP.md).
 
 - Franz-Viktor Kuhlmann, *Valuation Theory*, book in preparation. Unfinished
   draft, available only at <https://www.fvkuhlmann.de/Fvkbook.htm>. Chapter 6,
-  §6.3, Lemmas 6.12, 6.13 and 6.16, and Definition 6.1 for immediate extensions.
+  §6.3, Lemmas 6.12, 6.13 and 6.16, and the definition of an immediate extension
+opening §6.1. Stage 9 steps 1–3 (the two rank/nontriviality bridges in
+`FundamentalInequality/RankOne.lean`, the invariants, and the fundamental
+inequality) are prepared for Mathlib in this repository; the pin is unchanged.
+A scratch bump to current Mathlib master is written up in
+`docs/mathlib-bump-assessment.md`.
 - N. Bourbaki, *Commutative Algebra*, Chapters 1–7, Chapter VI.
   Bibliography keys: `docs/references.bib`.
 

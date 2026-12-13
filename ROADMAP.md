@@ -45,7 +45,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A done; 6B core done (11.17–11.20, 11.23) | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
 | 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | planned | XL |
-| 9 | Upstreaming to Mathlib | planned, runs alongside 2–8 | — |
+| 9 | Upstreaming to Mathlib | steps 1–3 prepared in-repo; bump assessed | — |
 
 ## Stage 1: the fundamental inequality (done)
 
@@ -678,19 +678,54 @@ stated):
   a single finite extension can start after Stage 6. Theorem 13.2 and the tame
   field results need Stage 7.
 
-## Stage 9: upstreaming plan (planned, alongside Stages 2–8)
+## Stage 9: upstreaming plan (steps 1–3 prepared in-repo)
+
+Steps 1–3 are Mathlib-ready in this repository. Nothing has been opened against
+Mathlib. The pin is unchanged. A scratch build against Mathlib master
+`52aa05ef6593d24ba15f7b297b0d20ca83bafcc4` (Lean `v4.37.0-rc2`, 2026-12-13) is
+recorded in [`docs/mathlib-bump-assessment.md`](docs/mathlib-bump-assessment.md).
+
+Prepared here:
+
+1. `ValuativeRel.IsRankLeOne.of_finiteDimensional` and
+   `ValuativeRel.IsNontrivial.of_valuativeExtension` live in
+   `FundamentalInequality/RankOne.lean` (library code, not under `Examples`).
+   `of_finiteDimensional` uses `ramificationIdx_ne_zero`, so it has to follow the
+   fundamental inequality; only `IsNontrivial.of_valuativeExtension` can sit in
+   Mathlib's `ValuativeRel/Basic.lean` before the index is defined. Mathlib's
+   existing `IsRankLeOne.of_valuativeExtension` is the opposite direction
+   (rank at most one on the top field implies rank at most one on the base).
+2. The invariants `ramificationIdx`, `inertiaDeg`, `IsImmediate`, the identity
+   instance, and tower multiplicativity stay in `FundamentalInequality.lean`.
+   `isMulTorsion_valueGroupQuotient` records the torsion clause of Lemma 6.13.
+   `IsImmediate` matches the unnumbered definition opening §6.1. The July 14, 2011
+   chapter file's Lemma 6.1 is the approximation criterion, which is not formalized.
+3. Lemmas 6.12 and 6.13 stay in `FundamentalInequality.lean`
+   (`exists_max_val_mul`, `valuation_independence`,
+   `ramificationIdx_mul_inertiaDeg_le_finrank`).
+
+`FundamentalInequality/Ramification/RamificationTower.lean` is now an import
+module. The proofs of Corollary 7.17 are in `RamificationTowerPGroup.lean`,
+`RamificationTowerStep.lean`, and `RamificationTowerArtinSchreier.lean`.
+`import FundamentalInequality.Ramification.RamificationTower` still exports the
+three public theorems. `exists_normal_subgroup_index_eq_prime` is no longer
+`private`; its type is unchanged.
 
 Order, each step a separate Mathlib PR that depends only on earlier ones:
 
 1. **Small general lemmas from the bridge.**
-   `ValuativeRel.IsRankLeOne.of_finiteDimensional` and
-   `ValuativeRel.IsNontrivial.of_valuativeExtension`, next to
+   `ValuativeRel.IsNontrivial.of_valuativeExtension` can sit next to
    `ValuativeExtension` in `Mathlib/RingTheory/Valuation/ValuativeRel/Basic.lean`.
+   `ValuativeRel.IsRankLeOne.of_finiteDimensional` depends on
+   `ramificationIdx_ne_zero`, so it belongs with step 3, not in `Basic.lean`.
+   Do not reuse the name `IsRankLeOne.of_valuativeExtension`: Mathlib already
+   uses it for the opposite direction.
 2. **The invariants.** `ramificationIdx`, `inertiaDeg`, `IsImmediate`, towers,
    and the `ValuativeExtension` identity instance, as a new file under
    `Mathlib/RingTheory/Valuation/ValuativeRel/` (Layer 0 of `ROADMAP_NODE.md`).
 3. **The fundamental inequality.** Lemmas 6.12 and 6.13 (Layers 1–2),
-   `ramificationIdx_mul_inertiaDeg_le_finrank`, in the same directory.
+   `ramificationIdx_mul_inertiaDeg_le_finrank`, and
+   `IsRankLeOne.of_finiteDimensional`, in the same directory.
 4. **Uniqueness over complete rank-one fields.** `unique_valuativeRel_of_complete`,
    near `Mathlib/Analysis/Normed/Unbundled/SpectralNorm.lean` or
    `Mathlib/Topology/Algebra/Valued/ValuativeRel.lean`.
