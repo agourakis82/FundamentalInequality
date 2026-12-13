@@ -42,7 +42,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 3 | Defectless equality `e f = [L:K]` over complete discretely valued fields | done (equality) | L |
 | 4 | Henselian valued fields: uniqueness of extension, henselization (Kuhlmann §7.8, Ch. 9) | done (4A–4D) | XL |
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
-| 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A done; 6B core done (11.17–11.20, 11.23) | L–XL |
+| 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12 and h-finite 11.17; 11.5 and 11.19 approximation types open | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
 | 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | planned | XL |
 | 9 | Upstreaming to Mathlib | planned, runs alongside 2–8 | — |
@@ -377,8 +377,10 @@ intermediate fields of `AlgebraicClosure K / K`):
   - `FundamentalInequality/Defect/OstrowskiLemmaGeneral.lean`:
     `ValuativeRel.exists_localDegree_eq_pow_mul`, `ValuativeRel.exists_defect_eq_pow`
     (**Kuhlmann, Lemma 11.17**, defect form: `d(L/K, v) = p ^ n` for finite
-    `L : IntermediateField K (AlgebraicClosure K)` over any valued field `K`, replacing Kuhlmann's
-    h-finite hypothesis by finite `L/K`), `ValuativeRel.exists_defect_eq_natCast`,
+    `L : IntermediateField K (AlgebraicClosure K)`), and the h-finite forms
+    `exists_localDegree_eq_pow_mul_of_pos_localDegree`, `exists_defect_eq_pow_of_pos_localDegree`,
+    `exists_defect_eq_natCast_of_pos_localDegree` (`0 < localDegree L v`),
+    `ValuativeRel.exists_defect_eq_natCast`,
     `ValuativeExtension.exists_finrank_eq_pow_mul_natCard_of_normal` (**Corollary 11.18**, finite
     normal case), `ValuativeExtension.exists_finrank_eq_pow_of_isImmediate_of_isHenselian`
     (**Corollary 11.19**, finite case), and
@@ -428,12 +430,35 @@ intermediate fields of `AlgebraicClosure K / K`):
     `exists_finiteDimensional_normal_le_sup_henselization`,
     `exists_finiteDimensional_le_sup_henselization` (every finite `E'|K^h` inside `K̃` lies in
     `E.K^h` for a finite, optionally normal, `E|K`).
+  - `FundamentalInequality/Defect/HenselizationDefectless.lean` (**Kuhlmann, Lemmas 11.10–11.11,
+    Theorem 11.12**): `IsDefectless.of_ringEquiv`, `isDefectless_congr_ringEquiv`,
+    `isDefectless_iff_forall_defect_eq_one`,
+    `isDefectlessIn_iff_isDefectlessIn_henselization_sup_of_normal`,
+    `forall_isDefectlessIn_iff_henselization_sup_of_normal`,
+    `isDefectless_iff_isDefectless_henselization`, `isDefectless_henselization_iff`, and
+    `isDefectless_iff_of_isHenselization`. Separably defectless and inseparably defectless variants
+    in Theorem 11.12 are not separate typeclasses; the normal form applies to `separableClosure`.
+  - `FundamentalInequality/Defect/DefectlessExtension.lean` (**Kuhlmann, Lemma 11.9**):
+    `isDefectless_iff_isDefectlessIn_and_forall_isDefectless` (full (a), including the converse of
+    `IsDefectless.of_finiteDimensional`), and Lemma 11.9(b) for a unique extension and for a normal
+    extension.
+  - `FundamentalInequality/Defect/OstrowskiInfinite.lean` (**Corollaries 11.18–11.19**, beyond the
+    finite normal case): `exists_finrank_eq_pow_mul_of_subsingleton` (finite, unique extension),
+    `exists_finrank_eq_pow_mul_of_subsingleton_intermediate` and
+    `exists_finrank_eq_pow_mul_natCard_of_normal_intermediate` (arbitrary algebraic degree, as the
+    formula on finite subextensions, which is the data of Kuhlmann's supernatural-number identity;
+    there is no `Supernatural` type at this Mathlib pin), and
+    `exists_finrank_eq_pow_of_isImmediate_of_isHenselian_intermediate` (every finite subextension of
+    an immediate algebraic extension of a henselian field has degree a power of `p`).
 - **Remaining after Stage 6D (gaps):**
-  - Lemma 11.11 / Theorem 11.12 (`IsDefectless K ↔ IsDefectless K^h`), converse of Lemma 11.9(a),
-    Lemma 11.9(b): drafted (unfinished file with 5 errors on branch `stage6d-wip-11-11`), not
-    landed; the agy run stopped on the Gemini 5-hour quota.
   - Lemma 11.5 (vector-space defect): out of scope.
-  - 6B deviations: h-finite Lemma 11.17, infinite Cor 11.18, approximation part of Cor 11.19.
+  - Corollary 11.19, second sentence: the degree of an immediate algebraic approximation type.
+    This needs Kuhlmann's Chapter 8 (approximation types and Theorem 8.18), which is not
+    formalized. The immediate algebraic extension clause is in `OstrowskiInfinite.lean`.
+  - Supernatural-number packaging of Corollary 11.18: the identity is proved on finite
+    subextensions, not as one multiplication in a supernatural monoid.
+  - Separably defectless and inseparably defectless fields in Theorem 11.12 are not separate
+    typeclasses.
 - **Remaining after Stage 6C (gaps):**
   - General Lemma 11.4: an agy attempt was stopped unfinished; it still needs transport of
     `henselization` across `AlgebraicClosure E ≃ₐ[E] AlgebraicClosure K`.

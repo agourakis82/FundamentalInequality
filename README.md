@@ -160,14 +160,20 @@ every §7.7 result. Stage 6B core (Kuhlmann §11.3–11.4) is landed:
 `FundamentalInequality/Defect/OstrowskiLemma.lean` proves the henselian Type-level Lemma of
 Ostrowski (`[L : K] = p ^ n * e * f`, Kuhlmann Lemma 11.17) in full universe generality;
 `OstrowskiLemmaGeneral.lean` proves the general defect form (`d(L/K, v) = p ^ n ∈ ℕ`, Lemma 11.17
-for finite extensions) and Corollaries 11.18–11.20; and `ResidueCharZero.lean` proves Theorem 11.23
+for finite extensions and, via `0 < localDegree`, for h-finite extensions) and Corollaries 11.18–11.20;
+`OstrowskiInfinite.lean` adds the unique-extension and arbitrary-degree forms of Corollaries 11.18
+and 11.19 (finite subextensions; approximation types from Chapter 8 are not included); and
+`ResidueCharZero.lean` proves Theorem 11.23
 (every valued field of residue characteristic zero is defectless). Stage 6C adds
 Lemmas 11.21–11.22 (`RamificationDefect.lean`, `RamificationDefectless.lean`: the defect is the same
 over `K`, `Z`, `T`, `V`, and extensions inside the ramification field are defectless) and
 Corollary 11.24 / Lemma 11.25 (`ResidueCharZeroClosed.lean`). Stage 6D adds the general Lemma 11.4
-and Corollary 11.14 (`DefectTowerGeneral.lean`) and the part of Lemma 24.37 needed for
-Lemma 11.11 (`HenselizationFinite.lean`). The remaining roadmap covers Lemma 11.11 /
-Theorem 11.12, Lemma 11.9 converses, and tame extensions (Stage 8).
+and Corollary 11.14 (`DefectTowerGeneral.lean`), the part of Lemma 24.37 needed for
+Lemma 11.11 (`HenselizationFinite.lean`), Lemmas 11.10–11.11 and Theorem 11.12
+(`HenselizationDefectless.lean`), and the full Lemma 11.9
+(`DefectlessExtension.lean`, including the converse of 11.9(a) and 11.9(b)).
+The remaining Chapter 11 gaps are Lemma 11.5 and the approximation-type clause of Corollary 11.19.
+Tame extensions are Stage 8.
 For local fields the new equality overlaps with
 `TauCeti.ramificationIndex_mul_inertiaDegree`; Tau Ceti is neither imported nor
 restated. The planned work beyond this scope is in [`ROADMAP.md`](ROADMAP.md).
