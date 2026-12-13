@@ -16,12 +16,17 @@ This file transfers the henselian Type-level core of **Kuhlmann, Lemma 11.17**
 intermediate field `L` of `AlgebraicClosure K / K` is a natural number equal to a power of the
 residue characteristic exponent `p = ringExpChar 𝓀[K]`.
 
-Note on hypotheses: Kuhlmann states Lemma 11.17 for h-finite extensions; here we formalize the
-finite-extension case (`[FiniteDimensional K L]` for
-`L : IntermediateField K (AlgebraicClosure K)`).
+The finite-extension theorems below keep the original `[FiniteDimensional K L]` hypothesis. The
+h-finite forms (`0 < localDegree L v`, i.e. `[L^h : K^h]` finite) are
+`exists_localDegree_eq_pow_mul_of_pos_localDegree`, `exists_defect_eq_pow_of_pos_localDegree`,
+and `exists_defect_eq_natCast_of_pos_localDegree`.
 
 ## Main results
 
+* `ValuativeRel.exists_localDegree_eq_pow_mul_of_pos_localDegree`,
+  `ValuativeRel.exists_defect_eq_pow_of_pos_localDegree`,
+  `ValuativeRel.exists_defect_eq_natCast_of_pos_localDegree` :
+  **Kuhlmann, Lemma 11.17** for h-finite extensions (`0 < localDegree L v`).
 * `ValuativeRel.exists_localDegree_eq_pow_mul` : for any finite intermediate field `L` of
   `AlgebraicClosure K / K` and `v : extensions K L`, there exists `n : ℕ` such that
   `localDegree L v = ringExpChar 𝓀[K] ^ n * extensionRamificationIdx v * extensionInertiaDeg v`.
@@ -59,51 +64,24 @@ variable {K : Type u} [Field K] [ValuativeRel K]
 
 local notation "K̃" => AlgebraicClosure K
 
-omit [ValuativeRel K] in
-/-- The compositum `L ⊔ K'` of a finite intermediate field `L` with an arbitrary intermediate field
-`K'` is finite-dimensional over `K'`. -/
-private theorem finiteDimensional_extendScalars_sup (K' L : IntermediateField K K̃)
-    [FiniteDimensional K L] :
-    FiniteDimensional K'
-      (IntermediateField.extendScalars (le_sup_right : K' ≤ L ⊔ K')) := by
-  let b := Module.finBasis K L
-  let S : Set K̃ := Set.range fun i ↦ (b i : K̃)
-  have hS_fin : Finite S := Set.finite_range _
-  have hS_int : ∀ x ∈ S, IsIntegral K' x := fun x _ ↦
-    (Algebra.IsAlgebraic.isAlgebraic (R := K') x).isIntegral
-  have hadj_fin : FiniteDimensional K' (IntermediateField.adjoin K' S) :=
-    IntermediateField.finiteDimensional_adjoin hS_int
-  have hle : IntermediateField.extendScalars (le_sup_right : K' ≤ L ⊔ K') ≤
-      IntermediateField.adjoin K' S := by
-    intro x hx
-    change x ∈ (IntermediateField.adjoin K' S).restrictScalars K
-    have hsup : L ⊔ K' ≤ (IntermediateField.adjoin K' S).restrictScalars K := by
-      refine sup_le ?_ (fun c hc ↦ (IntermediateField.adjoin K' S).algebraMap_mem ⟨c, hc⟩)
-      intro y hy
-      have hrepr := b.sum_repr ⟨y, hy⟩
-      have hval : y = ∑ i, algebraMap K K̃ (b.repr ⟨y, hy⟩ i) * (b i : K̃) := by
-        have := congrArg (fun z : L ↦ (z : K̃)) hrepr.symm
-        simpa [Algebra.smul_def] using this
-      rw [hval]
-      refine _root_.sum_mem fun i _ ↦ MulMemClass.mul_mem ?_ ?_
-      · exact ((IntermediateField.adjoin K' S).restrictScalars K).algebraMap_mem _
-      · exact IntermediateField.subset_adjoin K' S ⟨i, rfl⟩
-    exact hsup hx
-  exact FiniteDimensional.of_injective (IntermediateField.inclusion hle).toLinearMap
-    (IntermediateField.inclusion hle).injective
-
-/-- **Kuhlmann, Lemma 11.17** (local degree form): for any finite intermediate field `L` of `K̃/K`
-and any extension `v : extensions K L`, there exists `n : ℕ` such that
+/-- **Kuhlmann, Lemma 11.17** (local degree form, h-finite case): for an intermediate field `L` of
+`K̃/K` and an extension `v : extensions K L` with `0 < localDegree L v` (that is, `(L/K, v)` is
+h-finite), there exists `n : ℕ` such that
 `localDegree L v = ringExpChar 𝓀[K] ^ n * extensionRamificationIdx v * extensionInertiaDeg v`. -/
-theorem exists_localDegree_eq_pow_mul (L : IntermediateField K K̃) [FiniteDimensional K L]
-    (v : extensions K L) :
+theorem exists_localDegree_eq_pow_mul_of_pos_localDegree (L : IntermediateField K K̃)
+    (v : extensions K L) (hpos : 0 < localDegree L v) :
     ∃ n : ℕ, localDegree L v =
       ringExpChar 𝓀[K] ^ n * extensionRamificationIdx v * extensionInertiaDeg v := by
   let u := chooseExtensionToAlgClosure L v
   let Kh := henselization u
   let Lh : IntermediateField Kh K̃ :=
     IntermediateField.extendScalars (le_sup_right : Kh ≤ L ⊔ Kh)
-  have hfin : FiniteDimensional Kh Lh := finiteDimensional_extendScalars_sup Kh L
+  have huL : @ValuativeRel.comap L K̃ _ _ u.1 (algebraMap L K̃) = v.1 :=
+    comap_chooseExtensionToAlgClosure L v
+  have hfinrank : 0 < Module.finrank Kh Lh := by
+    rw [← localDegree_eq_of_comap_eq L v u huL]
+    exact hpos
+  have hfin : FiniteDimensional Kh Lh := Module.finite_of_finrank_pos hfinrank
   let wKh : ValuativeRel Kh := henselizationValuativeRel u
   have hKKh : ValuativeExtension K Kh := henselization_valuativeExtension u
   have hhensKh : IsHenselian Kh := henselization_isHenselian u
@@ -120,8 +98,6 @@ theorem exists_localDegree_eq_pow_mul (L : IntermediateField K K̃) [FiniteDimen
       (le_sup_left : L ≤ L ⊔ Kh) x.2).toAlgebra
   have : IsScalarTower K L Lh := .of_algebraMap_eq fun _ ↦ rfl
   have : IsScalarTower L Lh K̃ := .of_algebraMap_eq fun _ ↦ rfl
-  have huL : @ValuativeRel.comap L K̃ _ _ u.1 (algebraMap L K̃) = v.1 :=
-    comap_chooseExtensionToAlgClosure L v
   have hLLh : ValuativeExtension L Lh := ⟨fun x y ↦ by
     change wLh.vle (algebraMap L Lh x) (algebraMap L Lh y) ↔ v.1.vle x y
     rw [← huL, @comap_vle_iff Lh K̃ _ _ u.1, @comap_vle_iff L K̃ _ _ u.1]; rfl⟩
@@ -181,6 +157,15 @@ theorem exists_localDegree_eq_pow_mul (L : IntermediateField K K̃) [FiniteDimen
   rw [hchar, he_eq, hf_eq] at hn
   exact ⟨n, hn⟩
 
+/-- **Kuhlmann, Lemma 11.17** (local degree form): for any finite intermediate field `L` of `K̃/K`
+and any extension `v : extensions K L`, there exists `n : ℕ` such that
+`localDegree L v = ringExpChar 𝓀[K] ^ n * extensionRamificationIdx v * extensionInertiaDeg v`. -/
+theorem exists_localDegree_eq_pow_mul (L : IntermediateField K K̃) [FiniteDimensional K L]
+    (v : extensions K L) :
+    ∃ n : ℕ, localDegree L v =
+      ringExpChar 𝓀[K] ^ n * extensionRamificationIdx v * extensionInertiaDeg v :=
+  exists_localDegree_eq_pow_mul_of_pos_localDegree L v (localDegree_pos L v)
+
 /-- **Kuhlmann, Lemma 11.17** (Lemma of Ostrowski): for any valued field `K` (not necessarily
 henselian), any finite intermediate field `L` of `AlgebraicClosure K / K`, and any extension
 `v : extensions K L`, the defect `d(L/K, v)` is a power of the residue characteristic exponent
@@ -206,6 +191,36 @@ theorem exists_defect_eq_natCast (L : IntermediateField K K̃) [FiniteDimensiona
     (v : extensions K L) :
     ∃ d : ℕ, defect L v = d := by
   obtain ⟨n, hn⟩ := exists_defect_eq_pow L v
+  exact ⟨ringExpChar 𝓀[K] ^ n, by rw [hn]; push_cast; rfl⟩
+
+/-- **Kuhlmann, Lemma 11.17** (Lemma of Ostrowski, h-finite case): for an intermediate field `L` of
+`AlgebraicClosure K / K` and an extension `v` with `0 < localDegree L v` (h-finite), the defect
+`d(L/K, v)` is a power of `ringExpChar 𝓀[K]`. -/
+theorem exists_defect_eq_pow_of_pos_localDegree (L : IntermediateField K K̃)
+    (v : extensions K L) (hpos : 0 < localDegree L v) :
+    ∃ n : ℕ, defect L v = (ringExpChar 𝓀[K] : ℚ) ^ n := by
+  obtain ⟨n, hn⟩ := exists_localDegree_eq_pow_mul_of_pos_localDegree L v hpos
+  refine ⟨n, ?_⟩
+  have he : extensionRamificationIdx v ≠ 0 := by
+    intro h0
+    have : localDegree L v = 0 := by rw [hn, h0, mul_zero, zero_mul]
+    exact hpos.ne' this
+  have hf : extensionInertiaDeg v ≠ 0 := by
+    intro h0
+    have : localDegree L v = 0 := by rw [hn, h0, mul_zero]
+    exact hpos.ne' this
+  rw [defect, hn]
+  have hden : ((extensionRamificationIdx v : ℚ) * extensionInertiaDeg v) ≠ 0 :=
+    mul_ne_zero (Nat.cast_ne_zero.mpr he) (Nat.cast_ne_zero.mpr hf)
+  push_cast
+  rw [mul_assoc, mul_div_cancel_right₀ _ hden]
+
+/-- **Kuhlmann, Lemma 11.17** (integrality of the defect, h-finite case): if `0 < localDegree L v`,
+then `defect L v` is a natural number. -/
+theorem exists_defect_eq_natCast_of_pos_localDegree (L : IntermediateField K K̃)
+    (v : extensions K L) (hpos : 0 < localDegree L v) :
+    ∃ d : ℕ, defect L v = d := by
+  obtain ⟨n, hn⟩ := exists_defect_eq_pow_of_pos_localDegree L v hpos
   exact ⟨ringExpChar 𝓀[K] ^ n, by rw [hn]; push_cast; rfl⟩
 
 end DefectForm
