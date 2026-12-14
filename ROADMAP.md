@@ -44,7 +44,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12 and h-finite 11.17; 11.5 and 11.19 approximation types open | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
-| 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | 8A partial (13.1–13.3; 13.5 one way); 8B part 1: 11.78 | XL |
+| 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | 8A partial (13.1–13.3; 13.5 one way); 8B: 11.78, 11.79 | XL |
 | 9 | Upstreaming to Mathlib | steps 1–3 prepared in-repo; bump assessed | — |
 
 ## Stage 1: the fundamental inequality (done)
@@ -710,8 +710,11 @@ field. Tame fields (§13.9 and later) are not started.
   `ShiftingDefectReduced` (the reduced case and the tower steps).
 - **Deviation.** Henselian base and `Ω = K̃` only (the book allows any normal `Ω / K` over any
   valued field); see the file docstring.
-- **Not yet.** Theorem 11.79 (defectless iff, same hypotheses) and its separably / inseparably
-  variants, Lemma 13.4, and the converse of Lemma 13.5.
+- Part 2: `FundamentalInequality/Defect/ShiftingDefectless.lean` (**Kuhlmann, Theorem 11.79**):
+  `isDefectless_iff_of_le_absoluteRamificationField` — for `L ≤ K^r`, `IsDefectless L ↔ IsDefectless K`.
+  Same henselian / `Ω = K̃` setting as 11.78.
+- **Not yet.** The separably / inseparably defectless variants of 11.79 (not defined in the
+  repository), Lemma 13.4, and the converse of Lemma 13.5.
 
 ## Stage 8 remainder: tame fields (planned)
 
