@@ -44,7 +44,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12 and h-finite 11.17; 11.5 and 11.19 approximation types open | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
-| 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | 8A partial (13.1–13.3; 13.5 one way); 8B: 11.78, 11.79, 13.4 | XL |
+| 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | 8A partial (13.1–13.3; 13.5 one way); 8B: 11.78, 11.79, 13.4, 13.5 converse | XL |
 | 9 | Upstreaming to Mathlib | steps 1–3 prepared in-repo; bump assessed | — |
 
 ## Stage 1: the fundamental inequality (done)
@@ -688,10 +688,11 @@ field. Tame fields (§13.9 and later) are not started.
 - **Lemma 13.4** is proved in Stage 8B part 3 (see below), in the henselian / `Ω = K̃` setting
   of 11.78. Its second sentence is read with the tame extension `F` in place of the finite `L`
   (the literal `L`-reading is false in general; cf. Lemma 11.9(b)).
-- **Lemma 13.5, converse.** Purely wild ⇒ `L ∩ K^r = K` is proved. The converse
-  (`L ∩ K^r = K` ⇒ purely wild) and the equivalence with linear disjointness from `K^r` in the
-  direction "trivial intersection ⇒ linearly disjoint" are not proved. Linear disjointness does
-  imply the trivial intersection, with no finiteness hypothesis
+- **Lemma 13.5, converse.** Proved in Stage 8B part 4 (see below): `L ∩ K^r = K` ⇒ purely
+  wild for any algebraic `L` (the repository defines `IsPurelyWild` only for algebraic `L`),
+  and the linear-disjointness form for finite `L`. The linear-disjointness form for infinite
+  algebraic `L` is open (`linearDisjoint_of_isGalois_of_inf_eq_bot` needs a finite left side).
+  Linear disjointness does imply the trivial intersection, with no finiteness hypothesis
   (`IntermediateField.LinearDisjoint.inf_eq_bot`).
 - **(TE1) / (PW1) use the residue characteristic exponent** `ringExpChar 𝓀[K]`, as in
   Lemma 7.29, not the characteristic exponent of the field `K` itself.
@@ -711,13 +712,17 @@ field. Tame fields (§13.9 and later) are not started.
 - Part 3: `FundamentalInequality/Tame/DefectShift.lean` (**Kuhlmann, Lemma 13.4**): the 11.78 and
   11.79 statements for a tame `F` (`defect_sup_eq_of_isTame`, `isDefectlessIn_sup_iff_of_isTame`,
   `isDefectless_iff_of_isTame`, ...) via Theorem 13.2. The second sentence is read for `F`.
+- Part 4: `FundamentalInequality/Tame/PurelyWildConverse.lean` (**Kuhlmann, Lemma 13.5**,
+  converse): `isPurelyWild_of_inf_absoluteRamificationField_eq_bot`,
+  `isPurelyWild_iff_inf_absoluteRamificationField_eq_bot` and `isPurelyWild_iff_linearDisjoint`
+  (finite `L` only).
 - **Not yet.** The separably / inseparably defectless variants of 11.79 (not defined in the
-  repository), and the converse of Lemma 13.5.
+  repository), and the linear-disjointness form of 13.5 for infinite algebraic `L`.
 
 ## Stage 8 remainder: tame fields (planned)
 
-Still open inside §13.1–13.5: Lemma 13.4 and the converse of Lemma 13.5 (see the deviations
-above). The tame-field theory is not started.
+Still open inside §13.1–13.5: the linear-disjointness form of Lemma 13.5 for infinite
+algebraic `L` (see the deviations above). The tame-field theory is not started.
 
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
