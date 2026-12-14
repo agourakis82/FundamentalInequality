@@ -44,7 +44,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12 and h-finite 11.17; 11.5 and 11.19 approximation types open | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
-| 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | 8A partial (13.1–13.3; 13.5 one way) | XL |
+| 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | 8A partial (13.1–13.3; 13.5 one way); 8B part 1: 11.78 | XL |
 | 9 | Upstreaming to Mathlib | steps 1–3 prepared in-repo; bump assessed | — |
 
 ## Stage 1: the fundamental inequality (done)
@@ -687,6 +687,7 @@ field. Tame fields (§13.9 and later) are not started.
 
 - **Lemma 13.4 is not formalized.** The equality `d(L/K) = d(L.F/F)` for tame `F` and finite `L`
   is Kuhlmann's Lemma 11.78 (shift the defect through a subextension of the ramification field).
+  **Stage 8B part 1 now proves 11.78** (see below); wiring it to tame `F` via Theorem 13.2 is open.
   Its proof uses the normal hull, linear disjointness from `K^r`, and the identifications
   `v(E.L) = vE + vL` and `EL = E.L` of residue fields. That argument is larger than the
   absolute-ramification API already in the repository. The further sentence that a tame algebraic
@@ -699,6 +700,18 @@ field. Tame fields (§13.9 and later) are not started.
   (`IntermediateField.LinearDisjoint.inf_eq_bot`).
 - **(TE1) / (PW1) use the residue characteristic exponent** `ringExpChar 𝓀[K]`, as in
   Lemma 7.29, not the characteristic exponent of the field `K` itself.
+
+### Stage 8B, part 1: Kuhlmann Lemma 11.78 (shifting the defect)
+
+- `FundamentalInequality/Defect/ShiftingDefect.lean` (**Kuhlmann, Lemma 11.78**):
+  `finrank_div_ramificationIdx_mul_inertiaDeg_sup_eq`, `isDefectlessIn_sup_iff` and `defect_sup_eq`:
+  for `L ≤ K^r` and finite `E / K`, `d(E ⊔ L / L) = d(E / K)`. Helpers: `ShiftingDefectBasic`
+  (linear disjointness, index and degree lemmas), `ShiftingDefectTower`, `ShiftingDefectAux`,
+  `ShiftingDefectReduced` (the reduced case and the tower steps).
+- **Deviation.** Henselian base and `Ω = K̃` only (the book allows any normal `Ω / K` over any
+  valued field); see the file docstring.
+- **Not yet.** Theorem 11.79 (defectless iff, same hypotheses) and its separably / inseparably
+  variants, Lemma 13.4, and the converse of Lemma 13.5.
 
 ## Stage 8 remainder: tame fields (planned)
 

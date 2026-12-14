@@ -177,8 +177,10 @@ The remaining Chapter 11 gaps are Lemma 11.5 and the approximation-type clause o
 Stage 8A (`FundamentalInequality/Tame/`) defines tame, purely wild, and unramified algebraic
 extensions (Kuhlmann, §13.1) and proves Theorem 13.2 (`K^r` is the maximal tame extension;
 composita of tame extensions are tame), Theorem 13.3 (`K^i` is the maximal tame unramified
-extension), and one direction of Lemma 13.5 (purely wild ⇒ `L ∩ K^r = K`). Lemma 13.4
-(`d(L/K) = d(L.F/F)`) and the converse of Lemma 13.5 are not proved; see [`ROADMAP.md`](ROADMAP.md).
+extension), and one direction of Lemma 13.5 (purely wild ⇒ `L ∩ K^r = K`). Stage 8B (part 1,
+`Defect/ShiftingDefect*.lean`) adds Lemma 11.78 (the defect of `E/K` equals that of `E.L/L` for
+`L ≤ K^r`), for a henselian base and `Ω = K̃` only. Lemma 13.4 (which needs 11.79 for its
+second sentence) and the converse of Lemma 13.5 are not proved; see [`ROADMAP.md`](ROADMAP.md).
 For local fields the new equality overlaps with
 `TauCeti.ramificationIndex_mul_inertiaDegree`; Tau Ceti is neither imported nor
 restated. The planned work beyond this scope is in [`ROADMAP.md`](ROADMAP.md).

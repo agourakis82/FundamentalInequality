@@ -29,6 +29,7 @@ public import FundamentalInequality.Defect.ResidueCharZeroClosed
 public import FundamentalInequality.Defect.DefectTowerGeneral
 public import FundamentalInequality.Defect.HenselizationFinite
 public import FundamentalInequality.Defect.HenselizationDefectless
+public import FundamentalInequality.Defect.ShiftingDefect
 public import FundamentalInequality.Defect.DefectlessExtension
 public import FundamentalInequality.Defect.OstrowskiInfinite
 public import FundamentalInequality.Ramification.ResidueNormal
@@ -1029,3 +1030,8 @@ open ValuativeExtension in
 #print axioms ValuativeExtension.exists_finrank_eq_pow_mul_of_subsingleton_intermediate
 #print axioms ValuativeExtension.exists_finrank_eq_pow_mul_natCard_of_normal_intermediate
 #print axioms ValuativeExtension.exists_finrank_eq_pow_of_isImmediate_of_isHenselian_intermediate
+
+-- Stage 8B (part 1): Kuhlmann Lemma 11.78
+#print axioms ValuativeRel.finrank_div_ramificationIdx_mul_inertiaDeg_sup_eq
+#print axioms ValuativeRel.isDefectlessIn_sup_iff
+#print axioms ValuativeRel.defect_sup_eq
