@@ -182,7 +182,8 @@ extension), and one direction of Lemma 13.5 (purely wild ⇒ `L ∩ K^r = K`). S
 `L ≤ K^r`), for a henselian base and `Ω = K̃` only; part 2 (`ShiftingDefectless.lean`) adds
 Theorem 11.79 (`L` is a defectless field iff `K` is, same setting; the separably / inseparably
 defectless variants are not done); part 3 (`Tame/DefectShift.lean`) adds Lemma 13.4 for tame
-`F` (second sentence read for `F`). The converse of Lemma 13.5 is not proved; see
+`F` (second sentence read for `F`); part 4 (`Tame/PurelyWildConverse.lean`) proves the
+converse of Lemma 13.5 (linear-disjointness form for finite `L` only). Open gaps are in
 [`ROADMAP.md`](ROADMAP.md).
 For local fields the new equality overlaps with
 `TauCeti.ramificationIndex_mul_inertiaDegree`; Tau Ceti is neither imported nor

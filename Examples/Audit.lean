@@ -32,6 +32,7 @@ public import FundamentalInequality.Defect.HenselizationDefectless
 public import FundamentalInequality.Defect.ShiftingDefect
 public import FundamentalInequality.Defect.ShiftingDefectless
 public import FundamentalInequality.Tame.DefectShift
+public import FundamentalInequality.Tame.PurelyWildConverse
 public import FundamentalInequality.Defect.DefectlessExtension
 public import FundamentalInequality.Defect.OstrowskiInfinite
 public import FundamentalInequality.Ramification.ResidueNormal
@@ -1046,3 +1047,8 @@ open ValuativeExtension in
 #print axioms ValuativeRel.isDefectlessIn_sup_iff_of_isTame
 #print axioms ValuativeRel.defect_sup_eq_of_isTame
 #print axioms ValuativeRel.isDefectless_iff_of_isTame
+
+-- Stage 8B (part 4): converse of Kuhlmann Lemma 13.5
+#print axioms ValuativeRel.isPurelyWild_of_inf_absoluteRamificationField_eq_bot
+#print axioms ValuativeRel.isPurelyWild_iff_inf_absoluteRamificationField_eq_bot
+#print axioms ValuativeRel.isPurelyWild_iff_linearDisjoint
