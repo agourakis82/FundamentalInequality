@@ -31,6 +31,7 @@ public import FundamentalInequality.Defect.HenselizationFinite
 public import FundamentalInequality.Defect.HenselizationDefectless
 public import FundamentalInequality.Defect.ShiftingDefect
 public import FundamentalInequality.Defect.ShiftingDefectless
+public import FundamentalInequality.Tame.DefectShift
 public import FundamentalInequality.Defect.DefectlessExtension
 public import FundamentalInequality.Defect.OstrowskiInfinite
 public import FundamentalInequality.Ramification.ResidueNormal
@@ -1039,3 +1040,9 @@ open ValuativeExtension in
 
 -- Stage 8B (part 2): Kuhlmann Theorem 11.79
 #print axioms ValuativeRel.isDefectless_iff_of_le_absoluteRamificationField
+
+-- Stage 8B (part 3): Kuhlmann Lemma 13.4
+#print axioms ValuativeRel.finrank_div_ramificationIdx_mul_inertiaDeg_sup_eq_of_isTame
+#print axioms ValuativeRel.isDefectlessIn_sup_iff_of_isTame
+#print axioms ValuativeRel.defect_sup_eq_of_isTame
+#print axioms ValuativeRel.isDefectless_iff_of_isTame

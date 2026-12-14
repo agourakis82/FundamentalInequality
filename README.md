@@ -181,8 +181,9 @@ extension), and one direction of Lemma 13.5 (purely wild ⇒ `L ∩ K^r = K`). S
 `Defect/ShiftingDefect*.lean`) adds Lemma 11.78 (the defect of `E/K` equals that of `E.L/L` for
 `L ≤ K^r`), for a henselian base and `Ω = K̃` only; part 2 (`ShiftingDefectless.lean`) adds
 Theorem 11.79 (`L` is a defectless field iff `K` is, same setting; the separably / inseparably
-defectless variants are not done). Lemma 13.4 and the converse of Lemma 13.5 are not proved;
-see [`ROADMAP.md`](ROADMAP.md).
+defectless variants are not done); part 3 (`Tame/DefectShift.lean`) adds Lemma 13.4 for tame
+`F` (second sentence read for `F`). The converse of Lemma 13.5 is not proved; see
+[`ROADMAP.md`](ROADMAP.md).
 For local fields the new equality overlaps with
 `TauCeti.ramificationIndex_mul_inertiaDegree`; Tau Ceti is neither imported nor
 restated. The planned work beyond this scope is in [`ROADMAP.md`](ROADMAP.md).
