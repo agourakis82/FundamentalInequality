@@ -87,7 +87,8 @@ theorem _root_.ValuativeRel.IsRankLeOne.of_finiteDimensional
     pow_lt_pow_left₀ (ha := (zero_le : 0 ≤ y ^ n)) hlt he
   exact this.not_ge hx_le'
 
-/-- Nontriviality of the value group lifts along a valuative extension. -/
+/-- Nontriviality of the value group lifts along a valuative extension.
+This is not a numbered result in Kuhlmann. -/
 theorem _root_.ValuativeRel.IsNontrivial.of_valuativeExtension
     (K L : Type*) [Field K] [Field L] [Algebra K L]
     [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L]
