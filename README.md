@@ -106,7 +106,8 @@ Kuhlmann's Lemmas 7.46 and 7.47 (double cosets `Gal(K̃/K^h) \ Gal(K̃/K) / Gal(
 degree sums (7.22)–(7.23), and the bijection with `extensions K L`); `Sum.lean` proves Corollary
 7.48 (local degree sum (7.24)), the local inequality (7.25), Theorem 7.49 (Ostrowski's fundamental
 inequality `∑ w, e(w) * f(w) ≤ [L : K]`, (7.26), in both `Fintype` and `finsum` forms for
-valuations of arbitrary rank and in arbitrary characteristic), `Nat.card (extensions K L) ≤ [L : K]`
+valuations of arbitrary rank and in arbitrary characteristic),
+`Nat.card (extensions K L) ≤ [L : K]`
 (Corollary 6.56), and Corollary 7.50 (`e * f * g ≤ [L : K]` for normal extensions, (7.27)); and
 `IdealBridge.lean` and `Equality.lean` establish the localization identification
 `IsLocalization.AtPrime B (idealOfLyingOver B)`, the bijection with primes of the integral closure
@@ -122,7 +123,8 @@ and the trivial, DVR, and complete-discrete cases; and `Tower.lean` proves trans
 (Lemma 11.6), multiplicativity of the defect in the unique-extension/henselian case (Lemma 11.4),
 and defines defectless fields `ValuativeRel.IsDefectless` with Corollary 11.8 and Lemma 11.9(a).
 `Examples/Defect.lean` verifies `d = p > 1` (`¬ IsDefectlessIn`) on the Artin–Schreier defect
-family and `d = 1` (`IsDefectlessIn`, `IsDefectless ℚ_[p]`) on `ℚ_[p](√p)`. Stage 7A is complete
+family and `d = 1` (`IsDefectlessIn`, `IsDefectless ℚ_[p]`) on `ℚ_[p](√p)`.
+Stage 7A is complete
 for arbitrary-degree, arbitrary-rank, arbitrary-characteristic normal algebraic extensions `L/K`:
 `FundamentalInequality/Ramification/ResidueNormal.lean` proves normality of the residue field
 extension (Kuhlmann, Lemma 6.61); `Inertia.lean` and `RamificationGroup.lean` formalize the
@@ -133,15 +135,19 @@ ramification fields `T` and `V` ((7.10)) and prove Lemma 7.6, `Gal(L/T) = G^i`, 
 Lemma 7.7, and Corollary 7.8; `ResidueSurjective.lean`, `InertiaField.lean`, and
 `InertiaDegree.lean` prove surjectivity of (7.2), `G^d/G^i ≃* Aut(𝓀[L]/𝓀[K])`,
 `Gal(T/Z) ≃* Aut(𝓀[L]/𝓀[K])`, Lemma 7.14, and Theorem 7.13 (`vT = vK`, `𝓀[T]` = relative
-separable closure of `𝓀[K]` in `𝓀[L]`, `𝓀[L]/𝓀[T]` purely inseparable, and `[K₁ : K₀] =
-[𝓀[K₁] : 𝓀[K₀]]`, `e(K₁/K₀) = 1` for finite `Z ≤ K₀ ≤ K₁ ≤ T`); and `Examples/Ramification.lean`
-checks the API on trivial extensions, `ℚ_[p](√p)`, the Artin–Schreier defect family, and general
+separable closure of `𝓀[K]` in `𝓀[L]`, `𝓀[L]/𝓀[T]` purely inseparable,
+and `[K₁ : K₀] =
+[𝓀[K₁] : 𝓀[K₀]]`, `e(K₁/K₀) = 1` for finite `Z ≤ K₀ ≤ K₁ ≤ T`);
+and `Examples/Ramification.lean`
+checks the API on trivial extensions, `ℚ_[p](√p)`, the Artin–Schreier defect family,
+and general
 normal algebraic extensions. Stage 7B (§7.5, the ramification field `V`) is complete in full
 arbitrary-degree, arbitrary-rank, arbitrary-characteristic generality for normal algebraic
 extensions `L/K` (with §7.7 absolute ramification theory partly landed, see below):
 `ProPGroup.lean` and `ValueGroupPGroup.lean` define pro-`p` / pro-`p'` groups and `p'`-divisible
 closures and prove Kuhlmann's Lemma 7.15; `RamificationFieldP.lean` proves Theorem 7.16 (`G^r` is
-pro-`p`, `vL/vV` is a `p`-group, `𝓀[L]/𝓀[V]` is purely inseparable, `[L : V] = p^n` when finite,
+pro-`p`, `vL/vV` is a `p`-group, `𝓀[L]/𝓀[V]` is purely inseparable,
+`[L : V] = p^n` when finite,
 and `G^r = ⊥`, `V = ⊤` in residue characteristic `0`); `RamificationTower.lean`
 re-exports Corollary 7.17 from `RamificationTowerPGroup.lean`, `RamificationTowerStep.lean`,
 and `RamificationTowerArtinSchreier.lean`; `RamificationPairing.lean` and
@@ -165,14 +171,16 @@ arbitrary algebraic generality, plus the finite degree formulas);
 every §7.7 result. Stage 6B core (Kuhlmann §11.3–11.4) is landed:
 `FundamentalInequality/Defect/OstrowskiLemma.lean` proves the henselian Type-level Lemma of
 Ostrowski (`[L : K] = p ^ n * e * f`, Kuhlmann Lemma 11.17) in full universe generality;
-`OstrowskiLemmaGeneral.lean` proves the general defect form (`d(L/K, v) = p ^ n ∈ ℕ`, Lemma 11.17
+`OstrowskiLemmaGeneral.lean` proves the general defect form (`d(L/K, v) = p ^ n ∈ ℕ`,
+Lemma 11.17
 for finite extensions and, via `0 < localDegree`, for h-finite extensions) and
 Corollaries 11.18–11.20;
 `OstrowskiInfinite.lean` adds the unique-extension and arbitrary-degree forms of Corollaries 11.18
 and 11.19 (finite subextensions; approximation types from Chapter 8 are not included); and
 `ResidueCharZero.lean` proves Theorem 11.23
 (every valued field of residue characteristic zero is defectless). Stage 6C adds
-Lemmas 11.21–11.22 (`RamificationDefect.lean`, `RamificationDefectless.lean`: the defect is the same
+Lemmas 11.21–11.22 (`RamificationDefect.lean`, `RamificationDefectless.lean`:
+the defect is the same
 over `K`, `Z`, `T`, `V`, and extensions inside the ramification field are defectless) and
 Corollary 11.24 / Lemma 11.25 (`ResidueCharZeroClosed.lean`). Stage 6D adds the general Lemma 11.4
 and Corollary 11.14 (`DefectTowerGeneral.lean`), the part of Lemma 24.37 needed for
