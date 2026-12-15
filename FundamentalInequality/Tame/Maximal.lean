@@ -125,7 +125,7 @@ theorem residueFieldSeparable_of_le_absoluteRamificationField
       ValuativeExtension.valuativeExtension_of_intermediateField _
     have hKKr : ValuativeExtension K Kr :=
       ValuativeExtension.comp (K := K) (F := Ki) (L := Kr)
-    letI : Algebra E Kr := RingHom.toAlgebra
+    let : Algebra E Kr := RingHom.toAlgebra
       { toFun := fun x ↦ ⟨x.1, hE x.2⟩
         map_one' := rfl
         map_mul' := fun _ _ ↦ rfl
@@ -162,11 +162,11 @@ from Lemmas 7.29 and 11.22). -/
 theorem isDefectlessIn_of_le_absoluteRamificationField_over_bot
     (E : IntermediateField K K̃) [FiniteDimensional K E]
     (hE : E ≤ absoluteRamificationField K) : IsDefectlessIn K E := by
-  letI := absoluteValuativeRel K
-  haveI : ValuativeExtension K K̃ := absoluteValuativeExtension K
+  let := absoluteValuativeRel K
+  have : ValuativeExtension K K̃ := absoluteValuativeExtension K
   let u : extensions K K̃ := ⟨absoluteValuativeRel K, absoluteValuativeExtension K⟩
-  letI := ValuativeRel.comap (algebraMap E K̃)
-  haveI : ValuativeExtension K E :=
+  let := ValuativeRel.comap (algebraMap E K̃)
+  have : ValuativeExtension K E :=
     ValuativeExtension.valuativeExtension_of_intermediateField E
   let v : extensions K E := ⟨‹ValuativeRel E›, by
     simpa [mem_extensions] using (‹ValuativeExtension K E›)⟩
@@ -189,10 +189,10 @@ theorem le_absoluteRamificationField_of_satisfiesTameExtensionConditions
     (E : IntermediateField K K̃) [FiniteDimensional K E]
     (hE : SatisfiesTameExtensionConditions K E) : E ≤ absoluteRamificationField K := by
   obtain ⟨hcop, hsep, hdef⟩ := hE
-  letI := absoluteValuativeRel K
-  haveI : ValuativeExtension K K̃ := absoluteValuativeExtension K
-  letI := ValuativeRel.comap (algebraMap E K̃)
-  haveI : ValuativeExtension K E :=
+  let := absoluteValuativeRel K
+  have : ValuativeExtension K K̃ := absoluteValuativeExtension K
+  let := ValuativeRel.comap (algebraMap E K̃)
+  have : ValuativeExtension K E :=
     ValuativeExtension.valuativeExtension_of_intermediateField E
   have hcop' : Nat.Coprime (ValuativeExtension.ramificationIdx K E) (ringExpChar 𝓀[K]) := by
     simpa [RamificationIdxCoprime] using hcop
@@ -200,28 +200,28 @@ theorem le_absoluteRamificationField_of_satisfiesTameExtensionConditions
     simpa [ResidueFieldSeparable] using hsep
   let V₀ : IntermediateField K K̃ := E ⊓ absoluteRamificationField K
   let T₀ : IntermediateField K K̃ := E ⊓ absoluteInertiaField K
-  letI := ValuativeRel.comap (algebraMap V₀ K̃)
-  letI := ValuativeRel.comap (algebraMap T₀ K̃)
-  haveI : ValuativeExtension K V₀ :=
+  let := ValuativeRel.comap (algebraMap V₀ K̃)
+  let := ValuativeRel.comap (algebraMap T₀ K̃)
+  have : ValuativeExtension K V₀ :=
     ValuativeExtension.valuativeExtension_of_intermediateField V₀
-  haveI : ValuativeExtension K T₀ :=
+  have : ValuativeExtension K T₀ :=
     ValuativeExtension.valuativeExtension_of_intermediateField T₀
-  letI : Algebra V₀ E :=
+  let : Algebra V₀ E :=
     RingHom.toAlgebra (IntermediateField.inclusion (inf_le_left : V₀ ≤ E)).toRingHom
-  letI : Algebra T₀ E :=
+  let : Algebra T₀ E :=
     RingHom.toAlgebra (IntermediateField.inclusion (inf_le_left : T₀ ≤ E)).toRingHom
-  letI : Algebra T₀ V₀ := RingHom.toAlgebra (IntermediateField.inclusion
+  let : Algebra T₀ V₀ := RingHom.toAlgebra (IntermediateField.inclusion
     (inf_le_inf_left E (absoluteInertiaField_le_absoluteRamificationField K) :
       T₀ ≤ V₀)).toRingHom
-  haveI : IsScalarTower K V₀ E := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  haveI : IsScalarTower K T₀ E := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  haveI : IsScalarTower K T₀ V₀ := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  haveI : IsScalarTower T₀ V₀ E := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  haveI : ValuativeExtension V₀ E :=
+  have : IsScalarTower K V₀ E := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
+  have : IsScalarTower K T₀ E := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
+  have : IsScalarTower K T₀ V₀ := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
+  have : IsScalarTower T₀ V₀ E := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
+  have : ValuativeExtension V₀ E :=
     ⟨fun _ _ ↦ by rw [ValuativeRel.comap_vle_iff, ValuativeRel.comap_vle_iff]; rfl⟩
-  haveI : ValuativeExtension T₀ E :=
+  have : ValuativeExtension T₀ E :=
     ⟨fun _ _ ↦ by rw [ValuativeRel.comap_vle_iff, ValuativeRel.comap_vle_iff]; rfl⟩
-  haveI : ValuativeExtension T₀ V₀ :=
+  have : ValuativeExtension T₀ V₀ :=
     ⟨fun _ _ ↦ by rw [ValuativeRel.comap_vle_iff, ValuativeRel.comap_vle_iff]; rfl⟩
   have hprime : IsPPrimeGroup (ringExpChar 𝓀[K])
       (ValuativeExtension.valueGroupQuotient K E) := by
@@ -267,9 +267,9 @@ theorem le_absoluteRamificationField_of_satisfiesTameExtensionConditions
     ((isDefectlessIn_iff_ramificationIdx_mul_inertiaDeg_eq_finrank_of_subsingleton K E).mp
       hdef).symm
   have hfinV : FiniteDimensional K V₀ := by
-    letI : Algebra V₀ E :=
+    let : Algebra V₀ E :=
       RingHom.toAlgebra (IntermediateField.inclusion (inf_le_left : V₀ ≤ E)).toRingHom
-    haveI : IsScalarTower K V₀ E := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
+    have : IsScalarTower K V₀ E := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
     exact Module.Finite.left K V₀ E
   let vV : extensions K V₀ := ⟨‹ValuativeRel V₀›, by
     simpa [mem_extensions] using (‹ValuativeExtension K V₀›)⟩

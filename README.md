@@ -58,9 +58,11 @@ permanent alias for it.
 | `isImmediate_iff_ramificationIdx_eq_one_and_inertiaDeg_eq_one` | immediate iff `e = f = 1` |
 | `exists_max_val_mul`, `valuation_independence` | Kuhlmann's Lemma 6.12 |
 | `finite_residueField_extension`, `finite_valueGroup_quotient` | finiteness |
-| `ramificationIdx_mul_inertiaDeg_le_finrank` (alias `fundamental_inequality`) | Kuhlmann's Lemma 6.13 |
+| `ramificationIdx_mul_inertiaDeg_le_finrank` (alias `fundamental_inequality`) | |
+| | Kuhlmann's Lemma 6.13 |
 | `span_eq_top_of_completeSpace` | successive-approximation spanning over a complete discrete base |
-| `ramificationIdx_mul_inertiaDeg_eq_finrank` | `e f = [L:K]` over a complete discrete rank-at-most-one base |
+| `ramificationIdx_mul_inertiaDeg_eq_finrank` | |
+| | `e f = [L:K]` over a complete discrete rank-at-most-one base |
 
 The middle factor of `ramificationIdx_mul_ramificationIdx` is `ramificationIdx K F`, the
 index in `(ValueGroupWithZero F)ˣ`, transported into `(ValueGroupWithZero L)ˣ`
@@ -71,7 +73,8 @@ along `mapValueGroupWithZero F L` by `Subgroup.index_map_of_injective`.
 The library proves the inequality for one valuative extension and the equality
 `e f = [L:K]` when the base is complete, discrete, and rank at most one. Under the
 same hypotheses, `ValuativeRel.IsHenselian.of_completeSpace_of_isDiscrete`
-proves that the valuation ring is henselian. Stage 4B is complete and provides the valuation-extension API: pullback
+proves that the valuation ring is henselian. Stage 4B is complete and provides
+the valuation-extension API: pullback
 (`ValuativeRel.comap`), the valuation-subring criterion
 (`ValuativeExtension.iff_comap_valuationSubring_eq`), existence of extensions
 (`ValuativeExtension.exists_valuativeRel`), the Galois-equivariant bijection
@@ -141,7 +144,8 @@ closures and prove Kuhlmann's Lemma 7.15; `RamificationFieldP.lean` proves Theor
 pro-`p`, `vL/vV` is a `p`-group, `𝓀[L]/𝓀[V]` is purely inseparable, `[L : V] = p^n` when finite,
 and `G^r = ⊥`, `V = ⊤` in residue characteristic `0`); `RamificationTower.lean`
 re-exports Corollary 7.17 from `RamificationTowerPGroup.lean`, `RamificationTowerStep.lean`,
-and `RamificationTowerArtinSchreier.lean`; `RamificationPairing.lean` and `RamificationSylow.lean` prove Lemma 7.18 (`G^r` is the
+and `RamificationTowerArtinSchreier.lean`; `RamificationPairing.lean` and
+`RamificationSylow.lean` prove Lemma 7.18 (`G^r` is the
 unique `p`-Sylow subgroup of `G^i` in the finite case and contains every closed pro-`p` subgroup
 of `G^i`); `TameCore.lean` and `TameQuotient.lean` prove Theorem 7.19 (`V/T` is an abelian pro-`p'`
 Galois extension, `𝓀[V] = 𝓀[T]`, `vV` is the `p'`-divisible closure of `vK` in `vL`, and
@@ -156,12 +160,14 @@ absolute inertia and ramification fields `K^i`, `K^r` of a henselian field and p
 `AbsoluteProps.lean` proves Lemmas 7.28, 7.29 and 7.31, `AbsoluteImmediate.lean` proves Lemma 7.30,
 and `AbsoluteIntersectionHelpers.lean`, `AbsoluteIntersectionInertia{Basic,}.lean`, and
 `AbsoluteIntersectionRamification{Residue,Degree,PGroup,}.lean` prove Lemma 7.32(a)–(b) (in full
-arbitrary algebraic generality, plus the finite degree formulas); `Examples/RamificationField.lean` also instantiates
+arbitrary algebraic generality, plus the finite degree formulas);
+`Examples/RamificationField.lean` also instantiates
 every §7.7 result. Stage 6B core (Kuhlmann §11.3–11.4) is landed:
 `FundamentalInequality/Defect/OstrowskiLemma.lean` proves the henselian Type-level Lemma of
 Ostrowski (`[L : K] = p ^ n * e * f`, Kuhlmann Lemma 11.17) in full universe generality;
 `OstrowskiLemmaGeneral.lean` proves the general defect form (`d(L/K, v) = p ^ n ∈ ℕ`, Lemma 11.17
-for finite extensions and, via `0 < localDegree`, for h-finite extensions) and Corollaries 11.18–11.20;
+for finite extensions and, via `0 < localDegree`, for h-finite extensions) and
+Corollaries 11.18–11.20;
 `OstrowskiInfinite.lean` adds the unique-extension and arbitrary-degree forms of Corollaries 11.18
 and 11.19 (finite subextensions; approximation types from Chapter 8 are not included); and
 `ResidueCharZero.lean` proves Theorem 11.23

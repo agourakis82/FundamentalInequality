@@ -460,15 +460,41 @@ intermediate fields of `AlgebraicClosure K / K`):
   - Separably defectless and inseparably defectless fields in Theorem 11.12 are not separate
     typeclasses.
 - **Remaining after Stage 6C (gaps):**
-  - General Lemma 11.4: an agy attempt was stopped unfinished; it still needs transport of
-    `henselization` across `AlgebraicClosure E ≃ₐ[E] AlgebraicClosure K`.
+  On current main, Lemma 11.5 stays out of scope. The other items in this list have
+  since been proved, as follows.
+  - General Lemma 11.4 is proved in Stage 6D
+    (`FundamentalInequality/Defect/DefectTowerGeneral.lean`: `localDegree_tower`,
+    `localDegree_pos_tower_iff`, `defect_tower`, `defect_eq_one_tower_iff`, and
+    `exists_algEquiv_intermediateField_extensions`).
   - Lemma 11.5 (vector-space defect): out of scope; Kuhlmann calls the proof difficult
     ([GRE–MAT–POP1]).
-  - Lemma 11.11 / Theorem 11.12, converse of Lemma 11.9(a), Lemma 11.9(b): not attempted
-    (needs Lemma 24.37 and the general Lemma 11.4).
-  - 6B deviations still open: h-finite Lemma 11.17, infinite Cor 11.18, approximation part of
-    Cor 11.19.
+  - Lemma 11.11 and Theorem 11.12 are proved in Stage 6D
+    (`FundamentalInequality/Defect/HenselizationDefectless.lean`, using the part of
+    Lemma 24.37 in `HenselizationFinite.lean`). The converse of Lemma 11.9(a) and
+    Lemma 11.9(b) are proved in `DefectlessExtension.lean`
+    (`isDefectless_iff_isDefectlessIn_and_forall_isDefectless`,
+    `isDefectless_iff_isDefectless_and_isDefectlessIn_of_subsingleton`, and
+    `isDefectless_iff_isDefectless_and_isDefectlessIn_of_normal`).
+    Separably defectless and inseparably defectless fields are still not separate
+    typeclasses.
+  - h-finite Lemma 11.17 is proved
+    (`ValuativeRel.exists_defect_eq_pow_of_pos_localDegree` in
+    `OstrowskiLemmaGeneral.lean`).
+  - Corollary 11.18 at arbitrary degree is proved on finite subextensions
+    (`OstrowskiInfinite.lean`: `exists_finrank_eq_pow_mul_of_subsingleton_intermediate`
+    and `exists_finrank_eq_pow_mul_natCard_of_normal_intermediate`). Packaging that
+    identity as one multiplication in a supernatural monoid is still open: this pin
+    has no `Supernatural` type.
+  - The approximation-type sentence of Corollary 11.19 is still open (it needs
+    Kuhlmann's Chapter 8, Theorem 8.18, which is not formalized). The immediate
+    algebraic extension clause is proved
+    (`exists_finrank_eq_pow_of_isImmediate_of_isHenselian_intermediate`).
 - **Remaining Stage 6B items (deferred):**
+  Historical snapshot from the end of Stage 6B. On current main, Lemmas 11.21–11.22,
+  Corollaries 11.24–11.25, h-finite Lemma 11.17, general Lemma 11.4, Lemma 11.11,
+  Theorem 11.12, and Lemma 11.9(a)–(b) are proved; see the Stage 6C and 6D notes
+  above. Lemma 11.5 stays out of scope. The bullets below record what was still open
+  when Stage 6B landed.
   - Lemmas 11.21–11.22 (`d(L/K) = d(L/Z) = d(L/T) = d(L/V)` and h-defectlessness inside the
     ramification field), h-finite generalization of Lemma 11.17, and Corollaries 11.24–11.25.
   - General (non-unique-extension) Lemma 11.4 (requires transporting `henselization` across

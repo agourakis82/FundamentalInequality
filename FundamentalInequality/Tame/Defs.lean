@@ -143,10 +143,10 @@ private theorem comap_botEquiv :
     letI := ValuativeRel.comap (algebraMap B K̃)
     ValuativeRel.comap (IntermediateField.botEquiv K K̃).toRingHom =
       (inferInstance : ValuativeRel B) := by
-  letI := absoluteValuativeRel K
-  haveI : ValuativeExtension K K̃ := absoluteValuativeExtension K
+  let := absoluteValuativeRel K
+  have : ValuativeExtension K K̃ := absoluteValuativeExtension K
   let B : IntermediateField K K̃ := ⊥
-  letI := ValuativeRel.comap (algebraMap B K̃)
+  let := ValuativeRel.comap (algebraMap B K̃)
   let e : B ≃ₐ[K] K := IntermediateField.botEquiv K K̃
   ext a b
   rw [ValuativeRel.comap_vle_iff]
@@ -167,11 +167,11 @@ theorem ramificationIdx_bot :
     haveI : ValuativeExtension K (⊥ : IntermediateField K K̃) :=
       ValuativeExtension.valuativeExtension_of_intermediateField _
     ValuativeExtension.ramificationIdx K (⊥ : IntermediateField K K̃) = 1 := by
-  letI := absoluteValuativeRel K
-  haveI : ValuativeExtension K K̃ := absoluteValuativeExtension K
+  let := absoluteValuativeRel K
+  have : ValuativeExtension K K̃ := absoluteValuativeExtension K
   let B : IntermediateField K K̃ := ⊥
-  letI := ValuativeRel.comap (algebraMap B K̃)
-  haveI : ValuativeExtension K B :=
+  let := ValuativeRel.comap (algebraMap B K̃)
+  have : ValuativeExtension K B :=
     ValuativeExtension.valuativeExtension_of_intermediateField B
   let e : B ≃ₐ[K] K := IntermediateField.botEquiv K K̃
   have he := comap_botEquiv (K := K)
@@ -186,11 +186,11 @@ theorem inertiaDeg_bot :
     haveI : ValuativeExtension K (⊥ : IntermediateField K K̃) :=
       ValuativeExtension.valuativeExtension_of_intermediateField _
     ValuativeExtension.inertiaDeg K (⊥ : IntermediateField K K̃) = 1 := by
-  letI := absoluteValuativeRel K
-  haveI : ValuativeExtension K K̃ := absoluteValuativeExtension K
+  let := absoluteValuativeRel K
+  have : ValuativeExtension K K̃ := absoluteValuativeExtension K
   let B : IntermediateField K K̃ := ⊥
-  letI := ValuativeRel.comap (algebraMap B K̃)
-  haveI : ValuativeExtension K B :=
+  let := ValuativeRel.comap (algebraMap B K̃)
+  have : ValuativeExtension K B :=
     ValuativeExtension.valuativeExtension_of_intermediateField B
   let e : B ≃ₐ[K] K := IntermediateField.botEquiv K K̃
   have he := comap_botEquiv (K := K)
@@ -200,12 +200,11 @@ theorem inertiaDeg_bot :
 theorem satisfiesTameExtensionConditions_bot :
     SatisfiesTameExtensionConditions K (⊥ : IntermediateField K K̃) := by
   refine ⟨?_, ?_, isDefectlessIn_bot K K̃⟩
-  · simpa [RamificationIdxCoprime, ramificationIdx_bot] using
-      Nat.coprime_one_left (ringExpChar 𝓀[K])
-  · letI := absoluteValuativeRel K
-    haveI : ValuativeExtension K K̃ := absoluteValuativeExtension K
-    letI := ValuativeRel.comap (algebraMap (⊥ : IntermediateField K K̃) K̃)
-    haveI : ValuativeExtension K (⊥ : IntermediateField K K̃) :=
+  · simp [RamificationIdxCoprime, ramificationIdx_bot]
+  · let := absoluteValuativeRel K
+    have : ValuativeExtension K K̃ := absoluteValuativeExtension K
+    let := ValuativeRel.comap (algebraMap (⊥ : IntermediateField K K̃) K̃)
+    have : ValuativeExtension K (⊥ : IntermediateField K K̃) :=
       ValuativeExtension.valuativeExtension_of_intermediateField _
     have hdeg := inertiaDeg_bot (K := K)
     rw [ValuativeExtension.inertiaDeg_eq_one_iff] at hdeg
@@ -223,20 +222,20 @@ theorem isTame_bot : IsTame K (⊥ : IntermediateField K K̃) := by
 
 /-- The trivial extension is unramified (Kuhlmann, §13.1). -/
 theorem isUnramified_bot : IsUnramified K (⊥ : IntermediateField K K̃) := by
-  letI := absoluteValuativeRel K
-  haveI : ValuativeExtension K K̃ := absoluteValuativeExtension K
-  letI := ValuativeRel.comap (algebraMap (⊥ : IntermediateField K K̃) K̃)
-  haveI : ValuativeExtension K (⊥ : IntermediateField K K̃) :=
+  let := absoluteValuativeRel K
+  have : ValuativeExtension K K̃ := absoluteValuativeExtension K
+  let := ValuativeRel.comap (algebraMap (⊥ : IntermediateField K K̃) K̃)
+  have : ValuativeExtension K (⊥ : IntermediateField K K̃) :=
     ValuativeExtension.valuativeExtension_of_intermediateField _
   exact (ValuativeExtension.ramificationIdx_eq_one_iff).mp (ramificationIdx_bot (K := K))
 
 /-- The trivial extension is purely wild (Kuhlmann, §13.1). -/
 theorem isPurelyWild_bot : IsPurelyWild K (⊥ : IntermediateField K K̃) := by
   unfold IsPurelyWild
-  letI := absoluteValuativeRel K
-  haveI : ValuativeExtension K K̃ := absoluteValuativeExtension K
-  letI := ValuativeRel.comap (algebraMap (⊥ : IntermediateField K K̃) K̃)
-  haveI : ValuativeExtension K (⊥ : IntermediateField K K̃) :=
+  let := absoluteValuativeRel K
+  have : ValuativeExtension K K̃ := absoluteValuativeExtension K
+  let := ValuativeRel.comap (algebraMap (⊥ : IntermediateField K K̃) K̃)
+  have : ValuativeExtension K (⊥ : IntermediateField K K̃) :=
     ValuativeExtension.valuativeExtension_of_intermediateField _
   refine ⟨?_, ?_⟩
   · have hidx := ramificationIdx_bot (K := K)
@@ -244,8 +243,7 @@ theorem isPurelyWild_bot : IsPurelyWild K (⊥ : IntermediateField K K̃) := by
     have hsub : Subsingleton
         ((ValueGroupWithZero (⊥ : IntermediateField K K̃))ˣ ⧸
           ValuativeExtension.valueGroupSubgroup K (⊥ : IntermediateField K K̃)) := by
-      simpa [ValuativeExtension.valueGroupSubgroup, hidx] using
-        QuotientGroup.subsingleton_quotient_top (G := (ValueGroupWithZero _)ˣ)
+      simp [ValuativeExtension.valueGroupSubgroup, hidx]
     exact IsPGroup.of_subsingleton _ _
   · have hdeg := inertiaDeg_bot (K := K)
     rw [ValuativeExtension.inertiaDeg_eq_one_iff] at hdeg
@@ -263,11 +261,11 @@ theorem isTame_of_charZero_residueField [CharZero 𝓀[K]] (L : IntermediateFiel
   intro E _ hfin
   refine ⟨?_, ?_, isDefectlessIn_of_charZero_residueField K E⟩
   · have hp : ringExpChar 𝓀[K] = 1 := ringExpChar.eq 𝓀[K] 1
-    simpa [RamificationIdxCoprime, hp] using Nat.coprime_one_right 1
-  · letI := absoluteValuativeRel K
-    haveI : ValuativeExtension K K̃ := absoluteValuativeExtension K
-    letI := ValuativeRel.comap (algebraMap E K̃)
-    haveI : ValuativeExtension K E :=
+    simp [RamificationIdxCoprime]
+  · let := absoluteValuativeRel K
+    have : ValuativeExtension K K̃ := absoluteValuativeExtension K
+    let := ValuativeRel.comap (algebraMap E K̃)
+    have : ValuativeExtension K E :=
       ValuativeExtension.valuativeExtension_of_intermediateField E
     have : Module.Finite 𝓀[K] 𝓀[E] :=
       ValuativeExtension.finite_residueField_extension (K := K) (L := E)

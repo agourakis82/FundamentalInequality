@@ -34,6 +34,9 @@ section TowerHelpers
 /-- In a finite purely inseparable extension `E/F` of characteristic `p` (prime) with `E ≠ ⊥`,
 there exists an intermediate field `M ≤ E` that is purely inseparable (hence normal) of degree
 `p` over `F`. -/
+-- `unusedArguments` reports `[FiniteDimensional F E]` (its argument 10): that
+-- instance variable does not occur in the elaborated proof. It stays, because the
+-- step is stated only for finite `E` (see the docstring) and every caller supplies it.
 @[nolint unusedArguments]
 private theorem exists_purelyInseparable_step_finrank_eq_prime
     {F L : Type*} [Field F] [Field L] [Algebra F L]
