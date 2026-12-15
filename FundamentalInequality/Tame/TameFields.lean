@@ -1,0 +1,132 @@
+/-
+Copyright (c) 2026 Alessandro Linzi. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Alessandro Linzi
+-/
+module
+
+public import FundamentalInequality.Tame.Maximal
+
+/-!
+# Tame fields (Kuhlmann, §13.9)
+
+## References
+
+* [F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], §13.9.
+-/
+
+@[expose] public section
+
+open scoped ValuativeRel
+
+universe u
+
+namespace ValuativeRel
+
+variable {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K]
+
+local notation "K̃" => AlgebraicClosure K
+
+variable (K) in
+/-- A henselian valued field `(K, v)` is a **tame field** if `K̃ / K` is a tame extension
+(Kuhlmann, §13.9). -/
+def IsTameField : Prop :=
+  IsTame K (⊤ : IntermediateField K K̃)
+
+variable (K) in
+/-- A henselian valued field `(K, v)` is **separably tame** if `K^sep / K` is a tame extension
+(Kuhlmann, §13.9). -/
+def IsSeparablyTameField : Prop :=
+  IsTame K (separableClosure K K̃)
+
+variable (K) in
+/-- A henselian valued field `(K, v)` is **purely wild** if `K̃ / K` is a purely wild extension
+(Kuhlmann, §13.9). -/
+def IsPurelyWildField : Prop :=
+  IsPurelyWild K (⊤ : IntermediateField K K̃)
+
+/-- **Kuhlmann, Lemma 13.33**: a henselian valued field `K` is a tame field if and only if
+`K^r = K̃`. -/
+theorem isTameField_iff_absoluteRamificationField_eq_top :
+    IsTameField K ↔ absoluteRamificationField K = ⊤ := by
+  rw [IsTameField, isTame_iff_le_absoluteRamificationField, top_le_iff]
+
+/-- Every algebraic extension `L / K` of a tame field `K` is a tame extension
+(Kuhlmann, Lemma 13.33). -/
+theorem IsTameField.isTame (hK : IsTameField K) (L : IntermediateField K K̃) :
+    IsTame K L :=
+  hK.of_le le_top
+
+/-- **Kuhlmann, Lemma 13.33**: every algebraic extension `L` of a tame field `K` (equipped with
+the unique extension of the valuation) is a tame field. -/
+theorem IsTameField.intermediateField (hK : IsTameField K) (L : IntermediateField K K̃) :
+    letI := absoluteValuativeRel K
+    letI := ValuativeRel.comap (algebraMap L K̃)
+    haveI : ValuativeExtension K K̃ := absoluteValuativeExtension K
+    haveI : ValuativeExtension K L :=
+      ValuativeExtension.valuativeExtension_of_intermediateField L
+    haveI : IsHenselian L := IsHenselian.of_algebraic (K := K) (L := L)
+    IsTameField L := by
+  let := absoluteValuativeRel K
+  let := ValuativeRel.comap (algebraMap L K̃)
+  have : ValuativeExtension K K̃ := absoluteValuativeExtension K
+  have : ValuativeExtension K L := ValuativeExtension.valuativeExtension_of_intermediateField L
+  have : IsHenselian L := IsHenselian.of_algebraic (K := K) (L := L)
+  rw [isTameField_iff_absoluteRamificationField_eq_top]
+  have hKr : absoluteRamificationField K = ⊤ :=
+    isTameField_iff_absoluteRamificationField_eq_top.mp hK
+  have hram_top : ∀ y : K̃, y ∈ ramificationField L (L := K̃) := by
+    have hram := ramificationField_algebraic_restrictScalars_eq_sup_absoluteRamificationField L
+    rw [hKr, sup_top_eq] at hram
+    intro y
+    change y ∈ (ramificationField L (L := K̃)).restrictScalars K
+    rw [hram]
+    trivial
+  have : Algebra.IsAlgebraic L K̃ := Algebra.IsAlgebraic.tower_top (K := K) L
+  have : IsAlgClosure L K̃ := ⟨inferInstance, inferInstance⟩
+  let e : AlgebraicClosure L ≃ₐ[L] K̃ := IsAlgClosure.equiv L (AlgebraicClosure L) K̃
+  have hcomap : ValuativeRel.comap e.toRingHom = absoluteValuativeRel L := by
+    let w : extensions L (AlgebraicClosure L) :=
+      ⟨ValuativeRel.comap e.toRingHom, by
+        let := ValuativeRel.comap e.toRingHom
+        exact ⟨fun a b ↦ by
+          rw [ValuativeRel.comap_vle_iff]
+          change e (algebraMap L (AlgebraicClosure L) a) ≤ᵥ
+              e (algebraMap L (AlgebraicClosure L) b) ↔ _
+          rw [e.commutes a, e.commutes b, ValuativeRel.comap_vle_iff]⟩⟩
+    exact congrArg Subtype.val (defaultExtension_eq_of_isHenselian L w).symm
+  rw [eq_top_iff]
+  intro x _
+  let := absoluteValuativeRel L
+  change x ∈ (valuation (AlgebraicClosure L)).valuationSubring.ramificationField L
+  rw [ValuationSubring.mem_ramificationField_iff]
+  have hy : e x ∈ (valuation K̃).valuationSubring.ramificationField L := hram_top (e x)
+  rw [ValuationSubring.mem_ramificationField_iff] at hy
+  refine ⟨fun σ hσ ↦ ?_, ?_⟩
+  · let τ : K̃ ≃ₐ[L] K̃ := (e.symm.trans σ).trans e
+    have hτ : τ ∈ (valuation K̃).valuationSubring.ramificationGroup L := by
+      rw [ValuationSubring.mem_ramificationGroup_iff]
+      intro z hz
+      set a : AlgebraicClosure L := e.symm z
+      have ha : a ≠ 0 := by
+        intro h0
+        exact hz (by simpa [a] using congrArg e h0)
+      have hnu := (ValuationSubring.mem_ramificationGroup_iff.mp hσ) a ha
+      have hlt : valuation (AlgebraicClosure L) (σ a / a - 1) < 1 :=
+        mem_nonunits_valuationSubring_iff_valuation_lt_one.mp hnu
+      rw [mem_nonunits_valuationSubring_iff_valuation_lt_one,
+        ← map_one (valuation K̃), ← not_le, ← (valuation K̃).vle_iff_le]
+      have hdiv : τ z / z - 1 = e (σ a / a - 1) := by
+        simp [τ, a, map_sub, map_div₀, map_one]
+      rw [hdiv]
+      rw [← map_one (valuation (AlgebraicClosure L)), ← not_le,
+        ← (valuation (AlgebraicClosure L)).vle_iff_le] at hlt
+      change ¬ (absoluteValuativeRel L).vle 1 (σ a / a - 1) at hlt
+      rw [← hcomap, ValuativeRel.comap_vle_iff, map_one] at hlt
+      exact hlt
+    have hfix : τ (e x) = e x := hy.1 τ hτ
+    exact e.injective (by simpa [τ] using hfix)
+  · rw [IsSeparable, ← minpoly.algEquiv_eq e x]
+    exact hy.2
+
+end ValuativeRel
