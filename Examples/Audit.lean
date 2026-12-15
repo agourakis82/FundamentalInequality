@@ -30,6 +30,9 @@ public import FundamentalInequality.Defect.DefectTowerGeneral
 public import FundamentalInequality.Defect.HenselizationFinite
 public import FundamentalInequality.Defect.HenselizationDefectless
 public import FundamentalInequality.Defect.ShiftingDefect
+public import FundamentalInequality.Defect.ShiftingDefectless
+public import FundamentalInequality.Tame.DefectShift
+public import FundamentalInequality.Tame.PurelyWildConverse
 public import FundamentalInequality.Defect.DefectlessExtension
 public import FundamentalInequality.Defect.OstrowskiInfinite
 public import FundamentalInequality.Ramification.ResidueNormal
@@ -1035,3 +1038,17 @@ open ValuativeExtension in
 #print axioms ValuativeRel.finrank_div_ramificationIdx_mul_inertiaDeg_sup_eq
 #print axioms ValuativeRel.isDefectlessIn_sup_iff
 #print axioms ValuativeRel.defect_sup_eq
+
+-- Stage 8B (part 2): Kuhlmann Theorem 11.79
+#print axioms ValuativeRel.isDefectless_iff_of_le_absoluteRamificationField
+
+-- Stage 8B (part 3): Kuhlmann Lemma 13.4
+#print axioms ValuativeRel.finrank_div_ramificationIdx_mul_inertiaDeg_sup_eq_of_isTame
+#print axioms ValuativeRel.isDefectlessIn_sup_iff_of_isTame
+#print axioms ValuativeRel.defect_sup_eq_of_isTame
+#print axioms ValuativeRel.isDefectless_iff_of_isTame
+
+-- Stage 8B (part 4): converse of Kuhlmann Lemma 13.5
+#print axioms ValuativeRel.isPurelyWild_of_inf_absoluteRamificationField_eq_bot
+#print axioms ValuativeRel.isPurelyWild_iff_inf_absoluteRamificationField_eq_bot
+#print axioms ValuativeRel.isPurelyWild_iff_linearDisjoint
