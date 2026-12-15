@@ -58,11 +58,9 @@ permanent alias for it.
 | `isImmediate_iff_ramificationIdx_eq_one_and_inertiaDeg_eq_one` | immediate iff `e = f = 1` |
 | `exists_max_val_mul`, `valuation_independence` | Kuhlmann's Lemma 6.12 |
 | `finite_residueField_extension`, `finite_valueGroup_quotient` | finiteness |
-| `ramificationIdx_mul_inertiaDeg_le_finrank` (alias `fundamental_inequality`) | |
-| | Kuhlmann's Lemma 6.13 |
+| `ramificationIdx_mul_inertiaDeg_le_finrank` (alias `fundamental_inequality`) | Kuhlmann's Lemma 6.13 |
 | `span_eq_top_of_completeSpace` | successive-approximation spanning over a complete discrete base |
-| `ramificationIdx_mul_inertiaDeg_eq_finrank` | |
-| | `e f = [L:K]` over a complete discrete rank-at-most-one base |
+| `ramificationIdx_mul_inertiaDeg_eq_finrank` | `e f = [L:K]` over a complete discrete rank-at-most-one base |
 
 The middle factor of `ramificationIdx_mul_ramificationIdx` is `ramificationIdx K F`, the
 index in `(ValueGroupWithZero F)ˣ`, transported into `(ValueGroupWithZero L)ˣ`
