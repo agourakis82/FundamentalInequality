@@ -129,4 +129,37 @@ theorem IsTameField.intermediateField (hK : IsTameField K) (L : IntermediateFiel
   · rw [IsSeparable, ← minpoly.algEquiv_eq e x]
     exact hy.2
 
+/-- **Kuhlmann, Lemma 13.35** (defectless part): every tame field is defectless.
+(Henselianity is the standing `[IsHenselian K]` hypothesis on `IsTameField`.) -/
+theorem IsTameField.isDefectless (hK : IsTameField K) : IsDefectless K :=
+  ⟨fun L _ ↦ (hK L le_top inferInstance).2.2⟩
+
+/-- **Kuhlmann, Lemma 13.35** (perfect part): every tame field is perfect.
+(Henselianity is the standing `[IsHenselian K]` hypothesis on `IsTameField`.) -/
+theorem IsTameField.perfectField (hK : IsTameField K) : PerfectField K := by
+  have hKr : absoluteRamificationField K = ⊤ :=
+    isTameField_iff_absoluteRamificationField_eq_top.mp hK
+  refine ⟨fun {f} hf ↦ ?_⟩
+  have hdeg : (f.map (algebraMap K K̃)).degree ≠ 0 := by
+    rw [Polynomial.degree_map_eq_of_injective (algebraMap K K̃).injective]
+    exact fun h0 ↦ hf.not_isUnit (Polynomial.isUnit_iff_degree_eq_zero.mpr h0)
+  obtain ⟨α, hα⟩ := IsAlgClosed.exists_root (f.map (algebraMap K K̃)) hdeg
+  have hsep : IsSeparable K α := by
+    let := absoluteValuativeRel K
+    have hmem : α ∈ (valuation K̃).valuationSubring.ramificationField K := by
+      change α ∈ absoluteRamificationField K
+      rw [hKr]
+      trivial
+    exact (ValuationSubring.mem_ramificationField_iff.mp hmem).2
+  have hα' : Polynomial.aeval α f = 0 := by
+    rw [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map]
+    exact hα
+  have hdvd : minpoly K α ∣ f := minpoly.dvd K α hα'
+  have hmin_irred : Irreducible (minpoly K α) :=
+    minpoly.irreducible (Algebra.IsIntegral.isIntegral α)
+  rcases hdvd with ⟨q, hq⟩
+  rcases hf.isUnit_or_isUnit hq with hu | ⟨u, rfl⟩
+  · exact (hmin_irred.not_isUnit hu).elim
+  · exact hsep.of_dvd ⟨↑u⁻¹, by rw [hq, mul_assoc, Units.mul_inv, mul_one]⟩
+
 end ValuativeRel
