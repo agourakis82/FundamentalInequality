@@ -686,9 +686,10 @@ stated):
 
 Stage 8A lands the definitions and the structure theorems that sit on the absolute ramification
 field. The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35 and Corollary 13.36 are in
-`FundamentalInequality/Tame/TameFields.lean`; algebraically maximal fields and Lemma 13.37
-1)⇒2)⇒3)⇒4) are in `FundamentalInequality/Tame/AlgebraicallyMaximal.lean`. Lemma 13.37
-4)⇒1) (it needs Theorem 13.31) and Corollary 13.38 onward are the remainder.
+`FundamentalInequality/Tame/TameFields.lean`; algebraically maximal fields, Lemma 13.37
+1)⇒2)⇒3)⇒4) and the forward half of Corollary 13.38 (tame ⇒ algebraically maximal and perfect)
+are in `FundamentalInequality/Tame/AlgebraicallyMaximal.lean`. Lemma 13.37 4)⇒1) and the
+converse of Corollary 13.38 still need Theorem 13.31, with Corollary 13.39 onward the remainder.
 
 - `FundamentalInequality/Tame/Defs.lean` (**Kuhlmann, §13.1**): `ValuativeRel.IsTame` via
   (TE1)–(TE3) on finite subextensions, `ValuativeRel.IsPurelyWild` via (PW1)–(PW2), and
@@ -753,8 +754,10 @@ field. The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35 and Corollary 13.36
 Still open inside §13.1–13.5: the linear-disjointness form of Lemma 13.5 for infinite
 algebraic `L` (see the deviations above). The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35
 and Corollary 13.36 are in `FundamentalInequality/Tame/TameFields.lean`; algebraically maximal
-fields and Lemma 13.37 1)⇒2)⇒3)⇒4) are in `FundamentalInequality/Tame/AlgebraicallyMaximal.lean`.
-Lemma 13.37 4)⇒1) (it needs Theorem 13.31) and Corollary 13.38 onward are the remainder.
+fields, Lemma 13.37 1)⇒2)⇒3)⇒4) and the forward half of Corollary 13.38 (tame ⇒ algebraically
+maximal and perfect) are in `FundamentalInequality/Tame/AlgebraicallyMaximal.lean`. Lemma 13.37
+4)⇒1) and the converse of Corollary 13.38 still need Theorem 13.31, with Corollary 13.39 onward
+the remainder.
 
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
