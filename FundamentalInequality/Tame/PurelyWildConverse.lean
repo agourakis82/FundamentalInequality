@@ -12,7 +12,7 @@ public import FundamentalInequality.Tame.PurelyWild
 # Purely wild extensions, converse (Kuhlmann, Lemma 13.5)
 
 An algebraic extension `L/K` of a henselian valued field is purely wild if and only if
-`L ∩ K^r = K`, and (for finite `L/K`) if and only if `L` is linearly disjoint from `K^r` over `K`.
+`L ∩ K^r = K`, and if and only if `L` is linearly disjoint from `K^r` over `K`.
 
 ## References
 
@@ -146,6 +146,42 @@ theorem isPurelyWild_iff_linearDisjoint {L : IntermediateField K K̃} [FiniteDim
     IsPurelyWild K L ↔ L.LinearDisjoint (absoluteRamificationField K) := by
   rw [isPurelyWild_iff_inf_absoluteRamificationField_eq_bot]
   exact ⟨linearDisjoint_of_isGalois_of_inf_eq_bot,
+    inf_absoluteRamificationField_eq_bot_of_linearDisjoint⟩
+
+/-- Infinite version of `linearDisjoint_of_isGalois_of_inf_eq_bot`: an algebraic intermediate field
+`F` and a (possibly infinite) Galois intermediate field `A` with `F ⊓ A = ⊥` are linearly disjoint
+over `K`. Used for Kuhlmann, Lemma 13.5. -/
+theorem linearDisjoint_of_isGalois_of_inf_eq_bot_of_isAlgebraic
+    {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
+    {F A : IntermediateField K Ω} [Algebra.IsAlgebraic K F] [IsGalois K A]
+    (hinf : F ⊓ A = ⊥) : F.LinearDisjoint A := by
+  rw [IntermediateField.linearDisjoint_iff', Subalgebra.linearDisjoint_iff]
+  refine Submodule.LinearDisjoint.of_linearDisjoint_fg_left _ _ fun M' hM' hFG ↦ ?_
+  obtain ⟨s, hs⟩ := hFG
+  have hsF : (s : Set Ω) ⊆ F := by
+    rw [← hs, Submodule.span_le] at hM'
+    exact hM'
+  let F' : IntermediateField K Ω := IntermediateField.adjoin K (s : Set Ω)
+  have hF'F : F' ≤ F := IntermediateField.adjoin_le_iff.mpr hsF
+  have hfin : FiniteDimensional K F' :=
+    IntermediateField.finiteDimensional_adjoin fun x hx ↦
+      (isIntegral_algHom_iff F.val Subtype.val_injective).mpr
+        (Algebra.IsAlgebraic.isAlgebraic (R := K) (⟨x, hsF hx⟩ : F)).isIntegral
+  have hinf' : F' ⊓ A = ⊥ := le_bot_iff.mp ((inf_le_inf_right A hF'F).trans hinf.le)
+  have hld' : F'.LinearDisjoint A := linearDisjoint_of_isGalois_of_inf_eq_bot hinf'
+  rw [IntermediateField.linearDisjoint_iff', Subalgebra.linearDisjoint_iff] at hld'
+  have hM'F' : M' ≤ F'.toSubalgebra.toSubmodule := by
+    rw [← hs, Submodule.span_le]
+    exact IntermediateField.subset_adjoin K (s : Set Ω)
+  exact hld'.of_le_left_of_flat hM'F'
+
+/-- **Kuhlmann, Lemma 13.5** (linear-disjointness form, any algebraic `L / K`): an algebraic
+extension `L / K` of a henselian valued field is purely wild if and only if `L` and `K^r` are
+linearly disjoint over `K`. -/
+theorem isPurelyWild_iff_linearDisjoint' {L : IntermediateField K K̃} :
+    IsPurelyWild K L ↔ L.LinearDisjoint (absoluteRamificationField K) := by
+  rw [isPurelyWild_iff_inf_absoluteRamificationField_eq_bot]
+  exact ⟨linearDisjoint_of_isGalois_of_inf_eq_bot_of_isAlgebraic,
     inf_absoluteRamificationField_eq_bot_of_linearDisjoint⟩
 
 end ValuativeRel
