@@ -685,7 +685,7 @@ stated):
 ## Stage 8: tame and purely wild extensions, tame fields (8A partial: §13.1–13.3, one direction of Lemma 13.5)
 
 Stage 8A lands the definitions and the structure theorems that sit on the absolute ramification
-field. The §13.9 definitions and Lemmas 13.33 and 13.35 are in
+field. The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35 and Corollary 13.36 are in
 `FundamentalInequality/Tame/TameFields.lean`; Lemmas 13.37 onward are the remainder.
 
 - `FundamentalInequality/Tame/Defs.lean` (**Kuhlmann, §13.1**): `ValuativeRel.IsTame` via
@@ -749,8 +749,9 @@ field. The §13.9 definitions and Lemmas 13.33 and 13.35 are in
 ## Stage 8 remainder: tame fields (planned)
 
 Still open inside §13.1–13.5: the linear-disjointness form of Lemma 13.5 for infinite
-algebraic `L` (see the deviations above). The §13.9 definitions and Lemmas 13.33 and 13.35 are in
-`FundamentalInequality/Tame/TameFields.lean`; Lemmas 13.37 onward are the remainder.
+algebraic `L` (see the deviations above). The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35
+and Corollary 13.36 are in `FundamentalInequality/Tame/TameFields.lean`; Lemmas 13.37 onward
+are the remainder.
 
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
