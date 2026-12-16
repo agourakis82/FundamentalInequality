@@ -778,6 +778,14 @@ wild extensions coincide with the maximal purely wild extensions—is now proved
 `maximal_isPurelyWild_inf_separableClosure`, and `maximal_isPurelyWild_iff_exists_perfectHull`),
 while the existence of field complements remains open.
 
+Kuhlmann §13.2 (valuation independence of Galois groups, Lemma 13.7, and Theorem 13.8) is now
+proved in `FundamentalInequality/Tame/ValuationIndependence.lean` (`IsValuationIndependent`,
+`valuation_algEquiv_apply`, `isValuationIndependent_iff`, `galoisValuationChar`,
+`galoisValuationChar_eq_iff`, `galoisValuationChar_injective_iff`,
+`isValuationIndependent_iff_ramificationGroup_eq_bot`, `isTame_iff_ramificationGroup_eq_bot`, and
+`isTame_iff_isValuationIndependent`). Both Lemma 13.7 and Theorem 13.8 are proved in full for
+arbitrary (possibly infinite) Galois extensions of henselian valued fields.
+
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
   wild* if `K̃/K` is purely wild.
