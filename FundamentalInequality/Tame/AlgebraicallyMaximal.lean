@@ -8,7 +8,7 @@ module
 public import FundamentalInequality.Tame.TameFields
 
 /-!
-# Algebraically maximal fields and Kuhlmann, Lemma 13.37 (§13.9)
+# Algebraically maximal fields and Kuhlmann, Lemma 13.37 and Corollary 13.38 (§13.9)
 
 Let `(K, v)` be a henselian valued field and let `p = ringExpChar 𝓀[K]`. Algebraic extensions
 of `K` are read inside `K̃ = AlgebraicClosure K`, with the unique extension of `v`.
@@ -17,6 +17,9 @@ of `K` are read inside `K̃ = AlgebraicClosure K`, with the unique extension of 
   (Kuhlmann, §11, the sentence before Lemma 11.30).
 * `ValuativeRel.IsClosedUnderPurelyWildPthRoots` : every purely wild extension `K(b)/K` with
   `b ^ p ∈ K` is trivial (Kuhlmann, Lemma 13.37 (3)).
+* `ValuativeRel.IsTameField.isAlgebraicallyMaximal_and_perfectField` : in characteristic `p > 0`,
+  every tame field is algebraically maximal and perfect (Kuhlmann, Corollary 13.38, forward
+  direction).
 
 ## References
 
@@ -333,5 +336,16 @@ tame field is `p`-divisible, for `p = ringExpChar 𝓀[K]`. -/
 theorem IsTameField.exists_pow_eq (hK : IsTameField K) (γ : (ValueGroupWithZero K)ˣ) :
     ∃ δ : (ValueGroupWithZero K)ˣ, δ ^ ringExpChar 𝓀[K] = γ :=
   hK.isClosedUnderPurelyWildPthRoots.exists_pow_eq γ
+
+/-! ### Corollary 13.38 -/
+
+/-- **Kuhlmann, Corollary 13.38** (forward direction): a tame valued field of characteristic
+`p > 0` is algebraically maximal and perfect.
+
+The characteristic hypothesis (`p`, `Fact p.Prime`, `CharP K p`) is not needed for this direction;
+the converse, which needs it, is not formalized here because it relies on Theorem 13.31. -/
+theorem IsTameField.isAlgebraicallyMaximal_and_perfectField (p : ℕ) [Fact p.Prime] [CharP K p]
+    (hK : IsTameField K) : IsAlgebraicallyMaximal K ∧ PerfectField K :=
+  ⟨hK.isAlgebraicallyMaximal, hK.perfectField⟩
 
 end ValuativeRel
