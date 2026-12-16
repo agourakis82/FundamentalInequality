@@ -786,6 +786,15 @@ proved in `FundamentalInequality/Tame/ValuationIndependence.lean` (`IsValuationI
 `isTame_iff_isValuationIndependent`). Both Lemma 13.7 and Theorem 13.8 are proved in full for
 arbitrary (possibly infinite) Galois extensions of henselian valued fields.
 
+Kuhlmann §13.3 (diameter of the conjugates, Theorem 13.9, Corollary 13.10, Lemma 13.11 (Ax), and
+Corollary 13.12) is now proved in full in `FundamentalInequality/Tame/Diameter.lean` (`conjugates`,
+`diameter`, `kras`, `distance`, `kras_le_diameter`, `diameter_le_valuation_sub_of_isHenselian`,
+`isHenselian_of_forall_isSeparable_kras_le`, `isHenselian_tfae`, `Iic_diameter_le_distance`,
+`valuation_sub_inv_finrank_mul_trace_le_diameter`, `distance_le_Iic_diameter`,
+`Iic_diameter_eq_distance`, and `isGLB_diameter_of_charZero`). All four equivalences of Theorem
+13.9 (including `4 ⇒ 1` without assuming henselianity), Corollary 13.10, Ax's Lemma 13.11, and
+Corollary 13.12 are formalized in Mathlib's multiplicative valuation convention.
+
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
   wild* if `K̃/K` is purely wild.
