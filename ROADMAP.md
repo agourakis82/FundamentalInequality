@@ -763,8 +763,8 @@ Lemma 13.37 4)⇒1) (it needs Theorem 13.31) and Corollary 13.38 onward are the 
     are tame.
   - Lemma 13.35: every tame field is henselian, defectless and perfect.
   - Lemma 13.37: `K` is tame iff every algebraic purely wild extension is
-    trivial, iff `K` is algebraically maximal, `vK` is `p`-divisible, and the
-    residue field is perfect.
+    trivial, iff `K` is algebraically maximal, `vK` is `p`-divisible, and
+    `K` is perfect.
   - Corollary 13.38: in characteristic `p > 0`, tame means algebraically
     maximal and perfect.
   - §13.10 "Separably tame fields" and §13.11 "Kaplansky fields" come after.
