@@ -686,7 +686,9 @@ stated):
 
 Stage 8A lands the definitions and the structure theorems that sit on the absolute ramification
 field. The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35 and Corollary 13.36 are in
-`FundamentalInequality/Tame/TameFields.lean`; Lemmas 13.37 onward are the remainder.
+`FundamentalInequality/Tame/TameFields.lean`; algebraically maximal fields and Lemma 13.37
+1)⇒2)⇒3)⇒4) are in `FundamentalInequality/Tame/AlgebraicallyMaximal.lean`. Lemma 13.37
+4)⇒1) (it needs Theorem 13.31) and Corollary 13.38 onward are the remainder.
 
 - `FundamentalInequality/Tame/Defs.lean` (**Kuhlmann, §13.1**): `ValuativeRel.IsTame` via
   (TE1)–(TE3) on finite subextensions, `ValuativeRel.IsPurelyWild` via (PW1)–(PW2), and
@@ -750,8 +752,9 @@ field. The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35 and Corollary 13.36
 
 Still open inside §13.1–13.5: the linear-disjointness form of Lemma 13.5 for infinite
 algebraic `L` (see the deviations above). The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35
-and Corollary 13.36 are in `FundamentalInequality/Tame/TameFields.lean`; Lemmas 13.37 onward
-are the remainder.
+and Corollary 13.36 are in `FundamentalInequality/Tame/TameFields.lean`; algebraically maximal
+fields and Lemma 13.37 1)⇒2)⇒3)⇒4) are in `FundamentalInequality/Tame/AlgebraicallyMaximal.lean`.
+Lemma 13.37 4)⇒1) (it needs Theorem 13.31) and Corollary 13.38 onward are the remainder.
 
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
