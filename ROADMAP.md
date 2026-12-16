@@ -720,9 +720,9 @@ converse of Corollary 13.38 still need Theorem 13.31, with Corollary 13.39 onwar
   (the literal `L`-reading is false in general; cf. Lemma 11.9(b)).
 - **Lemma 13.5, converse.** Proved in Stage 8B part 4 (see below): `L ∩ K^r = K` ⇒ purely
   wild for any algebraic `L` (the repository defines `IsPurelyWild` only for algebraic `L`),
-  and the linear-disjointness form for finite `L`. The linear-disjointness form for infinite
-  algebraic `L` is open (`linearDisjoint_of_isGalois_of_inf_eq_bot` needs a finite left side).
-  Linear disjointness does imply the trivial intersection, with no finiteness hypothesis
+  and the linear-disjointness form for any algebraic `L` (`isPurelyWild_iff_linearDisjoint'`
+  in `PurelyWildConverse.lean`, via `linearDisjoint_of_isGalois_of_inf_eq_bot_of_isAlgebraic`).
+  Linear disjointness also implies the trivial intersection, with no finiteness hypothesis
   (`IntermediateField.LinearDisjoint.inf_eq_bot`).
 - **(TE1) / (PW1) use the residue characteristic exponent** `ringExpChar 𝓀[K]`, as in
   Lemma 7.29, not the characteristic exponent of the field `K` itself.
@@ -744,15 +744,17 @@ converse of Corollary 13.38 still need Theorem 13.31, with Corollary 13.39 onwar
   `isDefectless_iff_of_isTame`, ...) via Theorem 13.2. The second sentence is read for `F`.
 - Part 4: `FundamentalInequality/Tame/PurelyWildConverse.lean` (**Kuhlmann, Lemma 13.5**,
   converse): `isPurelyWild_of_inf_absoluteRamificationField_eq_bot`,
-  `isPurelyWild_iff_inf_absoluteRamificationField_eq_bot` and `isPurelyWild_iff_linearDisjoint`
-  (finite `L` only).
+  `isPurelyWild_iff_inf_absoluteRamificationField_eq_bot`, `isPurelyWild_iff_linearDisjoint`
+  (finite `L`), `linearDisjoint_of_isGalois_of_inf_eq_bot_of_isAlgebraic`, and
+  `isPurelyWild_iff_linearDisjoint'` (any algebraic `L`).
 - **Not yet.** The separably / inseparably defectless variants of 11.79 (not defined in the
-  repository), and the linear-disjointness form of 13.5 for infinite algebraic `L`.
+  repository).
 
 ## Stage 8 remainder: tame fields (planned)
 
-Still open inside §13.1–13.5: the linear-disjointness form of Lemma 13.5 for infinite
-algebraic `L` (see the deviations above). The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35
+The linear-disjointness form of Lemma 13.5 for arbitrary algebraic `L` is now proved
+(`isPurelyWild_iff_linearDisjoint'` in `FundamentalInequality/Tame/PurelyWildConverse.lean`).
+The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35
 and Corollary 13.36 are in `FundamentalInequality/Tame/TameFields.lean`; algebraically maximal
 fields, Lemma 13.37 1)⇒2)⇒3)⇒4) and the forward half of Corollary 13.38 (tame ⇒ algebraically
 maximal and perfect) are in `FundamentalInequality/Tame/AlgebraicallyMaximal.lean`. Lemma 13.37
