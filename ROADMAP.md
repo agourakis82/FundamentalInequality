@@ -44,7 +44,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12 and h-finite 11.17; 11.5 and 11.19 approximation types open | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
-| 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | 8A partial (13.1–13.3; 13.5 one way); 8B: 11.78, 11.79, 13.4, 13.5 converse | XL |
+| 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | 8A partial (13.1–13.4; 13.5 one way); 8B: 11.78, 11.79, 13.5 converse | XL |
 | 9 | Upstreaming to Mathlib | steps 1–3 prepared in-repo; bump assessed | — |
 
 ## Stage 1: the fundamental inequality (done)
@@ -682,7 +682,7 @@ stated):
   `Mathlib/FieldTheory/Galois/`.
 - **Difficulty.** L for Stage 7A (done); XL for Stage 7B (§7.5 done; §7.7 M–L).
 
-## Stage 8: tame and purely wild extensions, tame fields (8A partial: §13.1–13.3, one direction of Lemma 13.5)
+## Stage 8: tame and purely wild extensions, tame fields (8A partial: §13.1–13.4, one direction of Lemma 13.5)
 
 Stage 8A lands the definitions and the structure theorems that sit on the absolute ramification
 field. The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35 and Corollary 13.36 are in
@@ -794,6 +794,19 @@ Corollary 13.12) is now proved in full in `FundamentalInequality/Tame/Diameter.l
 `Iic_diameter_eq_distance`, and `isGLB_diameter_of_charZero`). All four equivalences of Theorem
 13.9 (including `4 ⇒ 1` without assuming henselianity), Corollary 13.10, Ax's Lemma 13.11, and
 Corollary 13.12 are formalized in Mathlib's multiplicative valuation convention.
+
+Kuhlmann §13.4 (Artin–Schreier extensions, Lemmas 13.15–13.18) is now proved in full.
+`FundamentalInequality/Tame/ArtinSchreier.lean` has `artinSchreierPoly`,
+`isGalois_adjoin_artinSchreier`, `finrank_adjoin_eq_prime_of_artinSchreier`, Lemma 9.4
+(`mem_artinSchreierRange_of_valuation_lt_one`, `_le_one`), Lemma 13.15
+(`adjoin_eq_of_artinSchreier_sub_mem`), Lemma 13.16
+(`one_lt_valuation_of_irreducible_artinSchreierPoly`), Corollary 13.17
+(`adjoin_eq_of_valuation_sub_lt_one`, `_le_one`) and `isPurelyWild_of_not_isTame_artinSchreier`.
+Lemma 13.18 is split by case: `FundamentalInequality/Tame/ArtinSchreierCases.lean` has
+`artinSchreierValueSet`, `one_le_of_mem_artinSchreierValueSet` (`v(a - ℘(K)) ≤ 0`),
+`artinSchreier_case1`, `artinSchreier_case2_1`, `artinSchreier_case2_2`, `artinSchreier_case2_iff`
+and `artinSchreier_case2`; `FundamentalInequality/Tame/ArtinSchreierImmediate.lean` has
+`artinSchreier_case3` (no maximal value: immediate and purely wild).
 
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
