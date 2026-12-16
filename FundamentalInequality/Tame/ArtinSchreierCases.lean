@@ -458,7 +458,11 @@ theorem artinSchreier_case2_2 {a : K} {ϑ : K̃}
     isPurelyWild_of_not_isTame_artinSchreier hϑ hmem hnt, hf⟩
 
 /-- **Kuhlmann, §13.4, Lemma 13.18 (case 2 equivalence)**: `v(a - ℘(K))` has a multiplicative
-least element `> 1` (additive maximal `< 0`) iff Case 2.1 or Case 2.2 holds. -/
+least element `> 1` (additive maximal `< 0`) iff Case 2.1 or Case 2.2 holds.
+
+Case 2.2 is stated with `v(a - c^p + c) > 1` (additive `< 0`), the standing assumption
+`vb < 0` of the proof. Without it, `v(a - c^p + c) = 1` with a residue that is not a `p`-th
+power would satisfy the 2.2 condition while `v(a - ℘(K))` has least element `1` (case 1). -/
 theorem artinSchreier_case2_iff {a : K} {ϑ : K̃}
     (hϑ : ϑ ^ p - ϑ = algebraMap K K̃ a) (hmem : ϑ ∉ (⊥ : IntermediateField K K̃)) :
     (∃ γ, IsLeast (artinSchreierValueSet p a) γ ∧ 1 < γ) ↔
