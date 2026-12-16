@@ -759,7 +759,15 @@ and Corollary 13.36 are in `FundamentalInequality/Tame/TameFields.lean`; algebra
 fields, Lemma 13.37 1)⇒2)⇒3)⇒4) and the forward half of Corollary 13.38 (tame ⇒ algebraically
 maximal and perfect) are in `FundamentalInequality/Tame/AlgebraicallyMaximal.lean`. Lemma 13.37
 4)⇒1) and the converse of Corollary 13.38 still need Theorem 13.31, with Corollary 13.39 onward
-the remainder.
+the remainder. The field-theoretic and Zorn parts of Lemma 13.30 and Theorem 13.31 are now in
+`FundamentalInequality/Tame/FieldComplements.lean` (`exists_maximal_isPurelyWild`,
+`exists_maximal_isPurelyWild_le_separableClosure`, `perfectHull`, `isPurelyWild_perfectHull`,
+`perfectHull_eq_self_of_maximal_isPurelyWild`, `perfectHull_sup_absoluteRamificationField_eq_top`,
+`isComplement_separableClosure_iff_perfectHull_isComplement`,
+`perfectHull_isComplement_of_separableComplement`, `maximal_isPurelyWild_of_isComplement`, and
+`maximal_isPurelyWild_le_separableClosure_of_isComplement`). The existence of field complements of
+`K^r` in `K^sep` (via Theorem 13.28 and Lemma 13.29) is still open, so Theorem 13.31 is not yet
+complete.
 
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
