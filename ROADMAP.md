@@ -769,6 +769,15 @@ the remainder. The field-theoretic and Zorn parts of Lemma 13.30 and Theorem 13.
 `K^r` in `K^sep` (via Theorem 13.28 and Lemma 13.29) is still open, so Theorem 13.31 is not yet
 complete.
 
+The coincidence statement of Lemma 13.30—that the perfect hulls of the maximal separable purely
+wild extensions coincide with the maximal purely wild extensions—is now proved in
+`FundamentalInequality/Tame/PerfectHullMaximal.lean` (`le_perfectHull_inf_separableClosure`,
+`perfectHull_perfectHull`, `perfectHull_inf_separableClosure`,
+`perfectHull_inf_separableClosure_eq_self`, `isPurelyWild_of_le`,
+`maximal_isPurelyWild_perfectHull`, `perfectHull_inf_separableClosure_eq_of_maximal_isPurelyWild`,
+`maximal_isPurelyWild_inf_separableClosure`, and `maximal_isPurelyWild_iff_exists_perfectHull`),
+while the existence of field complements remains open.
+
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
   wild* if `K̃/K` is purely wild.
