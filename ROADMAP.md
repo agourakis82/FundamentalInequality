@@ -44,7 +44,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12 and h-finite 11.17; 11.5 and 11.19 approximation types open | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
-| 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | 8A partial (13.1–13.4, 13.19–13.20; 13.5 one way); 8B: 11.78, 11.79, 13.5 converse | XL |
+| 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | 8A partial (13.1–13.4, 13.19–13.21, 9.35–9.37; 13.5 one way); 8B: 11.78, 11.79, 13.5 converse | XL |
 | 9 | Upstreaming to Mathlib | steps 1–3 prepared in-repo; bump assessed | — |
 
 ## Stage 1: the fundamental inequality (done)
@@ -682,7 +682,7 @@ stated):
   `Mathlib/FieldTheory/Galois/`.
 - **Difficulty.** L for Stage 7A (done); XL for Stage 7B (§7.5 done; §7.7 M–L).
 
-## Stage 8: tame and purely wild extensions, tame fields (8A partial: §13.1–13.4, Lemmas 13.19–13.20, one direction of Lemma 13.5)
+## Stage 8: tame and purely wild extensions, tame fields (8A partial: §13.1–13.4, Lemmas 13.19–13.21 & 9.35–9.37, one direction of Lemma 13.5)
 
 Stage 8A lands the definitions and the structure theorems that sit on the absolute ramification
 field. The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35 and Corollary 13.36 are in
@@ -808,14 +808,26 @@ Lemma 13.18 is split by case: `FundamentalInequality/Tame/ArtinSchreierCases.lea
 and `artinSchreier_case2`; `FundamentalInequality/Tame/ArtinSchreierImmediate.lean` has
 `artinSchreier_case3` (no maximal value: immediate and purely wild).
 
-Kuhlmann §13.5 (Kummer extensions) is in progress: Lemmas 13.19 and 13.20 are proved, and
-Lemmas 13.21 and 13.22 come next. `FundamentalInequality/Tame/Kummer.lean` has Lemma 13.19
-(`adjoin_mul_eq_adjoin`, `adjoin_eq_of_kummer_mul_pow`, `_of_isPrimitiveRoot`,
-`finrank_adjoin_eq_prime_of_kummer`, `normal_adjoin_kummer_iff`; the normality part is stated
-for `a` not a `p`-th power, the case the proof treats).
-`FundamentalInequality/Tame/KummerValuation.lean` has Lemma 13.20 for an arbitrary valued field
-(`kummer_case1`, `kummer_case2`, `kummer_case2_1`, `kummer_case2_2`) and, for henselian `K`,
-`isPurelyWild_of_kummer_case1` and `isPurelyWild_of_kummer_case2_1`.
+Kuhlmann §13.5 (Kummer extensions) is in progress: Lemmas 13.19–13.21 and the prerequisite
+Chapter 9 results (Lemmas 9.35–9.36, Corollary 9.37) are proved, and Lemma 13.22 comes next.
+`FundamentalInequality/Tame/Kummer.lean` has Lemma 13.19 (`adjoin_mul_eq_adjoin`,
+`adjoin_eq_of_kummer_mul_pow`, `_of_isPrimitiveRoot`, `finrank_adjoin_eq_prime_of_kummer`,
+`normal_adjoin_kummer_iff`; the normality part is stated for `a` not a `p`-th power, the case
+the proof treats). `FundamentalInequality/Tame/KummerValuation.lean` has Lemma 13.20 for an
+arbitrary valued field (`kummer_case1`, `kummer_case2`, `kummer_case2_1`, `kummer_case2_2`)
+and, for henselian `K`, `isPurelyWild_of_kummer_case1` and `isPurelyWild_of_kummer_case2_1`.
+Lemma 13.21 (1-unit Kummer extensions in `char K = 0`, `char 𝓀[K] = p`) is split between
+`FundamentalInequality/Tame/KummerOneUnit.lean` (`kummerValueSet`, `kummerOneUnit_case2`,
+`kummerOneUnit_max_dichotomy`, `kummerOneUnit_case1_1`) and
+`FundamentalInequality/Tame/KummerOneUnitImmediate.lean` (`kummerOneUnit_case1_2`, immediate
+and purely wild via Ax trace-diameter approximation). The Chapter 9 prerequisites for mixed
+characteristic are in `FundamentalInequality/Tame/KummerRoots.lean` (polynomial transformation
+(9.12)–(9.15) and Lemma 9.35 `mem_bot_iff_forall_pow_eq_one`) and
+`FundamentalInequality/Tame/KummerOneUnitPowers.lean` (Lemma 9.36
+`exists_pow_eq_one_add_of_pow_sub_one_eq_neg_natCast`, `exists_pow_eq_one_add`, and
+Corollary 9.37 a–d `exists_one_add_eq_mul_pow_of_valuation_lt`,
+`exists_one_add_eq_mul_pow_of_isPow`, `exists_one_add_pow_add_mul_eq_pow`,
+`exists_one_add_sub_mul_eq_mul_pow`).
 
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
