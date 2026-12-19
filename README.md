@@ -14,7 +14,7 @@ tame and purely wild extensions.
 The staged progress, open gaps, and Mathlib upstreaming plan live in
 [`ROADMAP.md`](ROADMAP.md). Nothing in this repository is a pull request against
 Mathlib or Tau Ceti (an earlier draft Tau Ceti roadmap node is archived in
-`ROADMAP_NODE.md`).
+[`docs/ROADMAP_NODE.md`](docs/ROADMAP_NODE.md)).
 
 ## Main results
 
