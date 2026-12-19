@@ -11,231 +11,110 @@ defectless equality over complete discretely valued fields, henselian fields and
 henselization, Ostrowski's sum, defect theory, absolute ramification theory, and
 tame and purely wild extensions.
 
-The staged progress, completed theorems, and Mathlib upstreaming plan live in
+The staged progress, open gaps, and Mathlib upstreaming plan live in
 [`ROADMAP.md`](ROADMAP.md). Nothing in this repository is a pull request against
 Mathlib or Tau Ceti (an earlier draft Tau Ceti roadmap node is archived in
 `ROADMAP_NODE.md`).
 
-## Statement
+## Main results
 
 For a finite extension `L/K` of fields carrying valuative relations, with
-`ValuativeExtension K L`,
+`ValuativeExtension K L`, the fundamental inequality is
 
-\[
-  e(L/K)\, f(L/K) \le [L:K].
-\]
+$$
+  e(L/K)\, f(L/K) \le [L:K],
+$$
 
-Both factors are finite (recorded as positive natural numbers). Here
+where `inertiaDeg K L` is `Module.finrank 𝓀[K] 𝓀[L]` and `ramificationIdx K L`
+is the subgroup index of the image of `(ValueGroupWithZero K)ˣ` under
+`mapValueGroupWithZero K L` (with infinite values recorded as `0`).
 
-- `inertiaDeg K L` is `Module.finrank 𝓀[K] 𝓀[L]`,
-- `ramificationIdx K L` is the subgroup index of the image of
-  `(ValueGroupWithZero K)ˣ` under `mapValueGroupWithZero K L`.
+| Area | Flagship declarations | Kuhlmann ref |
+| --- | --- | --- |
+| Fundamental inequality | `ramificationIdx_mul_inertiaDeg_le_finrank` (`fundamental_inequality`), `valuation_independence`, `IsImmediate` | §6.1, Lemmas 6.12–6.13 |
+| Complete discrete equality | `ramificationIdx_mul_inertiaDeg_eq_finrank`, `span_eq_top_of_completeSpace` | Ch. 6 / Ch. 9 |
+| Henselian fields & henselization | `isHenselian_iff_hasUniqueExtensions`, `ValuativeRel.henselization`, `henselization_isHenselian`, `IsHenselization` | §6.5, §7.1, §7.8, Thm 9.1(3)/(4) |
+| Ostrowski's sum | `sum_extensionRamificationIdx_mul_extensionInertiaDeg_le_finrank` (`∑ w, e(w) f(w) ≤ [L:K]`) | §7.9, Thm 7.49, Cor 7.50 |
+| Defect & Lemma of Ostrowski | `ValuativeRel.defect`, `exists_finrank_eq_pow_mul_of_isHenselian`, `exists_defect_eq_pow`, `IsDefectless.of_charZero_residueField` | Ch. 11, Lemmas 11.1–11.25, Thm 11.23 |
+| Ramification theory | Inertia/ramification groups and fields `Z, T, V`; `absoluteInertiaField` (`K^i`), `absoluteRamificationField` (`K^r`) | §7.1–7.5, §7.7, Thms 7.13, 7.16, 7.19, 7.27 |
+| Tame & purely wild extensions | `isTame_iff_le_absoluteRamificationField`, `isPurelyWild_iff_linearDisjoint'`, `IsTameField`, `artinSchreier_case3`, `kummerOneUnit_case1_2`, `exists_pow_eq_one_add` | §13.1–13.5, §13.9, Lemmas 9.35–9.37 |
 
-An infinite index or an infinite residue extension is recorded as `0`, matching
-`Subgroup.index` and `Module.finrank`.
+## Scope by stage
 
-The names follow Mathlib's `Ideal.ramificationIdx` / `Ideal.inertiaDeg` and
-Mathlib's naming conventions. The earlier names (`ramificationIndex`,
-`residueDegree`, `ramificationIndex_mul`, `residueDegree_mul`, `tower`,
-`instIsLocalHom_integer`, `isRankLeOne_of_finite`, …) remain as deprecated
-aliases (since 2026-11-16). The main theorem is
-`ramificationIdx_mul_inertiaDeg_le_finrank`; `fundamental_inequality` is a
-permanent alias for it.
+Full file-by-file details and remaining gaps are tracked in [`ROADMAP.md`](ROADMAP.md).
 
-## Main declarations
-
-| Name | Role |
-| --- | --- |
-| `inertiaDeg`, `ramificationIdx` | `f(L/K)` and `e(L/K)` |
-| `comp` | a tower of valuative extensions is a valuative extension |
-| `IsImmediate` | value group and residue field both stay the same |
-| `inertiaDeg_self`, `ramificationIdx_self` | identity extension: `e = f = 1` |
-| `inertiaDeg_mul_inertiaDeg`, `ramificationIdx_mul_ramificationIdx` | multiplicativity in a tower |
-| `isImmediate_iff_ramificationIdx_eq_one_and_inertiaDeg_eq_one` | immediate iff `e = f = 1` |
-| `exists_max_val_mul`, `valuation_independence` | Kuhlmann's Lemma 6.12 |
-| `finite_residueField_extension`, `finite_valueGroup_quotient` | finiteness |
-| `ramificationIdx_mul_inertiaDeg_le_finrank` (alias `fundamental_inequality`) | Kuhlmann's Lemma 6.13 |
-| `span_eq_top_of_completeSpace` | successive-approximation spanning over a complete discrete base |
-| `ramificationIdx_mul_inertiaDeg_eq_finrank` | `e f = [L:K]` over a complete discrete rank-at-most-one base |
-
-The middle factor of `ramificationIdx_mul_ramificationIdx` is `ramificationIdx K F`, the
-index in `(ValueGroupWithZero F)ˣ`, transported into `(ValueGroupWithZero L)ˣ`
-along `mapValueGroupWithZero F L` by `Subgroup.index_map_of_injective`.
-
-## Scope
-
-The library proves the inequality for one valuative extension and the equality
-`e f = [L:K]` when the base is complete, discrete, and rank at most one. Under the
-same hypotheses, `ValuativeRel.IsHenselian.of_completeSpace_of_isDiscrete`
-proves that the valuation ring is henselian. Stage 4B is complete and provides
-the valuation-extension API: pullback
-(`ValuativeRel.comap`), the valuation-subring criterion
-(`ValuativeExtension.iff_comap_valuationSubring_eq`), existence of extensions
-(`ValuativeExtension.exists_valuativeRel`), the Galois-equivariant bijection
-`ValuativeRel.extensionsEquivLyingOver`, the decomposition-subgroup characterization
-(`ValuativeRel.mem_decompositionSubgroup_iff`), uniqueness for purely inseparable
-extensions (Kuhlmann, Corollary 6.57), incomparability (Corollary 6.59), and
-conjugacy of extensions for normal extensions of arbitrary degree (Kuhlmann,
-Theorem 6.52). Stage 4C is complete: `FundamentalInequality/Henselian/Decomposition.lean`
-gives the decomposition-group criterion for uniqueness in normal extensions (Kuhlmann, §7.1,
-(7.1), Remark 7.1, and Theorem 6.52), and `FundamentalInequality/Henselian/UniqueExtension.lean`
-defines `ValuativeRel.HasUniqueExtensions`, proves Kuhlmann's Lemmas 7.33 and 7.34, and
-establishes the full equivalence `ValuativeRel.isHenselian_iff_hasUniqueExtensions` (Kuhlmann,
-Theorem 9.1(3)/(4)) for valuations of arbitrary rank. Stage 4D is complete:
-`FundamentalInequality/Henselian/DecompositionField.lean` and `DecompositionFieldProps.lean`
-define the decomposition field for arbitrary normal algebraic extensions and prove Theorem 7.2(a),
-Corollary 7.4, Lemma 7.9(a)–(f), and Lemma 7.10; `Henselization.lean`, `UniversalProperty.lean`,
-and `IsHenselization.lean` construct `ValuativeRel.henselization`, `ValuativeRel.Henselization`,
-and `ValuativeRel.IsHenselization` and prove Lemmas 7.35–7.36, Corollaries 7.37, 7.38, and 7.40,
-the universe-polymorphic universal property (Theorem 7.39), and uniqueness up to unique
-valuation-preserving isomorphism; `Approximation.lean`, `ImmediateFinite.lean`, and `Immediate.lean`
-prove Lemmas 6.60, 5.6(d), and 7.12 and Theorem 7.42 (every henselization is immediate). Stage 5
-is complete: `FundamentalInequality/Ostrowski/Finite.lean` proves finiteness of `A.lyingOver L` and
-`ValuativeRel.extensions K L` for finite extensions `L/K` in full universe generality;
-`Invariants.lean` adds per-extension wrappers `ValuativeRel.extensionRamificationIdx` and
-`ValuativeRel.extensionInertiaDeg` reusing Stage 1's invariants, proves invariance under
-valuation-preserving equivalences and immediate diamonds, and deduces constancy across conjugates in
-normal extensions (Kuhlmann, Corollary 6.55); `DoubleCoset.lean` and `LocalDegree.lean` formalize
-Kuhlmann's Lemmas 7.46 and 7.47 (double cosets `Gal(K̃/K^h) \ Gal(K̃/K) / Gal(K̃/L)`, compositum
-degree sums (7.22)–(7.23), and the bijection with `extensions K L`); `Sum.lean` proves Corollary
-7.48 (local degree sum (7.24)), the local inequality (7.25), Theorem 7.49 (Ostrowski's fundamental
-inequality `∑ w, e(w) * f(w) ≤ [L : K]`, (7.26), in both `Fintype` and `finsum` forms for
-valuations of arbitrary rank and in arbitrary characteristic),
-`Nat.card (extensions K L) ≤ [L : K]`
-(Corollary 6.56), and Corollary 7.50 (`e * f * g ≤ [L : K]` for normal extensions, (7.27)); and
-`IdealBridge.lean` and `Equality.lean` establish the localization identification
-`IsLocalization.AtPrime B (idealOfLyingOver B)`, the bijection with primes of the integral closure
-(Lemma 6.58), the bridge lemmas comparing valuative `inertiaDeg` (arbitrary rank) and
-`ramificationIdx` (DVR) with `Ideal.ramificationIdx` / `Ideal.inertiaDeg`, and Ostrowski equality
-over a DVR when the integral closure is finite (automatic for separable extensions). Stage 6A is
-complete: `FundamentalInequality/Defect/Basic.lean` defines the rational-valued defect
-`ValuativeRel.defect` (Kuhlmann, §11.1, equation (11.1)) and proves equation (11.2), Lemma 11.1
-(unique extension / henselian base), Lemma 11.3 (normal extensions, equation (11.4)), and
-invariance under `K`-algebra equivalences; `Defectless.lean` defines the universe-polymorphic
-predicate `ValuativeRel.IsDefectlessIn` (§11.2), proves Corollary 11.13, finite Corollary 11.7,
-and the trivial, DVR, and complete-discrete cases; and `Tower.lean` proves transitivity in towers
-(Lemma 11.6), multiplicativity of the defect in the unique-extension/henselian case (Lemma 11.4),
-and defines defectless fields `ValuativeRel.IsDefectless` with Corollary 11.8 and Lemma 11.9(a).
-`Examples/Defect.lean` verifies `d = p > 1` (`¬ IsDefectlessIn`) on the Artin–Schreier defect
-family and `d = 1` (`IsDefectlessIn`, `IsDefectless ℚ_[p]`) on `ℚ_[p](√p)`.
-Stage 7A is complete
-for arbitrary-degree, arbitrary-rank, arbitrary-characteristic normal algebraic extensions `L/K`:
-`FundamentalInequality/Ramification/ResidueNormal.lean` proves normality of the residue field
-extension (Kuhlmann, Lemma 6.61); `Inertia.lean` and `RamificationGroup.lean` formalize the
-reduction homomorphism (7.2), the inertia group `G^i` ((7.3)) and ramification group `G^r`
-((7.4)–(7.6), (7.8)), their normality, Krull-topology closedness (Theorem 7.2(b)–(c)), and
-conjugacy (Corollary 7.4); `FixedFields.lean` and `Functorial.lean` define the inertia and
-ramification fields `T` and `V` ((7.10)) and prove Lemma 7.6, `Gal(L/T) = G^i`, `Gal(L/V) = G^r`,
-Lemma 7.7, and Corollary 7.8; `ResidueSurjective.lean`, `InertiaField.lean`, and
-`InertiaDegree.lean` prove surjectivity of (7.2), `G^d/G^i ≃* Aut(𝓀[L]/𝓀[K])`,
-`Gal(T/Z) ≃* Aut(𝓀[L]/𝓀[K])`, Lemma 7.14, and Theorem 7.13 (`vT = vK`, `𝓀[T]` = relative
-separable closure of `𝓀[K]` in `𝓀[L]`, `𝓀[L]/𝓀[T]` purely inseparable,
-and `[K₁ : K₀] =
-[𝓀[K₁] : 𝓀[K₀]]`, `e(K₁/K₀) = 1` for finite `Z ≤ K₀ ≤ K₁ ≤ T`);
-and `Examples/Ramification.lean`
-checks the API on trivial extensions, `ℚ_[p](√p)`, the Artin–Schreier defect family,
-and general
-normal algebraic extensions. Stage 7B (§7.5, the ramification field `V`) is complete in full
-arbitrary-degree, arbitrary-rank, arbitrary-characteristic generality for normal algebraic
-extensions `L/K` (with §7.7 absolute ramification theory partly landed, see below):
-`ProPGroup.lean` and `ValueGroupPGroup.lean` define pro-`p` / pro-`p'` groups and `p'`-divisible
-closures and prove Kuhlmann's Lemma 7.15; `RamificationFieldP.lean` proves Theorem 7.16 (`G^r` is
-pro-`p`, `vL/vV` is a `p`-group, `𝓀[L]/𝓀[V]` is purely inseparable,
-`[L : V] = p^n` when finite,
-and `G^r = ⊥`, `V = ⊤` in residue characteristic `0`); `RamificationTower.lean`
-re-exports Corollary 7.17 from `RamificationTowerPGroup.lean`, `RamificationTowerStep.lean`,
-and `RamificationTowerArtinSchreier.lean`; `RamificationPairing.lean` and
-`RamificationSylow.lean` prove Lemma 7.18 (`G^r` is the
-unique `p`-Sylow subgroup of `G^i` in the finite case and contains every closed pro-`p` subgroup
-of `G^i`); `TameCore.lean` and `TameQuotient.lean` prove Theorem 7.19 (`V/T` is an abelian pro-`p'`
-Galois extension, `𝓀[V] = 𝓀[T]`, `vV` is the `p'`-divisible closure of `vK` in `vL`, and
-`Gal(V/T) ≃* G^i/G^r ≃* Hom(vV/vT, 𝓀[T]ˣ)`); `RamificationRestrict.lean` and
-`RamificationSynopsis.lean` prove Lemma 7.20 and Corollaries 7.21–7.22 (including defectlessness
-of every finite subextension inside `V`); `Characters.lean` and `RestrictNormal.lean` prove
-Lemma 7.24, Corollary 7.25 (faithfulness of the ramification pairing in both arguments), and
-Lemma 7.26; and `Examples/RamificationField.lean` instantiates every landed §7.5 result. Stage 6B
-(Ostrowski's Lemma 11.17 and Theorem 11.23) is now unblocked with respect to the ramification
-field. Stage 7B §7.7 (absolute ramification theory) is complete: `Absolute.lean` defines the
-absolute inertia and ramification fields `K^i`, `K^r` of a henselian field and proves Theorem 7.27,
-`AbsoluteProps.lean` proves Lemmas 7.28, 7.29 and 7.31, `AbsoluteImmediate.lean` proves Lemma 7.30,
-and `AbsoluteIntersectionHelpers.lean`, `AbsoluteIntersectionInertia{Basic,}.lean`, and
-`AbsoluteIntersectionRamification{Residue,Degree,PGroup,}.lean` prove Lemma 7.32(a)–(b) (in full
-arbitrary algebraic generality, plus the finite degree formulas);
-`Examples/RamificationField.lean` also instantiates
-every §7.7 result. Stage 6B core (Kuhlmann §11.3–11.4) is landed:
-`FundamentalInequality/Defect/OstrowskiLemma.lean` proves the henselian Type-level Lemma of
-Ostrowski (`[L : K] = p ^ n * e * f`, Kuhlmann Lemma 11.17) in full universe generality;
-`OstrowskiLemmaGeneral.lean` proves the general defect form (`d(L/K, v) = p ^ n ∈ ℕ`,
-Lemma 11.17
-for finite extensions and, via `0 < localDegree`, for h-finite extensions) and
-Corollaries 11.18–11.20;
-`OstrowskiInfinite.lean` adds the unique-extension and arbitrary-degree forms of Corollaries 11.18
-and 11.19 (finite subextensions; approximation types from Chapter 8 are not included); and
-`ResidueCharZero.lean` proves Theorem 11.23
-(every valued field of residue characteristic zero is defectless). Stage 6C adds
-Lemmas 11.21–11.22 (`RamificationDefect.lean`, `RamificationDefectless.lean`:
-the defect is the same
-over `K`, `Z`, `T`, `V`, and extensions inside the ramification field are defectless) and
-Corollary 11.24 / Lemma 11.25 (`ResidueCharZeroClosed.lean`). Stage 6D adds the general Lemma 11.4
-and Corollary 11.14 (`DefectTowerGeneral.lean`), the part of Lemma 24.37 needed for
-Lemma 11.11 (`HenselizationFinite.lean`), Lemmas 11.10–11.11 and Theorem 11.12
-(`HenselizationDefectless.lean`), and the full Lemma 11.9
-(`DefectlessExtension.lean`, including the converse of 11.9(a) and 11.9(b)).
-The remaining Chapter 11 gaps are Lemma 11.5 and the approximation-type clause of Corollary 11.19.
-Stage 8A (`FundamentalInequality/Tame/`) defines tame, purely wild, and unramified algebraic
-extensions (Kuhlmann, §13.1) and proves Theorem 13.2 (`K^r` is the maximal tame extension;
-composita of tame extensions are tame), Theorem 13.3 (`K^i` is the maximal tame unramified
-extension), and one direction of Lemma 13.5 (purely wild ⇒ `L ∩ K^r = K`). Stage 8B (part 1,
-`Defect/ShiftingDefect*.lean`) adds Lemma 11.78 (the defect of `E/K` equals that of `E.L/L` for
-`L ≤ K^r`), for a henselian base and `Ω = K̃` only; part 2 (`ShiftingDefectless.lean`) adds
-Theorem 11.79 (`L` is a defectless field iff `K` is, same setting; the separably / inseparably
-defectless variants are not done); part 3 (`Tame/DefectShift.lean`) adds Lemma 13.4 for tame
-`F` (second sentence read for `F`); part 4 (`Tame/PurelyWildConverse.lean`) proves the
-converse of Lemma 13.5 (linear-disjointness form for finite `L` only). Open gaps are in
-[`ROADMAP.md`](ROADMAP.md).
-For local fields the new equality overlaps with
-`TauCeti.ramificationIndex_mul_inertiaDegree`; Tau Ceti is neither imported nor
-restated. The planned work beyond this scope is in [`ROADMAP.md`](ROADMAP.md).
-
-## References
-
-- Franz-Viktor Kuhlmann, *Valuation Theory*, book in preparation. Unfinished
-  draft, available only at <https://www.fvkuhlmann.de/Fvkbook.htm>. Chapter 6,
-  §6.3, Lemmas 6.12, 6.13 and 6.16, and the definition of an immediate extension
-opening §6.1. Stage 9 steps 1–3 (the two rank/nontriviality bridges in
-`FundamentalInequality/RankOne.lean`, the invariants, and the fundamental
-inequality) are prepared for Mathlib in this repository; the pin is unchanged.
-A scratch bump to current Mathlib master is written up in
-`docs/mathlib-bump-assessment.md`.
-- N. Bourbaki, *Commutative Algebra*, Chapters 1–7, Chapter VI.
-  Bibliography keys: `docs/references.bib`.
+- **Stages 1–3 (`FundamentalInequality.lean`, `DiscreteComplete.lean`, `RankOne.lean`):**
+  `ramificationIdx`, `inertiaDeg`, tower multiplicativity, immediate extensions,
+  the fundamental inequality, and the equality `e f = [L:K]` over complete
+  discretely valued rank-at-most-one fields. (The earlier `ramificationIndex` /
+  `residueDegree` names remain as deprecated aliases.)
+- **Stage 4 (`FundamentalInequality/Henselian/`, `Comap.lean`, `Conjugacy.lean`, `ExtensionExistence.lean`, `PurelyInseparable.lean`):**
+  extension existence, Galois conjugacy, purely inseparable uniqueness, the
+  equivalence `isHenselian_iff_hasUniqueExtensions` in arbitrary rank, the
+  decomposition field, construction and universal property of the henselization,
+  and immediateness of every henselization.
+- **Stage 5 (`FundamentalInequality/Ostrowski/`):**
+  finiteness of extensions, double-coset bijection with `extensions K L`,
+  Ostrowski's fundamental inequality `∑ w, e(w) f(w) ≤ [L:K]` in arbitrary rank
+  and characteristic, `e f g ≤ [L:K]` for normal extensions, and DVR equality
+  when the integral closure is finite.
+- **Stage 6 (`FundamentalInequality/Defect/`):**
+  rational-valued defect `d(L/K, v)`, defectless extensions and fields,
+  transitivity/multiplicativity in towers, henselization invariance, Ostrowski's
+  Lemma (`d = p^n`), residue-characteristic-zero defectlessness, and defect
+  invariance along `Z, T, V` and `K^r` (Lemmas 11.78, Theorem 11.79 in the
+  henselian / `K̃` setting).
+- **Stage 7 (`FundamentalInequality/Ramification/`):**
+  decomposition, inertia, and ramification groups and fields (`Z, T, V`) for
+  arbitrary normal algebraic extensions in arbitrary rank and characteristic,
+  pro-`p` / pro-`p'` structure, ramification pairing and faithfulness, and
+  absolute inertia/ramification fields `K^i`, `K^r` with Lemma 7.32.
+- **Stage 8 (`FundamentalInequality/Tame/`, in progress):**
+  tame, unramified, and purely wild extensions (§13.1, including arbitrary
+  algebraic linear disjointness in `PurelyWildConverse.lean`), valuation
+  independence and Ax's trace-diameter theorem (§13.2–13.3), Artin–Schreier
+  extensions (§13.4, Lemmas 13.15–13.18), Kummer extensions (§13.5, Lemmas
+  13.19–13.21 plus Chapter 9 prerequisites Lemmas 9.35–9.36 and Corollary 9.37;
+  Lemma 13.22 next), Lemma 13.30 (`FieldComplements.lean`), and tame /
+  algebraically maximal fields (§13.9, Lemmas 13.33–13.37 forward and Corollary
+  13.38 forward).
+- **Stage 9 (Mathlib upstreaming):**
+  steps 1–3 prepared in-repo (`RankOne.lean`, invariants, fundamental
+  inequality); a scratch bump assessment is in `docs/mathlib-bump-assessment.md`.
 
 ## Examples
 
-`Examples/` holds a worked Artin–Schreier defect example (`lake build
-Examples`) for every prime `p`.  For the extension
-`X^p - X - t⁻¹` over the perfect hull of `F_p((t))`, it proves
-irreducibility, uniqueness of the extended valuation, `e = f = 1`, and
-`[L:K] = p`.  Thus the Ostrowski sum is `1 < p` and the numerical defect
-quotient is `p`.  The original `p = 2` declarations remain available as a
-backwards-compatible quadratic API.
+`lake build Examples` builds the worked examples and sanity checks under
+`Examples/`:
 
-`Examples/PadicSqrtP/` is the Stage 2 contrast example.  For every prime `p`,
-it constructs the unique compatible spectral valuative relation on
-`ℚ_[p](√p)`, proves `[ℚ_[p](√p) : ℚ_[p]] = 2`, `e = 2`, and `f = 1`, and
-deduces `e f = [L : K]` directly from the fundamental inequality.  Its short
-Stage 3 check also recovers the equality from the general complete-discrete
-theorem and derives `f = 1` again from `e = [L : K] = 2`.
+- `Examples/ArtinSchreierDefect/`: for every prime `p`, the extension
+  `X^p - X - t⁻¹` over the perfect hull of `𝔽_p((t))` with unique extension,
+  `e = f = 1`, `[L:K] = p`, and defect `p`.
+- `Examples/PadicSqrtP/`: for every prime `p`, `ℚ_[p](√p)` with `e = 2`,
+  `f = 1`, and `e f = [L:K]`.
+- `Examples/Ostrowski.lean`, `Examples/Defect.lean`, `Examples/Henselization.lean`,
+  `Examples/Ramification.lean`, `Examples/RamificationField.lean`, and others:
+  concrete instantiations of the Stage 4–7 APIs.
+
+## References
+
+- Franz-Viktor Kuhlmann, *Valuation Theory*, book in preparation, available at
+  <https://www.fvkuhlmann.de/Fvkbook.htm> (Chapters 5–7, 9, 11, and 13).
+- N. Bourbaki, *Commutative Algebra*, Chapters 1–7, Chapter VI.
+  Bibliography keys: `docs/references.bib`.
 
 ## Building
 
 ```bash
 lake exe cache get
 lake build
+lake build Examples
 ```
 
 The toolchain is Lean `v4.36.0-rc1`. Mathlib is pinned to commit
-`7bb03b4c5313d552989ba5b1c6d3f0f436f65d73`. There are no `sorry`s.
+`7bb03b4c5313d552989ba5b1c6d3f0f436f65d73`. There are no `sorry`s, and every
+declaration depends only on the standard axioms (`propext`, `Classical.choice`,
+`Quot.sound`).
 
 ## License
 
