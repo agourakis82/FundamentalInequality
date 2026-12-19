@@ -1,24 +1,20 @@
-# Fundamental inequality for valuative field extensions
+# Valuation theory in Lean 4
 
 Author: **Alessandro Linzi**
 
-This repository formalizes the simple fundamental inequality for a finite
-extension of valued fields in Lean 4. The inequality lives in
-`FundamentalInequality.lean`; `FundamentalInequality/DiscreteComplete.lean`
-proves the defectless equality over complete discretely valued fields. Both
-modules use the `ValuativeExtension` namespace on top of Mathlib's
-`ValuativeRel` / `ValuativeExtension` / `ValueGroupWithZero` API.
+This repository formalizes valuation theory for algebraic extensions of valued
+fields in Lean 4, following Franz-Viktor Kuhlmann's book *Valuation Theory*, on
+top of Mathlib's `ValuativeRel` / `ValuativeExtension` / `ValueGroupWithZero`
+API. It started with the simple fundamental inequality (the Lean library root
+remains `FundamentalInequality`) and now covers the fundamental inequality,
+defectless equality over complete discretely valued fields, henselian fields and
+henselization, Ostrowski's sum, defect theory, absolute ramification theory, and
+tame and purely wild extensions.
 
-The development is a sandbox aimed at a Tau Ceti roadmap node. A draft of that
-node is `ROADMAP_NODE.md`. Nothing in this repository is a pull request against
-Mathlib or against Tau Ceti.
-
-The longer-term goal is a valuation-theory submission to Mathlib built on the
-same API, without Tau Ceti dependencies. The staged plan is
-[`ROADMAP.md`](ROADMAP.md): the contrast example `ℚ_p(√p)`, the defectless
-equality over complete discretely valued fields, then henselian fields,
-Ostrowski's sum, the defect, ramification theory, and tame extensions,
-following Kuhlmann's book, plus the upstreaming order and naming rules.
+The staged progress, completed theorems, and Mathlib upstreaming plan live in
+[`ROADMAP.md`](ROADMAP.md). Nothing in this repository is a pull request against
+Mathlib or Tau Ceti (an earlier draft Tau Ceti roadmap node is archived in
+`ROADMAP_NODE.md`).
 
 ## Statement
 
