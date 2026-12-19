@@ -1,8 +1,8 @@
-# Mathlib bump assessment
+# Mathlib bump assessment (snapshot: 2026-12-13)
 
-Read-only with respect to the pin. The scratch copy is not in this PR.
-`lean-toolchain`, `lakefile.toml`, and `lake-manifest.json` stay at Lean
-`v4.36.0-rc1` and Mathlib `7bb03b4c5313d552989ba5b1c6d3f0f436f65d73`.
+Point-in-time assessment against Mathlib master `52aa05ef` (2026-12-13), read-only
+with respect to the pin. `lean-toolchain`, `lakefile.toml`, and `lake-manifest.json`
+stay at Lean `v4.36.0-rc1` and Mathlib `7bb03b4c5313d552989ba5b1c6d3f0f436f65d73`.
 
 ## Target
 
@@ -17,7 +17,7 @@ Read-only with respect to the pin. The scratch copy is not in this PR.
 ## What the compiler actually rejected
 
 The first build stopped on four modules. A second scratch build, after three
-local edits that are **not** in this PR, got past `Comap.lean` and
+local edits that were **not** committed, got past `Comap.lean` and
 `ValuationSubring.lean` and then failed on the next modules with the same two
 classes. Modules that import a failing file were not elaborated.
 

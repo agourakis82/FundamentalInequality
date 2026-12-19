@@ -22,7 +22,7 @@ Two rules hold for every stage.
 Declaration names follow the Mathlib-consistent names introduced in #5
 (see "Naming and notation"). Until #5 merges, main uses the old names.
 
-[`ROADMAP_NODE.md`](ROADMAP_NODE.md) remains the contract for Stage 1 (the
+[`docs/ROADMAP_NODE.md`](docs/ROADMAP_NODE.md) remains the contract for Stage 1 (the
 Tau Ceti node draft). Its scope boundary is the boundary of Stage 1; the
 stages below are the work beyond it.
 
@@ -54,7 +54,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
   (`ramificationIdx_mul_inertiaDeg_le_finrank`, alias `fundamental_inequality`;
   Kuhlmann, Lemma 6.13), with both invariants positive, multiplicative in
   towers (Lemma 6.16), and `e = f = 1` exactly for immediate extensions.
-- **Where.** `FundamentalInequality.lean`; contract in `ROADMAP_NODE.md`.
+- **Where.** `FundamentalInequality.lean`; contract in `docs/ROADMAP_NODE.md`.
 - **Examples.** `Examples/ArtinSchreierDefect/` proves, for every prime `p`,
   that `X^p - X - t⁻¹` over the perfect hull of `𝔽_p((t))` gives an extension
   with `[L:K] = p`, a unique extension of the valuation, and `e = f = 1`: a
@@ -510,8 +510,8 @@ intermediate fields of `AlgebraicClosure K / K`):
   `Mathlib/RingTheory/Valuation/RamificationGroup.lean`.
 - **Missing.** Any notion of defect or defectless extension or field (no match
   for `defect`, `defectless` or `henselization` in the Mathlib tree).
-- **Difficulty.** L for Stage 6A (done). Stage 6B is now unblocked with respect to the
-  ramification-field theory (Theorem 7.16 / Theorem 7.19 landed in Stage 7B §7.5), so it is L–XL.
+- **Difficulty.** L–XL (Stages 6A–6D done through 11.12 and h-finite 11.17; Lemma 11.5 and the
+  approximation-type clause of Corollary 11.19 remain open).
 
 ## Stage 7: ramification theory of valued fields (7A done; 7B done)
 
@@ -897,7 +897,7 @@ Order, each step a separate Mathlib PR that depends only on earlier ones:
    uses it for the opposite direction.
 2. **The invariants.** `ramificationIdx`, `inertiaDeg`, `IsImmediate`, towers,
    and the `ValuativeExtension` identity instance, as a new file under
-   `Mathlib/RingTheory/Valuation/ValuativeRel/` (Layer 0 of `ROADMAP_NODE.md`).
+   `Mathlib/RingTheory/Valuation/ValuativeRel/` (Layer 0 of `docs/ROADMAP_NODE.md`).
 3. **The fundamental inequality.** Lemmas 6.12 and 6.13 (Layers 1–2),
    `ramificationIdx_mul_inertiaDeg_le_finrank`, and
    `IsRankLeOne.of_finiteDimensional`, in the same directory.
