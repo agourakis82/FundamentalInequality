@@ -881,6 +881,17 @@ Theorem 13.32 (uniqueness of maximal purely wild extensions when `𝓀[K]` has p
 `exists_algEquiv_of_maximal_isPurelyWild`). Theorems 13.28 and 13.31 and Lemma 13.29 remain open
 (blocked on profinite Sylow theory and `cd_p(Gal(k)) ≤ 1`).
 
+Kuhlmann §14.3 (classification of Artin–Schreier defect extensions) is formalized in
+`FundamentalInequality/Tame/ArtinSchreierDefect.lean`: generator classification (14.4)
+(`artinSchreier_generator_eq_mul_add`), Lemma 14.14 (`distance_eq_of_artinSchreier_adjoin_eq`),
+the degree-`p` purely inseparable immediate criterion
+(`finrank_adjoin_eq_prime_of_pow_mem`, `isImmediate_adjoin_of_pow_mem_of_no_least`),
+dependent/independent Artin–Schreier defect extensions and idempotent distance
+(`ApproxEquiv`, `IsDependentArtinSchreierDefect`, `IsIndependentArtinSchreierDefect`,
+`IsIdempotentDistance`), Proposition 14.15
+(`isIndependentArtinSchreierDefect_iff_isIdempotentDistance`), and Corollary 14.16
+(`isIndependentArtinSchreierDefect_of_no_proper_immediate_purelyInseparable`).
+
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
   wild* if `K̃/K` is purely wild.
