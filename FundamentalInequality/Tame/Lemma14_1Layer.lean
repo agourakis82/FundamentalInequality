@@ -81,4 +81,45 @@ noncomputable def frobeniusImageIterateEquiv (n : ℕ) :
     (frobeniusImageSubfield_pthRootIterate (K := K) (p := p) n) |>.trans
     (RingEquiv.subfieldCongr rfl)
 
+/-- The Frobenius image of a field above `K^{1/p^{n+1}}` contains `K^{1/p^n}`. -/
+theorem pthRootIterate_le_frobeniusImageSubfield
+    {n : ℕ} {L : IntermediateField K (AlgebraicClosure K)}
+    (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L) :
+    (pthRootIterate (K := K) (p := p) n).toSubfield ≤
+      frobeniusImageSubfield (p := p) L := by
+  intro y hy
+  have hy' : y ∈ frobeniusImageSubfield (p := p)
+      (pthRootIterate (K := K) (p := p) (n + 1)) := by
+    rwa [frobeniusImageSubfield_pthRootIterate]
+  exact frobeniusImageSubfield_mono hFL hy'
+
+/-- Frobenius sends a field between `K^{1/p^{n+1}}` and `K^{1/p^{n+2}}` to a
+field between `K^{1/p^n}` and `K^{1/p^{n+1}}`. -/
+noncomputable def frobeniusLayerImage
+    (n : ℕ) {L : IntermediateField K (AlgebraicClosure K)}
+    (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L) :
+    IntermediateField (pthRootIterate (K := K) (p := p) n)
+      (AlgebraicClosure K) :=
+  Subfield.extendScalars
+    (pthRootIterate_le_frobeniusImageSubfield (p := p) hFL)
+
+theorem mem_frobeniusLayerImage
+    {n : ℕ} {L : IntermediateField K (AlgebraicClosure K)}
+    (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L)
+    {y : AlgebraicClosure K} :
+    y ∈ frobeniusLayerImage (p := p) n hFL ↔
+      ∃ x ∈ L, x ^ p = y := by
+  change y ∈ frobeniusImageSubfield (p := p) L ↔ _
+  exact mem_frobeniusImageSubfield
+
+theorem frobeniusLayerImage_le_pthRootIterate
+    {n : ℕ} {L : IntermediateField K (AlgebraicClosure K)}
+    (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L)
+    (hLn : L ≤ pthRootIterate (K := K) (p := p) (n + 2))
+    {y : AlgebraicClosure K}
+    (hy : y ∈ frobeniusLayerImage (p := p) n hFL) :
+    y ∈ pthRootIterate (K := K) (p := p) (n + 1) := by
+  obtain ⟨x, hx, rfl⟩ := (mem_frobeniusLayerImage hFL).mp hy
+  exact frobenius_mem_pthRootIterate (hLn hx)
+
 end ValuativeRel
