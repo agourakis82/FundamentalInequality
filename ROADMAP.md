@@ -858,7 +858,8 @@ Chapter 12 (Lemmas 12.28, 12.30).
 a finite Galois extension, and `Gal(L ⊔ Kʳ / Kʳ)` is a finite elementary abelian `p`-group).
 
 Kuhlmann §13.7–13.8 (profinite complements and uniqueness of maximal purely wild extensions) is
-partially formalized: Theorems 13.25, 13.26, Corollary 13.27, and Theorem 13.32 are proved.
+partially formalized: Theorems 13.25, 13.26, Corollary 13.27, Theorem 13.28, and Theorem 13.32 are
+proved.
 `FundamentalInequality/Ramification/Gaschutz.lean` has Gaschütz's Theorem (Theorem 13.25, finite
 and profinite cases: `exists_complement_of_finite_abelian_normal_of_coprime_index`,
 `exists_open_complement_of_profinite_finite_abelian_normal`).
@@ -878,8 +879,19 @@ Theorem 13.32 (uniqueness of maximal purely wild extensions when `𝓀[K]` has p
 `exists_fieldComplement_absoluteRamificationField`), and
 `FundamentalInequality/Tame/UniquePurelyWild.lean`
 (`exists_algEquiv_of_maximal_isPurelyWild_le_separableClosure`,
-`exists_algEquiv_of_maximal_isPurelyWild`). Theorems 13.28 and 13.31 and Lemma 13.29 remain open
-(blocked on profinite Sylow theory and `cd_p(Gal(k)) ≤ 1`).
+`exists_algEquiv_of_maximal_isPurelyWild`).
+Profinite Sylow theory and Theorem 13.28 are formalized across
+`FundamentalInequality/Ramification/ProfiniteSylow.lean` (`IsProfiniteSylow`,
+`isProfiniteSylow_iff_forall_openNormal`, `exists_isProfiniteSylow_ge`,
+`exists_isProfiniteSylow`, `exists_conj_eq_of_isProfiniteSylow`,
+`IsProfiniteSylow.map_of_surjective`),
+`FundamentalInequality/Ramification/ProfiniteProjective.lean` (`IsProjectiveProP`,
+`exists_closedComplement_of_finite_normal_of_isProjectiveProP`,
+`exists_open_complement_of_finite_abelian_proP_of_sylow_isProjectiveProP`), and
+`FundamentalInequality/Ramification/ProfiniteProjectiveComplement.lean`
+(`exists_closedNormal_lt_finite_abelian_quotient`,
+`exists_closedComplement_of_isProPGroup_of_sylow_isProjectiveProP`).
+Lemma 13.29 and Theorem 13.31 remain open (blocked on `cd_p(Gal(k)) ≤ 1`).
 
 Kuhlmann §14.1–14.2 (extremality and inseparably defectless fields) is begun in
 `FundamentalInequality/Tame/Extremal.lean` (`IsKExtremal`, `IsOExtremal`, `IsExtremal`),
