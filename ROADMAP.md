@@ -917,7 +917,10 @@ root field), and
 `AlgebraicClosureFrobenius.lean` (Frobenius is a valuation-preserving automorphism
 of `AlgebraicClosure K` and sends `K^{1/p^{n+1}}` onto `K^{1/p^n}`), and
 `FrobeniusLayerEquiv.lean` (Frobenius identifies a finite extension `L/F` with its
-image extension, preserving degree).
+image extension, preserving degree),
+`FrobeniusLayerOrder.lean` (the restricted valuations are identified by Frobenius),
+and `FrobeniusLayerInertia.lean` (Frobenius preserves the inertia degree of a finite
+extension of intermediate fields).
 The full converse of Lemma 14.1, Theorem 14.2, Corollary 14.3, Theorem 14.5(a)–(b),
 Lemma 14.7, Corollary 14.8 and Lemma 14.9 are not yet proved. Parts (c)–(d) of Theorem 14.5, Corollary 14.4
 (elementarity), Corollary 14.6, and Theorem 14.10 (transcendental valuation bases) remain
