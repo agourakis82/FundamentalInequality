@@ -913,7 +913,9 @@ height-one case of the converse),
 with `AlgebraicClosure K`, and `F^{1/p}` is read inside that closure), and
 `RelativeDefectless.lean` (the `p`-th root defectlessness hypothesis for `F` implies
 defectlessness of finite intermediate fields between `F` and its relative `p`-th
-root field).
+root field), and
+`AlgebraicClosureFrobenius.lean` (Frobenius is a valuation-preserving automorphism
+of `AlgebraicClosure K` and sends `K^{1/p^{n+1}}` onto `K^{1/p^n}`).
 The full converse of Lemma 14.1, Theorem 14.2, Corollary 14.3, Theorem 14.5(a)–(b),
 Lemma 14.7, Corollary 14.8 and Lemma 14.9 are not yet proved. Parts (c)–(d) of Theorem 14.5, Corollary 14.4
 (elementarity), Corollary 14.6, and Theorem 14.10 (transcendental valuation bases) remain
