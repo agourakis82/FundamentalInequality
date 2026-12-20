@@ -840,6 +840,30 @@ Artin–Schreier residue extension),
 `FundamentalInequality/Tame/KummerMixedImmediate.lean` (`kummerMixed_case3`, immediate and
 purely wild).
 
+Kuhlmann §13.7–13.8 (profinite complements and uniqueness of maximal purely wild extensions) is
+partially formalized: Theorems 13.25, 13.26, Corollary 13.27, and Theorem 13.32 are proved.
+`FundamentalInequality/Ramification/Gaschutz.lean` has Gaschütz's Theorem (Theorem 13.25, finite
+and profinite cases: `exists_complement_of_finite_abelian_normal_of_coprime_index`,
+`exists_open_complement_of_profinite_finite_abelian_normal`).
+`FundamentalInequality/Ramification/FiniteSchurZassenhaus.lean` has finite Schur–Zassenhaus
+conjugacy for solvable normal subgroups (`exists_conj_complement_of_finite_solvable`) and
+Corollary 13.27 (`exists_and_conj_complement_of_finite_pGroup_pPrimeQuotient`).
+`FundamentalInequality/Ramification/ProfiniteComplements.lean` has Profinite Schur–Zassenhaus
+(Theorem 13.26, Parts II and III:
+`exists_and_conj_complement_of_profinite_finite_solvable`,
+`exists_and_conj_closedComplement_of_isProPGroup_isProPPrimeQuotient`).
+Theorem 13.32 (uniqueness of maximal purely wild extensions when `𝓀[K]` has prime characteristic
+`p` and admits no finite separable extension of degree divisible by `p`) is split across
+`FundamentalInequality/Tame/RamificationGalProPPrime.lean`
+(`isProPPrimeGroup_gal_absoluteRamificationField`),
+`FundamentalInequality/Tame/RamificationFieldComplements.lean`
+(`exists_fieldComplement_absoluteRamificationField_separableClosure`,
+`exists_fieldComplement_absoluteRamificationField`), and
+`FundamentalInequality/Tame/UniquePurelyWild.lean`
+(`exists_algEquiv_of_maximal_isPurelyWild_le_separableClosure`,
+`exists_algEquiv_of_maximal_isPurelyWild`). Theorems 13.28 and 13.31 and Lemma 13.29 remain open
+(blocked on profinite Sylow theory and `cd_p(Gal(k)) ≤ 1`).
+
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
   wild* if `K̃/K` is purely wild.
