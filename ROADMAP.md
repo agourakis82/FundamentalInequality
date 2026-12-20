@@ -923,7 +923,9 @@ image extension, preserving degree),
 extension of intermediate fields),
 `FrobeniusLayerRamification.lean` (Frobenius preserves the ramification index), and
 `FrobeniusLayerDefectless.lean` (a finite purely inseparable extension of
-intermediate fields is defectless iff its Frobenius image is defectless).
+intermediate fields is defectless iff its Frobenius image is defectless), and
+`Lemma14_1Layer.lean` (each iterate `K^{1/p^n}` is purely inseparable over `K`,
+and Frobenius identifies the image of `K^{1/p^{n+1}}` with `K^{1/p^n}`).
 The full converse of Lemma 14.1, Theorem 14.2, Corollary 14.3, Theorem 14.5(a)–(b),
 Lemma 14.7, Corollary 14.8 and Lemma 14.9 are not yet proved. Parts (c)–(d) of Theorem 14.5, Corollary 14.4
 (elementarity), Corollary 14.6, and Theorem 14.10 (transcendental valuation bases) remain
