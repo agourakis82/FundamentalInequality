@@ -44,7 +44,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12 and h-finite 11.17; 11.5 and 11.19 approximation types open | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
-| 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | 8A partial (13.1–13.5, 9.35–9.37; Lemma 13.5 one way); 8B: 11.78, 11.79, Lemma 13.5 converse | XL |
+| 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | 8A partial (13.1–13.5, 13.6 pt 1, 9.35–9.37; Lemma 13.5 one way); 8B: 11.78, 11.79, Lemma 13.5 converse | XL |
 | 9 | Upstreaming to Mathlib | steps 1–3 prepared in-repo; bump assessed | — |
 
 ## Stage 1: the fundamental inequality (done)
@@ -682,7 +682,7 @@ stated):
   `Mathlib/FieldTheory/Galois/`.
 - **Difficulty.** L for Stage 7A (done); XL for Stage 7B (§7.5 done; §7.7 M–L).
 
-## Stage 8: tame and purely wild extensions, tame fields (8A partial: §13.1–13.5, Lemmas 9.35–9.37, one direction of Lemma 13.5)
+## Stage 8: tame and purely wild extensions, tame fields (8A partial: §13.1–13.5, §13.6 pt 1, Lemmas 9.35–9.37, one direction of Lemma 13.5)
 
 Stage 8A lands the definitions and the structure theorems that sit on the absolute ramification
 field. The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35 and Corollary 13.36 are in
@@ -839,6 +839,23 @@ Artin–Schreier residue extension),
 `kummerMixed_case2_2`, `kummerMixed_case2_iff`, `kummerMixed_case2`), and
 `FundamentalInequality/Tame/KummerMixedImmediate.lean` (`kummerMixed_case3`, immediate and
 purely wild).
+
+Kuhlmann §13.6 (Minimal purely wild extensions) — Lemma 13.23 and Theorem 13.24 (Part 1) are
+proved; Part 2 (constructing the additive polynomial `A(X) ∈ O_K[X]`) remains parked pending
+Chapter 12 (Lemmas 12.28, 12.30).
+`FundamentalInequality/Tame/ProfiniteMaximalSubgroup.lean` has the finite-group Frattini helper
+(`sup_eq_top_of_isCoatom_of_not_le`, `eq_inf_or_eq_of_isCoatom_of_conj_mem`,
+`commutator_and_pow_mem_frattini_of_isPGroup`, `frattini_le_subgroupOf_inf_of_isCoatom`,
+`normal_inf_of_isCoatom_of_isPGroup`,
+`isMulCommutative_and_pow_quotient_inf_of_isCoatom_of_isPGroup`,
+`not_exists_normal_between_inf_of_isCoatom`) and Lemma 13.23
+(`exists_openNormalSubgroup_le_of_isCoatom`, `isOpen_of_isCoatom_closedSubgroup`,
+`normal_inf_of_isCoatom_of_isProPGroup`,
+`structure_quotient_inf_of_isCoatom_of_isProPGroup`,
+`not_exists_closedNormal_between_inf_of_isCoatom`).
+`FundamentalInequality/Tame/MinimalPurelyWild.lean` has `IsMinimalPurelyWild` and Theorem 13.24
+(Part 1) (`minimalPurelyWild_ramification_structure`: `L ⊔ Kʳ / K` is Galois, `L ⊔ Kʳ / Kʳ` is
+a finite Galois extension, and `Gal(L ⊔ Kʳ / Kʳ)` is a finite elementary abelian `p`-group).
 
 Kuhlmann §13.7–13.8 (profinite complements and uniqueness of maximal purely wild extensions) is
 partially formalized: Theorems 13.25, 13.26, Corollary 13.27, and Theorem 13.32 are proved.
