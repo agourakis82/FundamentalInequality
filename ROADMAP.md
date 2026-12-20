@@ -857,9 +857,9 @@ Chapter 12 (Lemmas 12.28, 12.30).
 (Part 1) (`minimalPurelyWild_ramification_structure`: `L ⊔ Kʳ / K` is Galois, `L ⊔ Kʳ / Kʳ` is
 a finite Galois extension, and `Gal(L ⊔ Kʳ / Kʳ)` is a finite elementary abelian `p`-group).
 
-Kuhlmann §13.7–13.8 (profinite complements and uniqueness of maximal purely wild extensions) is
-partially formalized: Theorems 13.25, 13.26, Corollary 13.27, Theorem 13.28, and Theorem 13.32 are
-proved.
+Kuhlmann §13.7–13.8 (profinite complements and field complements of the ramification field) is
+formalized: Theorems 13.25, 13.26, Corollary 13.27, Theorem 13.28, Lemma 13.29, Lemma 13.30,
+Theorem 13.31, and Theorem 13.32 are proved.
 `FundamentalInequality/Ramification/Gaschutz.lean` has Gaschütz's Theorem (Theorem 13.25, finite
 and profinite cases: `exists_complement_of_finite_abelian_normal_of_coprime_index`,
 `exists_open_complement_of_profinite_finite_abelian_normal`).
@@ -891,7 +891,24 @@ Profinite Sylow theory and Theorem 13.28 are formalized across
 `FundamentalInequality/Ramification/ProfiniteProjectiveComplement.lean`
 (`exists_closedNormal_lt_finite_abelian_quotient`,
 `exists_closedComplement_of_isProPGroup_of_sylow_isProjectiveProP`).
-Lemma 13.29 and Theorem 13.31 remain open (blocked on `cd_p(Gal(k)) ≤ 1`).
+Artin–Schreier `cd_p(Gal(k)) ≤ 1`, Lemma 13.29, and Theorem 13.31 (including assertions (G) and
+(F)) are formalized across
+`FundamentalInequality/Ramification/ArtinSchreierProjective.lean`
+(`exists_continuous_lift_of_isPGroup_gal`, `isProjectiveProP_gal_of_isProPGroup`,
+`isProjectiveProP_of_closedSubgroup_gal`, `isProjectiveProP_of_closedSubgroup_gal_algClosed`),
+`FundamentalInequality/Tame/InertiaGalContinuous.lean`
+(`continuous_absoluteInertiaFieldGalEquiv`, `absoluteInertiaFieldGalContinuousMulEquiv`),
+`FundamentalInequality/Tame/RamificationSylowProjective.lean`
+(`isProjectiveProP_of_isProfiniteSylow_gal_absoluteRamificationField`,
+`isProjectiveProP_of_isProfiniteSylow_gal_quotient_ramFieldInSep`), and
+`FundamentalInequality/Tame/RamificationFieldComplementExists.lean`
+(`exists_closedComplement_fixingSubgroup_ramFieldInSep`,
+`exists_closedComplement_le_of_mul_eq_top`,
+`exists_fieldComplement_separableClosure_ge_of_isPurelyWild`,
+`exists_fieldComplement_absoluteRamificationField_separableClosure_of_charP`,
+`exists_fieldComplement_absoluteRamificationField_of_charP`,
+`maximal_isPurelyWild_le_separableClosure_iff_isComplement`,
+`maximal_isPurelyWild_iff_isComplement`).
 
 Kuhlmann §14.1–14.2 (extremality and inseparably defectless fields) is begun in
 `FundamentalInequality/Tame/Extremal.lean` (`IsKExtremal`, `IsOExtremal`, `IsExtremal`),
