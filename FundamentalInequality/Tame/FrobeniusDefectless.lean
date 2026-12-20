@@ -212,4 +212,78 @@ theorem valuation_mem_range_iff_frobeniusImage
     simp only [mapValueGroupWithZero_valuation]
     exact hLval
 
+/-- Values lie in the same base coset iff the Frobenius images do. -/
+theorem valuation_coset_iff_frobeniusImage
+    (L : IntermediateField K (AlgebraicClosure K))
+    (hL : L ≤ pthRootField K) {x y : L} (hx : x ≠ 0) (hy : y ≠ 0) :
+    letI := algebraicClosureValuativeRel K
+    letI := intermediateValuativeRel L
+    haveI := valuativeExtension_intermediate L
+    letI := pthPowersValuativeRel K p
+    letI := pthPowersIntermediateValuativeRel (frobeniusImage L hL)
+    haveI := valuativeExtension_pthPowersIntermediate (frobeniusImage L hL)
+    (∃ c : K, valuation L x =
+        mapValueGroupWithZero K L (valuation K c) * valuation L y) ↔
+      ∃ d : pthPowers K p,
+        valuation (frobeniusImage L hL) (frobeniusImageEquiv L hL x) =
+          mapValueGroupWithZero (pthPowers K p) (frobeniusImage L hL)
+              (valuation (pthPowers K p) d) *
+            valuation (frobeniusImage L hL) (frobeniusImageEquiv L hL y) := by
+  let := algebraicClosureValuativeRel K
+  let := intermediateValuativeRel L
+  have := valuativeExtension_intermediate L
+  let M := frobeniusImage L hL
+  let := pthPowersValuativeRel K p
+  let := pthPowersIntermediateValuativeRel M
+  have := valuativeExtension_pthPowersIntermediate M
+  have hxy : x * y⁻¹ ≠ 0 := mul_ne_zero hx (inv_ne_zero hy)
+  have hφy : frobeniusImageEquiv L hL y ≠ 0 := by
+    intro h0
+    apply hy
+    have : frobeniusImageElt L hL y = 0 := congrArg Subtype.val h0
+    have : pthRootFieldEquiv ⟨y.1, hL y.2⟩ = 0 := this
+    have : (⟨y.1, hL y.2⟩ : pthRootField K) = 0 :=
+      (pthRootFieldEquiv (K := K) (p := p)).injective (by simp [this])
+    exact Subtype.ext (congrArg (fun z : pthRootField K ↦ (z : AlgebraicClosure K)) this)
+  have hφdiv : frobeniusImageEquiv L hL (x * y⁻¹) =
+      frobeniusImageEquiv L hL x * (frobeniusImageEquiv L hL y)⁻¹ := by
+    apply Subtype.ext
+    change frobeniusImageElt L hL (x * y⁻¹) =
+      frobeniusImageElt L hL x * (frobeniusImageElt L hL y)⁻¹
+    rw [frobeniusImageElt_eq, frobeniusImageElt_eq, frobeniusImageElt_eq]
+    have : (⟨(x * y⁻¹ : L), hL (x * y⁻¹).2⟩ : pthRootField K) =
+        ⟨x.1, hL x.2⟩ * ⟨y.1, hL y.2⟩⁻¹ :=
+      rfl
+    rw [this, map_mul, map_inv₀]
+  have hrange := valuation_mem_range_iff_frobeniusImage L hL hxy
+  constructor
+  · rintro ⟨c, hc⟩
+    have hxdiv : valuation L (x * y⁻¹) =
+        mapValueGroupWithZero K L (valuation K c) := by
+      have hy0 : valuation L y ≠ 0 := (valuation L).ne_zero_iff.mpr hy
+      rw [Valuation.map_mul, map_inv₀, hc, mul_assoc, mul_inv_cancel₀ hy0,
+        mul_one]
+    obtain ⟨d, hd⟩ := hrange.mp ⟨c, hxdiv⟩
+    refine ⟨d, ?_⟩
+    have hyM : valuation M (frobeniusImageEquiv L hL y) ≠ 0 :=
+      (valuation M).ne_zero_iff.mpr hφy
+    rw [hφdiv, Valuation.map_mul, map_inv₀] at hd
+    have hmul := congrArg
+      (fun t ↦ t * valuation M (frobeniusImageEquiv L hL y)) hd
+    rw [mul_assoc, inv_mul_cancel₀ hyM, mul_one] at hmul
+    exact hmul
+  · rintro ⟨d, hd⟩
+    have hyM : valuation M (frobeniusImageEquiv L hL y) ≠ 0 :=
+      (valuation M).ne_zero_iff.mpr hφy
+    have himg : valuation M (frobeniusImageEquiv L hL (x * y⁻¹)) =
+        mapValueGroupWithZero (pthPowers K p) M
+          (valuation (pthPowers K p) d) := by
+      rw [hφdiv, Valuation.map_mul, map_inv₀, hd, mul_assoc,
+        mul_inv_cancel₀ hyM, mul_one]
+    obtain ⟨c, hc⟩ := hrange.mpr ⟨d, himg⟩
+    refine ⟨c, ?_⟩
+    have hy0 : valuation L y ≠ 0 := (valuation L).ne_zero_iff.mpr hy
+    rw [Valuation.map_mul, map_inv₀] at hc
+    rw [← hc, mul_assoc, inv_mul_cancel₀ hy0, mul_one]
+
 end ValuativeRel
