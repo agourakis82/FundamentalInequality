@@ -908,7 +908,12 @@ subextension of `K/K^p` is defectless; an inseparably defectless field satisfies
 `PthRootIterate.lean` (`K^{1/p^n}` and the embedding of a finite purely inseparable
 extension into some iterate), and
 `Lemma14_1Converse.lean` (degree-one intermediate fields are defectless, and the
-height-one case of the converse).
+height-one case of the converse),
+`RelativePthRoot.lean` (an algebraic closure of an intermediate field is identified
+with `AlgebraicClosure K`, and `F^{1/p}` is read inside that closure), and
+`RelativeDefectless.lean` (the `p`-th root defectlessness hypothesis for `F` implies
+defectlessness of finite intermediate fields between `F` and its relative `p`-th
+root field).
 The full converse of Lemma 14.1, Theorem 14.2, Corollary 14.3, Theorem 14.5(a)–(b),
 Lemma 14.7, Corollary 14.8 and Lemma 14.9 are not yet proved. Parts (c)–(d) of Theorem 14.5, Corollary 14.4
 (elementarity), Corollary 14.6, and Theorem 14.10 (transcendental valuation bases) remain

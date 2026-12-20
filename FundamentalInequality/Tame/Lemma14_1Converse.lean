@@ -90,4 +90,14 @@ theorem pow_mem_pthRootIterate_of_mem_succ {n : ℕ}
     rw [← pow_mul, pow_succ']
   rwa [this]
 
+omit [ValuativeRel K] in
+/-- An element of a field inside `K^{1/p^{n+1}}` has `p`-th power in the
+intersection with `K^{1/p^n}`. -/
+theorem pow_mem_inf_pthRootIterate
+    (L : IntermediateField K (AlgebraicClosure K)) {n : ℕ}
+    (hL : L ≤ pthRootIterate (K := K) (p := p) (n + 1))
+    {x : AlgebraicClosure K} (hx : x ∈ L) :
+    x ^ p ∈ L ⊓ pthRootIterate (K := K) (p := p) n := by
+  refine ⟨pow_mem hx p, pow_mem_pthRootIterate_of_mem_succ (hL hx)⟩
+
 end ValuativeRel
