@@ -881,6 +881,21 @@ Theorem 13.32 (uniqueness of maximal purely wild extensions when `𝓀[K]` has p
 `exists_algEquiv_of_maximal_isPurelyWild`). Theorems 13.28 and 13.31 and Lemma 13.29 remain open
 (blocked on profinite Sylow theory and `cd_p(Gal(k)) ≤ 1`).
 
+Kuhlmann §14.1–14.2 (extremality and inseparably defectless fields) is begun in
+`FundamentalInequality/Tame/Extremal.lean` (`IsKExtremal`, `IsOExtremal`, `IsExtremal`),
+`FundamentalInequality/Tame/PthPowers.lean` (`pthPowers`, `pthRootField`),
+`FundamentalInequality/Tame/FrobeniusTransport.lean` (`pthRootFieldEquiv`),
+`FundamentalInequality/Tame/ValuationBasis.lean` (Lemma 6.17 for unique defectless extensions),
+`FundamentalInequality/Tame/DegreePrimeDefect.lean` and
+`FundamentalInequality/Tame/DegreePrimeBasis.lean` (degree-`p` unique extensions:
+defectless iff a generator has a best approximation from the base), and
+`FundamentalInequality/Tame/InseparablyDefectless.lean` (`IsInseparablyDefectless`).
+Lemma 14.1, Theorem 14.2, Corollary 14.3, Theorem 14.5(a)–(b), Lemma 14.7, Corollary 14.8
+and Lemma 14.9 are not yet proved. Parts (c)–(d) of Theorem 14.5, Corollary 14.4
+(elementarity), Corollary 14.6, and Theorem 14.10 (transcendental valuation bases) remain
+out of scope for this slice: (c)–(d) need Theorem 8.22, and 14.10 needs the henselization
+comparison of Theorem 11.12 together with standard valuation transcendence bases.
+
 Kuhlmann §14.3 (classification of Artin–Schreier defect extensions) is formalized in
 `FundamentalInequality/Tame/ArtinSchreierDefect.lean`: generator classification (14.4)
 (`artinSchreier_generator_eq_mul_add`), Lemma 14.14 (`distance_eq_of_artinSchreier_adjoin_eq`),
