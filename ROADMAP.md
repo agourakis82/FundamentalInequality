@@ -896,10 +896,21 @@ Frobenius transport for Lemma 14.1 is partly in place:
 subextensions of `K/K^p`, with equal degree),
 `FrobeniusValuation.lean` (Frobenius preserves the valuative order),
 `FrobeniusDefectless.lean` (a value comes from `K` iff the image value comes from `K^p`,
-and the same for cosets), and
-`FrobeniusRamification.lean` (the induced map on value-group quotients).
-Lemma 14.1, Theorem 14.2, Corollary 14.3, Theorem 14.5(a)–(b), Lemma 14.7, Corollary 14.8
-and Lemma 14.9 are not yet proved. Parts (c)–(d) of Theorem 14.5, Corollary 14.4
+and the same for cosets),
+`FrobeniusRamification.lean` (Frobenius identifies the value-group quotients, so the
+ramification indices agree),
+`FrobeniusInertia.lean` (Frobenius identifies the residue fields, so the inertia degrees
+agree),
+`Lemma14_1Step.lean` (a finite subextension of `K^{1/p}/K` is defectless iff its image is
+defectless over `K^p`),
+`Lemma14_1.lean` (every finite subextension of `K^{1/p}/K` is defectless iff every finite
+subextension of `K/K^p` is defectless; an inseparably defectless field satisfies both),
+`PthRootIterate.lean` (`K^{1/p^n}` and the embedding of a finite purely inseparable
+extension into some iterate), and
+`Lemma14_1Converse.lean` (degree-one intermediate fields are defectless, and the
+height-one case of the converse).
+The full converse of Lemma 14.1, Theorem 14.2, Corollary 14.3, Theorem 14.5(a)–(b),
+Lemma 14.7, Corollary 14.8 and Lemma 14.9 are not yet proved. Parts (c)–(d) of Theorem 14.5, Corollary 14.4
 (elementarity), Corollary 14.6, and Theorem 14.10 (transcendental valuation bases) remain
 out of scope for this slice: (c)–(d) need Theorem 8.22, and 14.10 needs the henselization
 comparison of Theorem 11.12 together with standard valuation transcendence bases.
