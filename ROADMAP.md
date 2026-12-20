@@ -927,9 +927,21 @@ intermediate fields is defectless iff its Frobenius image is defectless), and
 `Lemma14_1Layer.lean` (each iterate `K^{1/p^n}` is purely inseparable over `K`,
 and Frobenius identifies the image of `K^{1/p^{n+1}}` with `K^{1/p^n}`), and
 `Lemma14_1LayerTransport.lean` (the Frobenius image of a finite layer is finite
-and purely inseparable over the previous iterate).
+and purely inseparable over the previous iterate),
+`Lemma14_1Helpers.lean` (finite-dimensionality and pure inseparability of
+intermediate fields of the iterates),
+`DefectlessCompositum.lean` (a `K`-basis of a finite field `F` spans `E ⊔ F`
+over `E`, and a finite set of compositum elements lies in a finite
+approximation),
+`DefectlessInfinite.lean` (a finite `E₀ ≤ E` can be chosen so that
+`[E₀ ⊔ F : E₀] = [E ⊔ F : E]`), and
+`DefectlessInfiniteTrans.lean` (value-group representatives of a finite
+compositum, and enlargement of a finite approximation).
 The full converse of Lemma 14.1, Theorem 14.2, Corollary 14.3, Theorem 14.5(a)–(b),
-Lemma 14.7, Corollary 14.8 and Lemma 14.9 are not yet proved. Parts (c)–(d) of Theorem 14.5, Corollary 14.4
+Lemma 14.7, Corollary 14.8 and Lemma 14.9 are not yet proved. The remaining
+step for Lemma 14.1 is to compare ramification indices and inertia degrees
+across the finite approximation and apply infinite-tower transitivity.
+Parts (c)–(d) of Theorem 14.5, Corollary 14.4
 (elementarity), Corollary 14.6, and Theorem 14.10 (transcendental valuation bases) remain
 out of scope for this slice: (c)–(d) need Theorem 8.22, and 14.10 needs the henselization
 comparison of Theorem 11.12 together with standard valuation transcendence bases.
