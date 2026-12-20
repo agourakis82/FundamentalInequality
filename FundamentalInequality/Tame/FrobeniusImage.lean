@@ -254,4 +254,122 @@ theorem frobeniusPreimageField_le_pthRootField
   obtain ⟨y, rfl, _⟩ := hx
   exact y.2
 
+theorem mem_frobeniusPreimageField
+    {M : IntermediateField (pthPowers K p) K} {x : AlgebraicClosure K} :
+    x ∈ frobeniusPreimageField M ↔
+      ∃ y : pthRootField K, (y : AlgebraicClosure K) = x ∧
+        pthRootFieldEquiv y ∈ M :=
+  Iff.rfl
+
+/-- Frobenius sends the preimage of `M` back onto `M`. -/
+theorem frobeniusImage_preimageField
+    (M : IntermediateField (pthPowers K p) K) :
+    frobeniusImage (frobeniusPreimageField M)
+        (frobeniusPreimageField_le_pthRootField M) = M := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, hxy⟩
+    obtain ⟨z, hz, hzM⟩ := hx
+    have hxz : x = z := Subtype.ext hz.symm
+    have : pthRootFieldEquiv z = y := by
+      rw [← hxz, hxy]
+    rwa [this] at hzM
+  · intro hy
+    refine ⟨pthRootFieldEquiv.symm y, ?_, ?_⟩
+    · exact ⟨pthRootFieldEquiv.symm y, rfl, by
+        simpa using hy⟩
+    · exact pthRootFieldEquiv.apply_symm_apply y
+
+/-- The preimage of the Frobenius image of `L` is `L`. -/
+theorem frobeniusPreimageField_image
+    (L : IntermediateField K (AlgebraicClosure K))
+    (hL : L ≤ pthRootField K) :
+    frobeniusPreimageField (frobeniusImage L hL) = L := by
+  ext x
+  constructor
+  · rintro ⟨y, rfl, hy⟩
+    obtain ⟨z, hz, hzy⟩ := hy
+    have : y = z := (pthRootFieldEquiv (K := K) (p := p)).injective hzy.symm
+    rwa [this]
+  · intro hx
+    exact ⟨⟨x, hL hx⟩, rfl, ⟨⟨x, hL hx⟩, hx, rfl⟩⟩
+
+/-- A `K^p`-basis of `M` pulls back to a spanning family of the preimage. -/
+theorem finiteDimensional_frobeniusPreimageField
+    (M : IntermediateField (pthPowers K p) K)
+    [FiniteDimensional (pthPowers K p) M] :
+    FiniteDimensional K (frobeniusPreimageField M) := by
+  classical
+  let hL := frobeniusPreimageField_le_pthRootField (K := K) (p := p) M
+  let b := Module.finBasis (pthPowers K p) M
+  let a : Fin (Module.finrank (pthPowers K p) M) → frobeniusPreimageField M :=
+    fun i ↦
+      ⟨(pthRootFieldEquiv.symm (b i : K) : AlgebraicClosure K),
+        ⟨pthRootFieldEquiv.symm (b i : K), rfl, by
+          simp [(b i).2]⟩⟩
+  have hspan : Submodule.span K (Set.range a) = ⊤ := by
+    refine eq_top_iff.mpr fun x _ ↦ ?_
+    obtain ⟨y, hy, hyM⟩ := x.2
+    let m : M := ⟨pthRootFieldEquiv y, hyM⟩
+    have hm : m = ∑ i, b.repr m i • b i := (b.sum_repr m).symm
+    -- Write `y` as a `K`-linear combination of the pulled-back basis.
+    have hy_eq : y = ∑ i,
+        algebraMap K (pthRootField K)
+            ((frobeniusEquivPthPowers (K := K) (p := p)).symm (b.repr m i)) *
+          pthRootFieldEquiv.symm (b i : K) := by
+      apply (pthRootFieldEquiv (K := K) (p := p)).injective
+      have hsum :
+          pthRootFieldEquiv
+              (∑ i, algebraMap K (pthRootField K)
+                  ((frobeniusEquivPthPowers (K := K) (p := p)).symm
+                    (b.repr m i)) *
+                pthRootFieldEquiv.symm (b i : K)) =
+            ∑ i, algebraMap (pthPowers K p) K (b.repr m i) * (b i : K) := by
+        rw [map_sum]
+        refine Finset.sum_congr rfl fun i _ ↦ ?_
+        rw [map_mul, pthRootFieldEquiv_algebraMap,
+          pthRootFieldEquiv.apply_symm_apply]
+        exact congrArg (fun t : K ↦ t * (b i : K))
+          (congrArg Subtype.val
+            ((frobeniusEquivPthPowers (K := K) (p := p)).apply_symm_apply
+              (b.repr m i)))
+      rw [hsum]
+      have hmK : (m : K) =
+          ∑ i, algebraMap (pthPowers K p) K (b.repr m i) * (b i : K) := by
+        simpa [Algebra.smul_def] using congrArg Subtype.val hm
+      exact (show pthRootFieldEquiv y = (m : K) from rfl).trans hmK
+    have hx_eq : x = ∑ i,
+        ((frobeniusEquivPthPowers (K := K) (p := p)).symm (b.repr m i)) •
+          a i := by
+      apply Subtype.ext
+      have hxcoe : (x : AlgebraicClosure K) = (y : AlgebraicClosure K) :=
+        hy.symm
+      rw [hxcoe, hy_eq]
+      have hleft :
+          ((∑ i, algebraMap K (pthRootField K)
+              ((frobeniusEquivPthPowers (K := K) (p := p)).symm
+                (b.repr m i)) *
+            pthRootFieldEquiv.symm (b i : K) : pthRootField K) :
+              AlgebraicClosure K) =
+            ∑ i, algebraMap K (AlgebraicClosure K)
+                ((frobeniusEquivPthPowers (K := K) (p := p)).symm
+                  (b.repr m i)) *
+              ((pthRootFieldEquiv.symm (b i : K) : pthRootField K) :
+                AlgebraicClosure K) := by
+        simp
+      have hright :
+          ((∑ i, ((frobeniusEquivPthPowers (K := K) (p := p)).symm
+              (b.repr m i)) • a i : frobeniusPreimageField M) :
+              AlgebraicClosure K) =
+            ∑ i, algebraMap K (AlgebraicClosure K)
+                ((frobeniusEquivPthPowers (K := K) (p := p)).symm
+                  (b.repr m i)) *
+              (a i : AlgebraicClosure K) := by
+        simp [Algebra.smul_def]
+      rw [hleft, hright]
+    rw [hx_eq]
+    exact Submodule.sum_mem _ fun i _ ↦
+      Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
+  exact ⟨hspan ▸ Submodule.fg_span (Set.finite_range a)⟩
+
 end ValuativeRel
