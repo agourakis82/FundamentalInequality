@@ -890,6 +890,14 @@ Kuhlmann §14.1–14.2 (extremality and inseparably defectless fields) is begun 
 `FundamentalInequality/Tame/DegreePrimeBasis.lean` (degree-`p` unique extensions:
 defectless iff a generator has a best approximation from the base), and
 `FundamentalInequality/Tame/InseparablyDefectless.lean` (`IsInseparablyDefectless`).
+Frobenius transport for Lemma 14.1 is partly in place:
+`PthRootValuation.lean` (chosen valuation on `AlgebraicClosure K`, residue characteristic `p`),
+`FrobeniusImage.lean` (finite subextensions of `K^{1/p}/K` correspond to finite
+subextensions of `K/K^p`, with equal degree),
+`FrobeniusValuation.lean` (Frobenius preserves the valuative order),
+`FrobeniusDefectless.lean` (a value comes from `K` iff the image value comes from `K^p`,
+and the same for cosets), and
+`FrobeniusRamification.lean` (the induced map on value-group quotients).
 Lemma 14.1, Theorem 14.2, Corollary 14.3, Theorem 14.5(a)–(b), Lemma 14.7, Corollary 14.8
 and Lemma 14.9 are not yet proved. Parts (c)–(d) of Theorem 14.5, Corollary 14.4
 (elementarity), Corollary 14.6, and Theorem 14.10 (transcendental valuation bases) remain
