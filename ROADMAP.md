@@ -890,8 +890,46 @@ Kuhlmann §14.1–14.2 (extremality and inseparably defectless fields) is begun 
 `FundamentalInequality/Tame/DegreePrimeBasis.lean` (degree-`p` unique extensions:
 defectless iff a generator has a best approximation from the base), and
 `FundamentalInequality/Tame/InseparablyDefectless.lean` (`IsInseparablyDefectless`).
-Lemma 14.1, Theorem 14.2, Corollary 14.3, Theorem 14.5(a)–(b), Lemma 14.7, Corollary 14.8
-and Lemma 14.9 are not yet proved. Parts (c)–(d) of Theorem 14.5, Corollary 14.4
+Frobenius transport for Lemma 14.1 is partly in place:
+`PthRootValuation.lean` (chosen valuation on `AlgebraicClosure K`, residue characteristic `p`),
+`FrobeniusImage.lean` (finite subextensions of `K^{1/p}/K` correspond to finite
+subextensions of `K/K^p`, with equal degree),
+`FrobeniusValuation.lean` (Frobenius preserves the valuative order),
+`FrobeniusDefectless.lean` (a value comes from `K` iff the image value comes from `K^p`,
+and the same for cosets),
+`FrobeniusRamification.lean` (Frobenius identifies the value-group quotients, so the
+ramification indices agree),
+`FrobeniusInertia.lean` (Frobenius identifies the residue fields, so the inertia degrees
+agree),
+`Lemma14_1Step.lean` (a finite subextension of `K^{1/p}/K` is defectless iff its image is
+defectless over `K^p`),
+`Lemma14_1.lean` (every finite subextension of `K^{1/p}/K` is defectless iff every finite
+subextension of `K/K^p` is defectless; an inseparably defectless field satisfies both),
+`PthRootIterate.lean` (`K^{1/p^n}` and the embedding of a finite purely inseparable
+extension into some iterate), and
+`Lemma14_1Converse.lean` (degree-one intermediate fields are defectless, and the
+height-one case of the converse),
+`RelativePthRoot.lean` (an algebraic closure of an intermediate field is identified
+with `AlgebraicClosure K`, and `F^{1/p}` is read inside that closure), and
+`RelativeDefectless.lean` (the `p`-th root defectlessness hypothesis for `F` implies
+defectlessness of finite intermediate fields between `F` and its relative `p`-th
+root field), and
+`AlgebraicClosureFrobenius.lean` (Frobenius is a valuation-preserving automorphism
+of `AlgebraicClosure K` and sends `K^{1/p^{n+1}}` onto `K^{1/p^n}`), and
+`FrobeniusLayerEquiv.lean` (Frobenius identifies a finite extension `L/F` with its
+image extension, preserving degree),
+`FrobeniusLayerOrder.lean` (the restricted valuations are identified by Frobenius),
+`FrobeniusLayerInertia.lean` (Frobenius preserves the inertia degree of a finite
+extension of intermediate fields),
+`FrobeniusLayerRamification.lean` (Frobenius preserves the ramification index), and
+`FrobeniusLayerDefectless.lean` (a finite purely inseparable extension of
+intermediate fields is defectless iff its Frobenius image is defectless), and
+`Lemma14_1Layer.lean` (each iterate `K^{1/p^n}` is purely inseparable over `K`,
+and Frobenius identifies the image of `K^{1/p^{n+1}}` with `K^{1/p^n}`), and
+`Lemma14_1LayerTransport.lean` (the Frobenius image of a finite layer is finite
+and purely inseparable over the previous iterate).
+The full converse of Lemma 14.1, Theorem 14.2, Corollary 14.3, Theorem 14.5(a)–(b),
+Lemma 14.7, Corollary 14.8 and Lemma 14.9 are not yet proved. Parts (c)–(d) of Theorem 14.5, Corollary 14.4
 (elementarity), Corollary 14.6, and Theorem 14.10 (transcendental valuation bases) remain
 out of scope for this slice: (c)–(d) need Theorem 8.22, and 14.10 needs the henselization
 comparison of Theorem 11.12 together with standard valuation transcendence bases.
