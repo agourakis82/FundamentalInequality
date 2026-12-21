@@ -688,8 +688,13 @@ Stage 8A lands the definitions and the structure theorems that sit on the absolu
 field. The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35 and Corollary 13.36 are in
 `FundamentalInequality/Tame/TameFields.lean`; algebraically maximal fields, Lemma 13.37
 1)⇒2)⇒3)⇒4) and the forward half of Corollary 13.38 (tame ⇒ algebraically maximal and perfect)
-are in `FundamentalInequality/Tame/AlgebraicallyMaximal.lean`. Lemma 13.37 4)⇒1) and the
-converse of Corollary 13.38 still need Theorem 13.31, with Corollary 13.39 onward the remainder.
+are in `FundamentalInequality/Tame/AlgebraicallyMaximal.lean`. Lemma 13.37 4)⇒1) (full 4-way TFAE) and Corollary 13.38 (full iff, defectlessness equivalence,
+and maximal immediate algebraic extensions of `K^{1/p^∞}`) are now in
+`FundamentalInequality/Tame/TameCharacterization.lean`, and Corollary 13.39 (existence of tame
+fields with prescribed `p`-divisible value group, perfect residue field, and cardinality
+`max #Γ #k`; valuation-transcendence-basis clause awaits Chapter 6) is in
+`FundamentalInequality/Tame/TameFieldExists.lean`. Remaining §13.9 items before §13.10 are
+Lemma 13.40 (needs Lemma 9.26) and Corollaries 13.41–13.42 (need Chapter 6).
 
 - `FundamentalInequality/Tame/Defs.lean` (**Kuhlmann, §13.1**): `ValuativeRel.IsTame` via
   (TE1)–(TE3) on finite subextensions, `ValuativeRel.IsPurelyWild` via (PW1)–(PW2), and
@@ -757,9 +762,11 @@ The linear-disjointness form of Lemma 13.5 for arbitrary algebraic `L` is now pr
 The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35
 and Corollary 13.36 are in `FundamentalInequality/Tame/TameFields.lean`; algebraically maximal
 fields, Lemma 13.37 1)⇒2)⇒3)⇒4) and the forward half of Corollary 13.38 (tame ⇒ algebraically
-maximal and perfect) are in `FundamentalInequality/Tame/AlgebraicallyMaximal.lean`. Lemma 13.37
-4)⇒1) and the converse of Corollary 13.38 still need Theorem 13.31, with Corollary 13.39 onward
-the remainder. The field-theoretic and Zorn parts of Lemma 13.30 and Theorem 13.31 are now in
+maximal and perfect) are in `FundamentalInequality/Tame/AlgebraicallyMaximal.lean`. Lemma 13.37 4)⇒1) (full 4-way TFAE) and Corollary 13.38 (full iff, defectlessness equivalence,
+and maximal immediate algebraic extensions of `K^{1/p^∞}`) are now in
+`FundamentalInequality/Tame/TameCharacterization.lean`, and Corollary 13.39 (existence of tame
+fields with prescribed `p`-divisible value group, perfect residue field, and cardinality
+`max #Γ #k`) is in `FundamentalInequality/Tame/TameFieldExists.lean`. The field-theoretic and Zorn parts of Lemma 13.30 and Theorem 13.31 are now in
 `FundamentalInequality/Tame/FieldComplements.lean` (`exists_maximal_isPurelyWild`,
 `exists_maximal_isPurelyWild_le_separableClosure`, `perfectHull`, `isPurelyWild_perfectHull`,
 `perfectHull_eq_self_of_maximal_isPurelyWild`, `perfectHull_sup_absoluteRamificationField_eq_top`,
@@ -909,6 +916,24 @@ Artin–Schreier `cd_p(Gal(k)) ≤ 1`, Lemma 13.29, and Theorem 13.31 (including
 `exists_fieldComplement_absoluteRamificationField_of_charP`,
 `maximal_isPurelyWild_le_separableClosure_iff_isComplement`,
 `maximal_isPurelyWild_iff_isComplement`).
+
+Kuhlmann §13.9 characterizations and existence (Lemma 13.37 4⇒1 + full TFAE, Corollary 13.38
+full iff + defectless equivalence + maximal immediate algebraic extensions of `K^{1/p^∞}`, and
+Corollary 13.39 existence + cardinality) are formalized in
+`FundamentalInequality/Tame/TameCharacterization.lean`
+(`IsClosedUnderPurelyWildPthRoots.perfectField_residueField`,
+`isTameField_of_isAlgebraicallyMaximal_of_divisible_of_perfectField`, `isTameField_tfae`,
+`isTameField_of_isAlgebraicallyMaximal_of_perfectField`,
+`isTameField_iff_isAlgebraicallyMaximal_and_perfectField`,
+`isAlgebraicallyMaximal_of_isDefectless`,
+`isAlgebraicallyMaximal_iff_isDefectless_of_perfectField`, `exists_maximal_isImmediate`,
+`isAlgebraicallyMaximal_of_maximal_isImmediate`,
+`isTameField_of_maximal_isImmediate_perfectHull`) and
+`FundamentalInequality/Tame/TameFieldExists.lean`
+(`exists_isTameField_with_valueGroup_residueField_card`,
+`exists_isTameField_with_addValueGroup_residueField_card`; the valuation-transcendence-basis
+clause of Corollary 13.39, as well as Corollaries 13.41–13.42, await Chapter 6, and Lemma 13.40
+awaits Lemma 9.26).
 
 Kuhlmann §14.1–14.2 (extremality and inseparably defectless fields) is begun in
 `FundamentalInequality/Tame/Extremal.lean` (`IsKExtremal`, `IsOExtremal`, `IsExtremal`),
