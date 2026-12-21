@@ -9,6 +9,7 @@ public import FundamentalInequality.ExtensionExistence
 public import FundamentalInequality.ExtensionDictionary
 public import FundamentalInequality.Conjugacy
 public import FundamentalInequality.Henselian.Decomposition
+public import FundamentalInequality.Separation
 public import FundamentalInequality.Henselian.UniqueExtension
 public import FundamentalInequality.Ostrowski.Finite
 public import FundamentalInequality.Ostrowski.Invariants
@@ -336,6 +337,8 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms ValuativeRel.isPretransitive_extensions
 #print axioms ValuativeRel.exists_comap_eq_of_mem_extensions
 #print axioms ValuationSubring.subsingleton_lyingOver_iff_decompositionSubgroup_eq_top
+#print axioms ValuationSubring.exists_mem_nonunits_notMem_of_ne
+#print axioms ValuationSubring.not_subsingleton_lyingOver_iff_exists_conjugate_notMem
 #print axioms ValuationSubring.subsingleton_lyingOver_iff_forall_decompositionSubgroup_eq_top
 #print axioms ValuationSubring.subsingleton_lyingOver_iff_exists_decompositionSubgroup_eq_top
 #print axioms ValuativeRel.subsingleton_extensions_iff_decompositionSubgroup_eq_top
