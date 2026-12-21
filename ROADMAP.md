@@ -693,8 +693,11 @@ and maximal immediate algebraic extensions of `K^{1/p^∞}`) are now in
 `FundamentalInequality/Tame/TameCharacterization.lean`, and Corollary 13.39 (existence of tame
 fields with prescribed `p`-divisible value group, perfect residue field, and cardinality
 `max #Γ #k`; valuation-transcendence-basis clause awaits Chapter 6) is in
-`FundamentalInequality/Tame/TameFieldExists.lean`. Remaining §13.9 items before §13.10 are
-Lemma 13.40 (needs Lemma 9.26) and Corollaries 13.41–13.42 (need Chapter 6).
+`FundamentalInequality/Tame/TameFieldExists.lean`. Remaining §13.9 items are
+Lemma 13.40 (needs Lemma 9.26) and Corollaries 13.41–13.42 (need Chapter 6). Kuhlmann §13.10
+("Separably tame fields": definitions, Lemmas 13.43–13.44, Corollary 13.45, Lemma 13.46) and
+Lemma 13.6 are in `FundamentalInequality/Tame/ArtinSchreierPurelyWild.lean` and
+`FundamentalInequality/Tame/SeparablyTame.lean`.
 
 - `FundamentalInequality/Tame/Defs.lean` (**Kuhlmann, §13.1**): `ValuativeRel.IsTame` via
   (TE1)–(TE3) on finite subextensions, `ValuativeRel.IsPurelyWild` via (PW1)–(PW2), and
@@ -934,6 +937,24 @@ Corollary 13.39 existence + cardinality) are formalized in
 `exists_isTameField_with_addValueGroup_residueField_card`; the valuation-transcendence-basis
 clause of Corollary 13.39, as well as Corollaries 13.41–13.42, await Chapter 6, and Lemma 13.40
 awaits Lemma 9.26).
+
+Kuhlmann Lemma 13.6 and §13.10 (separably defectless and separable-algebraically maximal fields,
+Lemma 13.43, Lemma 13.44 4-way TFAE in char `p > 0` and 3-way TFAE in general, Corollary 13.45
+uniqueness of `K^{1/p^∞}` and density, and Lemma 13.46 equivalence with tameness of `K^{1/p^∞}`)
+are formalized in `FundamentalInequality/Tame/ArtinSchreierPurelyWild.lean`
+(`IsClosedUnderPurelyWildArtinSchreier`, `exists_pow_eq`, `perfectField_residueField`,
+`exists_valuation_sub_lt_of_pow_mem`, `dense_in_perfectHull`) and
+`FundamentalInequality/Tame/SeparablyTame.lean` (`IsSeparablyDefectless`,
+`IsSeparableAlgebraicallyMaximal`, `isDefectless_iff_forall_finiteDimensional_isPurelyWild`,
+`isSeparablyDefectless_iff_forall_finiteDimensional_isPurelyWild`,
+`isSeparablyTameField_tfae_of_charP`, `isSeparablyTameField_tfae`,
+`IsSeparablyTameField.maximal_isPurelyWild_perfectHull_bot`,
+`IsSeparablyTameField.eq_perfectHull_bot_of_maximal_isPurelyWild`,
+`IsSeparablyTameField.dense_in_perfectHull`, `isSeparablyTameField_iff_isTameField_perfectHull_bot`,
+`dense_in_perfectHull_of_isTameField_perfectHull_bot`; Lemma 13.47 awaits place-decomposition /
+coarsening preservation of algebraic maximality, Lemma 13.48 awaits Lemma 13.40, Corollaries
+13.49–13.50 await Corollaries 13.41–13.42, and the approximation-type remark in Corollary 13.45
+awaits approximation-type infrastructure).
 
 Kuhlmann §14.1–14.2 (extremality and inseparably defectless fields) is begun in
 `FundamentalInequality/Tame/Extremal.lean` (`IsKExtremal`, `IsOExtremal`, `IsExtremal`),
