@@ -1011,11 +1011,16 @@ approximation),
 `DefectlessInfinite.lean` (a finite `E₀ ≤ E` can be chosen so that
 `[E₀ ⊔ F : E₀] = [E ⊔ F : E]`), and
 `DefectlessInfiniteTrans.lean` (value-group representatives of a finite
-compositum, and enlargement of a finite approximation).
+compositum, and enlargement of a finite approximation),
+`Lemma14_1Full.lean` (a finite approximation that realises the degree of a
+compositum remains exact after the base is enlarged), and
+`Lemma14_1Equiv.lean` (Frobenius identifies the degree, the inertia degree, and
+the ramification index of a finite layer of `K^{1/p^{n+1}} / K^{1/p^n}` with
+those of its image).
 The full converse of Lemma 14.1, Theorem 14.2, Corollary 14.3, Theorem 14.5(a)–(b),
 Lemma 14.7, Corollary 14.8 and Lemma 14.9 are not yet proved. The remaining
-step for Lemma 14.1 is to compare ramification indices and inertia degrees
-across the finite approximation and apply infinite-tower transitivity.
+step for Lemma 14.1 is to turn those layer comparisons into an induction on the
+Frobenius iterates, and then infinite-tower transitivity.
 Parts (c)–(d) of Theorem 14.5, Corollary 14.4
 (elementarity), Corollary 14.6, and Theorem 14.10 (transcendental valuation bases) remain
 out of scope for this slice: (c)–(d) need Theorem 8.22, and 14.10 needs the henselization
