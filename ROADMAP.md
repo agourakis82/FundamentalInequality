@@ -1037,6 +1037,21 @@ dependent/independent Artin–Schreier defect extensions and idempotent distance
 (`isIndependentArtinSchreierDefect_iff_isIdempotentDistance`), and Corollary 14.16
 (`isIndependentArtinSchreierDefect_of_no_proper_immediate_purelyInseparable`).
 
+Kuhlmann §14.3 (Propositions 14.17–14.18) and §14.4 (Theorem 14.19 and (14.17)) are
+formalized in `FundamentalInequality/Tame/ArtinSchreierCompletion.lean` (`InCompletion`,
+`approxEquiv_valuation_sub_eq`, `approxEquiv_distance_eq`, `approxEquiv_symm`,
+`approxEquiv_mul_left_iff`, `no_least_valuation_sub_of_isImmediate`,
+`artinSchreier_root_of_purelyInseparable`, `not_approxEquiv_of_not_cond14_6`,
+`artinSchreier_of_purelyInseparable_iff`, `exists_cond14_6_of_not_inCompletion`,
+`exists_dependentArtinSchreierDefect_of_not_inCompletion`,
+`exists_valuation_sub_lt_of_finrank_lt`, `approxEquiv_aeval_of_natDegree_lt`,
+`not_approxEquiv_purelyInseparable_of_isIndependentArtinSchreierDefect`,
+`distance_eq_distance_perfectHull_of_isIndependentArtinSchreierDefect`) and
+`FundamentalInequality/Tame/ArtinSchreierDeformation.lean` (`deformPoly`, `deformASPoly`,
+`aeval_deformPoly_mul_eq_zero_iff`, `theorem14_19_a_defectless`, `theorem14_19_a_mem_bot`,
+`theorem14_19_b`, `theorem14_19_b_not_approxEquiv`, `theorem14_19_c_approxEquiv_iff`,
+`theorem14_19_c`, `distance_pow_iff`).
+
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
   wild* if `K̃/K` is purely wild.
